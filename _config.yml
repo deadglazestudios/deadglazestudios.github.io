@@ -1,0 +1,5 @@
+# GitHub Pages (Jekyll) settings: the site is pre-built static HTML.
+# Keep build sources and the repo README out of the published site.
+exclude:
+  - README.md
+  - _src

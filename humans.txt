@@ -1,0 +1,13 @@
+/* TEAM */
+  Founder & lead developer: MAKSSMART
+  GitHub: https://github.com/MAKSSMART
+  Studio: Deadglaze Studios
+
+/* GAMES */
+  Hockey Zombie Multiplayer — https://zombiedrift.github.io/games/hockey-zombie/
+
+/* SITE */
+  Last update: 2026-12-05
+  Languages: English, Русский, Українська
+  Standards: HTML5, CSS3, schema.org JSON-LD
+  Software: hand-written static site, Node.js build script

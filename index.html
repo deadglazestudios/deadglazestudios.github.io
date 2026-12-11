@@ -1,407 +1,277 @@
 <!DOCTYPE html>
-<html lang="ru">
-
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="doc-title">ZombieDrift Studio™ | Hockey Zombie Multiplayer™</title>
-    <meta name="description"
-        content="Официальный сайт игровой студии ZombieDrift. Разработчики безумного спортивного экшена Hockey Zombie Multiplayer. Узнайте больше об игре, игровом процессе и технологиях.">
-    <meta name="keywords"
-        content="ZombieDrift, Hockey Zombie, Hockey Zombie Multiplayer, PurrNet, Zero-GC, Unity, 1v1 PvP, инди-игры">
-    <link rel="icon" type="image/png" href="assets/zombiedrift_logo.png">
-    <link rel="canonical" href="https://zombiedrift.github.io/">
-    <meta name="robots" content="index, follow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>document.documentElement.classList.add('js');(function(){var m=/[?&]lang=(ru|ua|uk)\b/.exec(location.search);if(m)location.replace(m[1]==='ru'?'/ru/':'/uk/');})();</script>
+  <title>Deadglaze Studios — Independent Multiplayer Game Studio</title>
+  <meta name="description" content="Deadglaze Studios is an independent game studio crafting brutal, physics-driven multiplayer action. Now developing Hockey Zombie Multiplayer for PC.">
+  <meta name="author" content="MAKSSMART">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://zombiedrift.github.io/">
+  <link rel="alternate" hreflang="en" href="https://zombiedrift.github.io/">
+  <link rel="alternate" hreflang="ru" href="https://zombiedrift.github.io/ru/">
+  <link rel="alternate" hreflang="uk" href="https://zombiedrift.github.io/uk/">
+  <link rel="alternate" hreflang="x-default" href="https://zombiedrift.github.io/">
+  <meta name="theme-color" content="#05070a">
+  <meta name="color-scheme" content="dark">
+  <meta name="application-name" content="Deadglaze Studios">
+  <meta name="apple-mobile-web-app-title" content="Deadglaze">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="google-site-verification" content="VF6XMZrwy6AhMK0q1wyKyUwlzG-ASBN-I_6LHaWsWwU">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="author" href="/humans.txt">
+  <link rel="preload" href="/assets/brand/deadglaze-emblem.svg" as="image" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/main.css?v=69d99979d0">
+  <script src="/assets/js/main.js?v=d81b97afe1" defer></script>
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://zombiedrift.github.io/">
-    <meta property="og:title" content="ZombieDrift Studio™ | Hockey Zombie Multiplayer™" id="og-title">
-    <meta property="og:description"
-        content="Официальный сайт игровой студии ZombieDrift. Разработчики безумного спортивного экшена Hockey Zombie Multiplayer. Узнайте больше об игре, игровом процессе и технологиях."
-        id="og-desc">
-    <meta property="og:image" content="https://zombiedrift.github.io/assets/zombiedrift_logo.png">
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://zombiedrift.github.io/">
-    <meta property="twitter:title" content="ZombieDrift Studio™ | Hockey Zombie Multiplayer™" id="twitter-title">
-    <meta property="twitter:description"
-        content="Официальный сайт игровой студии ZombieDrift. Разработчики безумного спортивного экшена Hockey Zombie Multiplayer. Узнайте больше об игре, игровом процессе и технологиях."
-        id="twitter-desc">
-    <meta property="twitter:image" content="https://zombiedrift.github.io/assets/zombiedrift_logo.png">
-
-    <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "VideoGame",
-      "name": "Hockey Zombie Multiplayer",
-      "description": "Безумный гибрид спортивного симулятора и кооперативного выживания в формате 1v1 PvP от ZombieDrift Studio.",
-      "genre": "Sports Action / Survival",
-      "platform": "PC",
-      "author": {
-        "@type": "Organization",
-        "name": "ZombieDrift Studio",
-        "url": "https://zombiedrift.github.io/"
-      }
-    }
-    </script>
-
-    <link rel="stylesheet" href="style.css">
-    <meta name="google-site-verification" content="VF6XMZrwy6AhMK0q1wyKyUwlzG-ASBN-I_6LHaWsWwU" />
+  <meta property="og:site_name" content="Deadglaze Studios">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Deadglaze Studios — Independent Multiplayer Game Studio">
+  <meta property="og:description" content="Deadglaze Studios is an independent game studio crafting brutal, physics-driven multiplayer action. Now developing Hockey Zombie Multiplayer for PC.">
+  <meta property="og:url" content="https://zombiedrift.github.io/">
+  <meta property="og:image" content="https://zombiedrift.github.io/assets/og/og-studio.jpg">
+  <meta property="og:image:secure_url" content="https://zombiedrift.github.io/assets/og/og-studio.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Deadglaze Studios — fractured ice skull emblem and logo on black ice">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Deadglaze Studios — Independent Multiplayer Game Studio">
+  <meta name="twitter:description" content="Deadglaze Studios is an independent game studio crafting brutal, physics-driven multiplayer action. Now developing Hockey Zombie Multiplayer for PC.">
+  <meta name="twitter:image" content="https://zombiedrift.github.io/assets/og/og-studio.jpg">
+  <meta name="twitter:image:alt" content="Deadglaze Studios — fractured ice skull emblem and logo on black ice">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zombiedrift.github.io/#organization","name":"Deadglaze Studios","alternateName":"Deadglaze","url":"https://zombiedrift.github.io/","logo":{"@type":"ImageObject","@id":"https://zombiedrift.github.io/#logo","url":"https://zombiedrift.github.io/assets/brand/icon-512.png","width":512,"height":512,"caption":"Deadglaze Studios"},"image":{"@id":"https://zombiedrift.github.io/#logo"},"description":"Deadglaze Studios is an independent game studio crafting brutal, physics-driven multiplayer action. Now developing Hockey Zombie Multiplayer for PC.","foundingDate":"2025","founder":{"@id":"https://zombiedrift.github.io/#founder"},"knowsAbout":["Video game development","Multiplayer games","Unity","Game networking","Physics-based gameplay"]},{"@type":"Person","@id":"https://zombiedrift.github.io/#founder","name":"MAKSSMART","url":"https://github.com/MAKSSMART","sameAs":["https://github.com/MAKSSMART"],"jobTitle":"Founder & lead developer","worksFor":{"@id":"https://zombiedrift.github.io/#organization"}},{"@type":"WebSite","@id":"https://zombiedrift.github.io/#website","url":"https://zombiedrift.github.io/","name":"Deadglaze Studios","alternateName":"Deadglaze","publisher":{"@id":"https://zombiedrift.github.io/#organization"},"inLanguage":["en","ru","uk"]},{"@type":"VideoGame","@id":"https://zombiedrift.github.io/games/hockey-zombie/#game","name":"Hockey Zombie Multiplayer","url":"https://zombiedrift.github.io/games/hockey-zombie/","description":"Hockey meets the zombie apocalypse: 1v1 online duels where jumper zombies are the puck and a horde floods the ice. In development for PC by Deadglaze Studios.","image":["https://zombiedrift.github.io/assets/img/hockey-zombie-keyart-1024.jpg","https://zombiedrift.github.io/assets/og/og-hockey-zombie.jpg"],"genre":["Sports","Action","Survival"],"gamePlatform":["PC"],"operatingSystem":"Windows","applicationCategory":"Game","playMode":"MultiPlayer","numberOfPlayers":{"@type":"QuantitativeValue","minValue":2,"maxValue":2},"author":{"@id":"https://zombiedrift.github.io/#organization"},"publisher":{"@id":"https://zombiedrift.github.io/#organization"},"creator":{"@id":"https://zombiedrift.github.io/#founder"},"keywords":"zombie hockey, 1v1 PvP, multiplayer, sports action, survival, Unity"},{"@type":"WebPage","@id":"https://zombiedrift.github.io/#webpage","url":"https://zombiedrift.github.io/","name":"Deadglaze Studios — Independent Multiplayer Game Studio","description":"Deadglaze Studios is an independent game studio crafting brutal, physics-driven multiplayer action. Now developing Hockey Zombie Multiplayer for PC.","inLanguage":"en","isPartOf":{"@id":"https://zombiedrift.github.io/#website"},"publisher":{"@id":"https://zombiedrift.github.io/#organization"},"author":{"@id":"https://zombiedrift.github.io/#founder"},"dateModified":"2026-12-05","primaryImageOfPage":{"@type":"ImageObject","url":"https://zombiedrift.github.io/assets/og/og-studio.jpg","width":1200,"height":630},"about":{"@id":"https://zombiedrift.github.io/#organization"},"mentions":{"@id":"https://zombiedrift.github.io/games/hockey-zombie/#game"}}]}</script>
 </head>
-
-<body>
-    <!-- Background Canvas for tech particle effect -->
-    <canvas id="bg-canvas"></canvas>
-
-    <!-- Floating Pill Navigation (W&P Style) -->
-    <header>
-        <nav class="site-nav fade-in" id="site-nav">
-            <a href="#hero" class="site-nav__brand">
-                <img src="assets/zombiedrift_logo.png" alt="ZombieDrift Logo" class="site-nav__logo">
-                <span class="brand-zombie">ZOMBIE</span><span class="brand-drift">DRIFT™</span>
-            </a>
-            <div class="site-nav__links" id="nav-links">
-                <a href="#about-game" class="nav-link" data-i18n="nav-about">
-                    <span class="nav-text-desktop">Об игре</span>
-                    <span class="nav-text-mobile">Игра</span>
-                </a>
-                <a href="#chess-phase" class="nav-link" data-i18n="nav-chess">
-                    <span class="nav-text-desktop">Шахматы</span>
-                    <span class="nav-text-mobile">Chess</span>
-                </a>
-
-                <a href="#roadmap" class="nav-link" data-i18n="nav-roadmap">
-                    <span class="nav-text-desktop">Дорожная карта</span>
-                    <span class="nav-text-mobile">Roadmap</span>
-                </a>
-                <a href="#contact" class="nav-link" data-i18n="nav-contact">
-                    <span class="nav-text-desktop">Контакты</span>
-                    <span class="nav-text-mobile">📩</span>
-                </a>
-                <a href="privacy.html" class="nav-link" data-i18n="nav-privacy">
-                    <span class="nav-text-desktop">Приватность</span>
-                    <span class="nav-text-mobile">🔒</span>
-                </a>
-
-                <!-- Language Switcher inside nav links -->
-                <div class="lang-switch-wrapper">
-                    <button class="lang-btn active" data-lang="ru">RU</button>
-                    <button class="lang-btn" data-lang="en">EN</button>
-                    <button class="lang-btn" data-lang="ua">UA</button>
-                </div>
-            </div>
-
-            <!-- Hamburger for mobile -->
-            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </nav>
-    </header>
-
-    <main>
-        <!-- Hero Section -->
-        <section class="hero-section" id="hero">
-            <div class="hero-glow"></div>
-            <div class="container hero-container">
-                <div class="hero-content">
-                    <span class="hero-tagline" data-i18n="hero-tag">Новый проект от ZombieDrift</span>
-                    <h1 class="hero-title" data-i18n="hero-title">HOCKEY ZOMBIE<br><span
-                            class="highlight-text">MULTIPLAYER</span></h1>
-                    <p class="hero-desc" data-i18n="hero-desc">
-                        Что будет, если скрестить хоккей и зомби-апокалипсис? Ураганные PvP-дуэли 1 на 1, где вместо обычной шайбы прыгают зомби-мутанты, а толпа ходячих мертвецов на льду только мешает играть. Берите клюшку и покажите сопернику, кто тут босс!
-                    </p>
-                    <div class="hero-buttons">
-                        <a href="#about-game" class="btn btn-primary" id="btn-hero-learn"
-                            data-i18n="btn-learn">Подробнее об игре</a>
-                        <a href="#chess-phase" class="btn btn-secondary" id="btn-hero-play"
-                            data-i18n="btn-play-sim">Сыграть в Chess Phase</a>
-                    </div>
-                </div>
-                <div class="hero-visual">
-                    <div class="image-wrapper">
-                        <img src="assets/hockey_zombie_hero.png" alt="Hockey Zombie Gameplay Hero" class="hero-img">
-                        <div class="neon-border-glow"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- About Game Section -->
-        <section class="about-game-section" id="about-game">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-tag" data-i18n="about-tag">Игровой процесс</span>
-                    <h2 class="section-title" data-i18n="about-title">ХОККЕЙ, ЗОМБИ И МНОГО КРОВИ</h2>
-                    <p class="section-subtitle" data-i18n="about-subtitle">Ураганные дуэли на льду, кишащем зомби. Забудьте про классические правила — здесь выживает сильнейший.</p>
-                </div>
-
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="card-icon icon-pvp"></div>
-                        <h3 class="card-title" data-i18n="feat1-title">Жаркие дуэли 1 на 1</h3>
-                        <p class="card-desc" data-i18n="feat1-desc">Сражайтесь с реальным соперником в реальном времени. Следите за льдом, раздавайте приказы своим ботам и защищайте ворота.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="card-icon icon-jumper"></div>
-                        <h3 class="card-title" data-i18n="feat2-title">Зомби вместо шайбы</h3>
-                        <p class="card-desc" data-i18n="feat2-desc">Забудьте про пластиковый диск. Ловите особых прыгучих зомби (Jumpers), перехватывайте их клюшкой и отправляйте мощным щелчком прямо в ворота соперника.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="card-icon icon-horde"></div>
-                        <h3 class="card-title" data-i18n="feat3-title">Толпа зомби под ногами</h3>
-                        <p class="card-desc" data-i18n="feat3-desc">На арене постоянно шатаются десятки мертвецов, которые мешают пасовать и бегать. Пробивайте себе дорогу сильными ударами клюшки!</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Interactive Chess Phase Simulator -->
-        <section class="chess-phase-section" id="chess-phase">
-            <div class="section-glow"></div>
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-tag" data-i18n="chess-tag">Интерактивный симулятор</span>
-                    <h2 class="section-title" data-i18n="chess-title">ТАКТИЧЕСКАЯ ФАЗА</h2>
-                    <p class="section-subtitle" data-i18n="chess-subtitle">Перед каждым периодом вы тайно выбираете тактику для своих ботов-помощников. Это как камень-ножницы-бумага, но с реальным влиянием на геймплей.</p>
-                </div>
-
-                <div class="chess-simulator-box">
-                    <div class="simulator-intro">
-                        <h3 data-i18n="chess-intro-title">Выберите тактику на следующий период:</h3>
-                        <p data-i18n="chess-intro-desc">Ваш выбор даст ботам-помощникам баффы к скорости, силе удара или здоровью.</p>
-                    </div>
-
-                    <div class="cards-container">
-                        <div class="chess-card" data-card="attack" id="card-attack">
-                            <div class="card-inner">
-                                <div class="card-accent accent-attack"></div>
-                                <div class="card-glow"></div>
-                                <h4 class="card-type" data-i18n="card-att-title">АТАКА</h4>
-                                <div class="card-icon-illustration"><img src="icons8-sword-50.png" alt="Attack"></div>
-                                <p class="card-benefit" data-i18n="card-att-benefit">Побеждает Контроль<br><small>+25%
-                                        Сила удара</small></p>
-                            </div>
-                        </div>
-
-                        <div class="chess-card" data-card="control" id="card-control">
-                            <div class="card-inner">
-                                <div class="card-accent accent-control"></div>
-                                <div class="card-glow"></div>
-                                <h4 class="card-type" data-i18n="card-ctrl-title">КОНТРОЛЬ</h4>
-                                <div class="card-icon-illustration"><img src="icons8-brain-64.png" alt="Control"></div>
-                                <p class="card-benefit" data-i18n="card-ctrl-benefit">Побеждает Защиту<br><small>+20%
-                                        Скорость бега</small></p>
-                            </div>
-                        </div>
-
-                        <div class="chess-card" data-card="defense" id="card-defense">
-                            <div class="card-inner">
-                                <div class="card-accent accent-defense"></div>
-                                <div class="card-glow"></div>
-                                <h4 class="card-type" data-i18n="card-def-title">ЗАЩИТА</h4>
-                                <div class="card-icon-illustration"><img src="icons8-shield-50.png" alt="Defense"></div>
-                                <p class="card-benefit" data-i18n="card-def-benefit">Побеждает Атаку<br><small>+30%
-                                        Здоровье ботов</small></p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="sim-controls">
-                        <button id="btn-reveal-choice" class="btn btn-primary btn-disabled" disabled
-                            data-i18n="btn-reveal">Раскрыть карты</button>
-                        <button id="btn-reset-sim" class="btn btn-secondary btn-hidden" data-i18n="btn-reset">Начать
-                            заново</button>
-                    </div>
-
-                    <!-- Simulator Output Screen -->
-                    <div class="simulator-screen" id="sim-screen">
-                        <div class="screen-layout">
-                            <div class="player-slot">
-                                <h5 data-i18n="sim-your-choice">Ваш выбор</h5>
-                                <div class="slot-visual" id="slot-player">—</div>
-                            </div>
-                            <div class="vs-divider">VS</div>
-                            <div class="opponent-slot">
-                                <h5 data-i18n="sim-opp-choice">Выбор Соперника</h5>
-                                <div class="slot-visual" id="slot-opponent">—</div>
-                            </div>
-                        </div>
-                        <div class="screen-result" id="screen-result-text" data-i18n="sim-start-prompt">Выберите карту
-                            выше, чтобы начать...</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-
-        <!-- Roadmap / Devlog Section -->
-        <section class="roadmap-section" id="roadmap">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-tag" data-i18n="road-tag">Развитие</span>
-                    <h2 class="section-title" data-i18n="road-title">ДОРОЖНАЯ КАРТА ПРОЕКТА</h2>
-                    <p class="section-subtitle" data-i18n="road-subtitle">Следите за тем, как создается Hockey Zombie Multiplayer. Мы делимся планами и регулярно рассказываем, что уже готово.</p>
-                </div>
-
-                <div class="roadmap-timeline">
-                    <div class="timeline-item completed">
-                        <div class="timeline-badge">✓</div>
-                        <div class="timeline-content glass-panel">
-                            <span class="timeline-date" data-i18n="road-date1">Апрель 2026</span>
-                            <h4 data-i18n="road-title1">Игровой пайплайн и ИИ ботов</h4>
-                            <p data-i18n="road-desc1">Собрали базу: готов полный матч из 3 периодов, фаза выбора тактики (Chess Phase) и базовый интеллект ботов — они уже умеют отбиваться от зомби и забивать голы.</p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item completed">
-                        <div class="timeline-badge">✓</div>
-                        <div class="timeline-content glass-panel">
-                            <span class="timeline-date" data-i18n="road-date2">Май 2026</span>
-                            <h4 data-i18n="road-title2">Физическая стабильность и кастомизация</h4>
-                            <p data-i18n="road-desc2">Сделали сохранение настроек игрока, исправили баг с падением физики на сервере (PhysX краши больше не страшны) и настроили систему смены скинов.</p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item active">
-                        <div class="timeline-badge">●</div>
-                        <div class="timeline-content glass-panel animate-pulse-border">
-                            <span class="timeline-date" data-i18n="road-date3">Июнь 2026 (Текущий этап)</span>
-                            <h4 data-i18n="road-title3">🧟 Исправление синхронизации зомби & Скины</h4>
-                            <p data-i18n="road-desc3">Сглаживаем сетевые движения зомби (убираем подергивания при ходьбе), тестируем интерфейс выбора скинов в мультиплеере через ParrelSync.</p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item future">
-                        <div class="timeline-badge">?</div>
-                        <div class="timeline-content glass-panel">
-                            <span class="timeline-date" data-i18n="road-date4">Июль - Август 2026</span>
-                            <h4 data-i18n="road-title4">Геймплей и защита</h4>
-                            <p data-i18n="road-desc4">Планируем добавить анимации при пропущенных голах, сочные звуковые эффекты, серверный античит и компенсацию задержек (лагкомпенсацию) для шайбы, что летит.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section class="contact-section" id="contact">
-            <div class="contact-glow"></div>
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-tag" data-i18n="cont-tag">Обратная связь</span>
-                    <h2 class="section-title" data-i18n="cont-title">СВЯЗАТЬСЯ СО СТУДИЕЙ</h2>
-                    <p class="section-subtitle" data-i18n="cont-subtitle">Хотите предложить фичу, сообщить о баге или
-                        обсудить сотрудничество? Напишите нам!</p>
-                </div>
-
-                <div class="contact-box glass-panel">
-                    <form id="studio-contact-form" class="contact-form">
-                        <div class="form-row">
-                            <div class="form-col">
-                                <label for="form-name" data-i18n="cont-label-name">Ваше имя</label>
-                                <input type="text" id="form-name" required placeholder="Максим">
-                            </div>
-                            <div class="form-col">
-                                <label for="form-email" data-i18n="cont-label-email">Эл. почта</label>
-                                <input type="email" id="form-email" required placeholder="player@zombiedrift.com">
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="form-message" data-i18n="cont-label-msg">Сообщение</label>
-                            <textarea id="form-message" rows="5" required
-                                placeholder="Расскажите нам о ваших идеях по улучшению физики зомби или сетевого кода..."></textarea>
-                        </div>
-                        <div class="form-actions">
-                            <button type="submit" id="btn-submit-form" class="btn btn-primary"
-                                data-i18n="btn-send">Отправить сообщение</button>
-                        </div>
-                        <div id="form-feedback" class="form-feedback-message hidden"></div>
-                    </form>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="main-footer">
-        <div class="footer-top-line"></div>
-        <div class="container footer-grid">
-            <div class="footer-brand">
-                <a href="#hero" class="footer-brand-title">
-                    <img src="assets/zombiedrift_logo.png" alt="ZombieDrift Logo" class="footer-logo">
-                    <span class="brand-zombie">ZOMBIE</span><span class="brand-drift">DRIFT™</span>
-                </a>
-                <p data-i18n="foot-desc" class="footer-brand-desc">ZombieDrift Studio — независимая команда, которая делает бодрые мультиплеерные экшены.</p>
-                <div class="footer-socials">
-                    <a href="https://discord.gg/" target="_blank" class="social-btn btn-discord" aria-label="Discord">
-                        <span class="social-icon">💬</span>
-                    </a>
-                    <a href="https://t.me/" target="_blank" class="social-btn btn-telegram" aria-label="Telegram">
-                        <span class="social-icon">✈️</span>
-                    </a>
-                    <a href="https://store.steampowered.com/" target="_blank" class="social-btn btn-steam"
-                        aria-label="Steam">
-                        <span class="social-icon">🎮</span>
-                    </a>
-                </div>
-            </div>
-
-            <div class="footer-nav">
-                <h4 class="footer-section-title" data-i18n="foot-nav-title">Навигация</h4>
-                <ul class="footer-nav-links">
-                    <li><a href="#about-game" class="footer-link" data-i18n="nav-about">Об игре</a></li>
-                    <li><a href="#chess-phase" class="footer-link" data-i18n="nav-chess">Шахматы</a></li>
-                    <li><a href="#roadmap" class="footer-link" data-i18n="nav-roadmap">Дорожная карта</a></li>
-                    <li><a href="#contact" class="footer-link" data-i18n="nav-contact">Контакты</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-tech">
-                <h4 class="footer-section-title" data-i18n="foot-tech-title">Технологии</h4>
-                <p class="footer-tech-desc" data-i18n="foot-tech-desc">Используем продвинутые сетевые технологии, чтобы игра шла плавно и без лагов даже при слабом интернете.</p>
-                <div class="tech-badges">
-                    <span class="tech-badge badge-unity"><span class="badge-dot dot-unity"></span>Unity</span>
-                    <span class="tech-badge badge-purrnet"><span class="badge-dot dot-purrnet"></span>PurrNet</span>
-                    <span class="tech-badge badge-zerogc"><span class="badge-dot dot-zerogc"></span>Zero-GC</span>
-                    <span class="tech-badge badge-physx"><span class="badge-dot dot-physx"></span>PhysX</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <div class="container footer-bottom-container">
-                <div class="footer-copy">
-                    <p data-i18n="foot-copy">&copy; 2026 ZombieDrift. Все права защищены.</p>
-                    <p data-i18n="foot-credits" class="footer-credits-text">Сделано для демонстрации проекта Hockey
-                        Zombie Multiplayer.</p>
-                </div>
-                <div class="footer-bottom-links">
-                    <a href="privacy.html" class="footer-link" data-i18n="foot-legal-link">Политика конфиденциальности и
-                        защита ИС</a>
-                    <a href="https://icons8.com" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="foot-icons-link">Иконки от Icons8</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Privacy/Cookie Consent Banner -->
-    <div id="cookie-banner" class="cookie-banner hidden">
-        <div class="cookie-content">
-            <span class="cookie-icon">🔒</span>
-            <p id="cookie-text-content" data-i18n="cookie-text">Этот сайт использует файлы cookie и локальное хранилище
-                для улучшения вашего игрового опыта. Подробнее в нашей <a href="privacy.html">Политике
-                    конфиденциальности</a>.</p>
-            <button id="btn-cookie-accept" class="btn btn-primary" data-i18n="btn-cookie-accept">Принять</button>
-        </div>
+<body class="page-home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Deadglaze Studios — Home">
+        <img class="brand-emblem" src="/assets/brand/deadglaze-emblem.svg" width="30" height="30" alt="">
+        <svg class="brand-word" viewBox="0 0 298 40" width="298" height="40" role="img" aria-label="Deadglaze" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M0 0H20L30 10V30L20 40H0ZM7.5 7.5V32.5H17L22.5 27V13L17 7.5Z M36 0H60V7.5H43.5V16.25H56V23.75H43.5V32.5H60V40H36Z M66 40L77 0H87L98 40H90.2L88.3 33H75.7L73.8 40ZM77.6 26H86.4L82 9.8Z M104 0H124L134 10V30L124 40H104ZM111.5 7.5V32.5H121L126.5 27V13L121 7.5Z M150 0H170V7.5H153L147.5 13V27L153 32.5H162.5V25H156V17.5H170V30L160 40H150L140 30V10Z M176 0H183.5V32.5H198V40H176Z M204 40L215 0H225L236 40H228.2L226.3 33H213.7L211.8 40ZM215.6 26H224.4L220 9.8Z M242 0H268V7.5L251.5 32.5H268V40H242V32.5L258.5 7.5H242Z M274 0H298V7.5H281.5V16.25H294V23.75H281.5V32.5H298V40H274Z"/></svg>
+        <span class="brand-sub">Studios</span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/#studio">Studio</a></li>
+          <li><a href="/#games">Games</a></li>
+          <li><a href="/#technology">Technology</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="lang-switch" aria-label="Language">
+        <a href="/" hreflang="en" lang="en" title="English" data-lang="en" aria-current="true">EN</a>
+        <a href="/ru/" hreflang="ru" lang="ru" title="Русский" data-lang="ru">RU</a>
+        <a href="/uk/" hreflang="uk" lang="uk" title="Українська" data-lang="uk">UA</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-label-open="Menu" data-label-close="Close">
+        <span class="nav-toggle-bars" aria-hidden="true"></span><span class="visually-hidden">Menu</span>
+      </button>
     </div>
+  </header>
+  <main id="main">
 
-    <script src="script.js"></script>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <canvas class="hero-ice" aria-hidden="true"></canvas>
+      <div class="hero-fog" aria-hidden="true"></div>
+      <img class="hero-emblem" src="/assets/brand/deadglaze-emblem.svg" width="560" height="560" alt="" fetchpriority="high">
+      <div class="container hero-inner">
+        <h1 class="hero-title" id="hero-title">
+          <span class="eyebrow">Deadglaze Studios</span>
+          <span class="display">Games forged <br>in black ice</span>
+        </h1>
+        <p class="lead">We are an independent studio building brutal, physics-driven multiplayer action with AAA ambition — games where every hit, slide and goal is earned.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#games">Explore our games<svg class="btn-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="#studio">Meet the studio</a>
+        </div>
+      </div>
+      <a class="hero-now" href="/games/hockey-zombie/">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="hero-now-label">Now in development</span>
+        <strong>Hockey Zombie Multiplayer</strong>
+        <svg class="hero-now-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </a>
+    </section>
+
+    <section class="section studio" id="studio" aria-labelledby="studio-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">01 — The studio</p>
+          <h2 id="studio-title" class="h-display">Small team. <br>Big-budget mindset.</h2>
+        </header>
+        <div class="studio-grid">
+          <p class="manifesto reveal">Deadglaze is an independent game studio obsessed with what players feel before they notice it: weight, momentum, impact and a connection that never lets them down. We build our own systems, test them the way a much bigger team would, and ship nothing that does not hit hard.</p>
+          <dl class="facts reveal">
+            <div><dt>Founded</dt><dd>2025</dd></div>
+            <div><dt>Focus</dt><dd>Multiplayer action</dd></div>
+            <div><dt>Platform</dt><dd>PC</dd></div>
+            <div><dt>Engine</dt><dd>Unity 6</dd></div>
+          </dl>
+        </div>
+        <ol class="pillars">
+          <li class="pillar reveal" style="--i:0">
+            <span class="pillar-num" aria-hidden="true">01</span>
+            <h3>Feel first</h3>
+            <p>Every hit, stun and slide is physically simulated, then tuned frame by frame until it feels right on the ice.</p>
+          </li>
+          <li class="pillar reveal" style="--i:1">
+            <span class="pillar-num" aria-hidden="true">02</span>
+            <h3>Netcode is gameplay</h3>
+            <p>Server-authoritative multiplayer from day one, so every match is fair and every goal is earned.</p>
+          </li>
+          <li class="pillar reveal" style="--i:2">
+            <span class="pillar-num" aria-hidden="true">03</span>
+            <h3>Systems over scripts</h3>
+            <p>AI bots, zombie hordes and physics collide to create moments we never had to script.</p>
+          </li>
+          <li class="pillar reveal" style="--i:3">
+            <span class="pillar-num" aria-hidden="true">04</span>
+            <h3>Built to last</h3>
+            <p>Pooled entities, zero-allocation hot paths and automated combat labs keep the action fast and stable.</p>
+          </li>
+        </ol>
+        <div class="founder reveal">
+          <img src="/assets/brand/deadglaze-emblem.svg" width="56" height="56" alt="" loading="lazy">
+          <div>
+            <p class="founder-role">Founder & lead developer</p>
+            <p class="founder-name">MAKSSMART</p>
+            <p class="founder-text">Design, code and direction — from the first prototype to the netcode.</p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/MAKSSMART" rel="author noopener" target="_blank"><svg class="btn-icon-left" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.6 3 8.6 7.2 10 .5.1.7-.2.7-.5v-1.8c-2.9.6-3.6-1.4-3.6-1.4-.5-1.2-1.2-1.6-1.2-1.6-1-.7.1-.6.1-.6 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.5 1.2 3.1.9.1-.7.4-1.2.7-1.4-2.3-.3-4.8-1.2-4.8-5.2 0-1.1.4-2.1 1.1-2.8-.1-.3-.5-1.4.1-2.8 0 0 .9-.3 2.9 1.1a10 10 0 0 1 5.2 0c2-1.4 2.9-1.1 2.9-1.1.6 1.4.2 2.5.1 2.8.7.8 1.1 1.7 1.1 2.8 0 4-2.5 4.9-4.8 5.2.4.3.7 1 .7 2v2.9c0 .3.2.6.7.5 4.2-1.4 7.2-5.4 7.2-10C22.5 6.2 17.8 1.5 12 1.5z"/></svg>GitHub profile<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section games" id="games" aria-labelledby="games-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">02 — Our games</p>
+          <h2 id="games-title" class="h-display">What we are making</h2>
+        </header>
+        <article class="game-feature reveal" aria-labelledby="game-card-title">
+          <a class="game-media" href="/games/hockey-zombie/" tabindex="-1" aria-hidden="true">
+          <picture>
+            <source type="image/webp" srcset="/assets/img/hockey-zombie-keyart-640.webp 640w, /assets/img/hockey-zombie-keyart-1024.webp 1024w" sizes="(min-width: 1100px) 560px, 92vw">
+            <img class="game-img" src="/assets/img/hockey-zombie-keyart-1024.jpg" width="1024" height="1024" alt="Hockey Zombie Multiplayer key art: an undead hockey player in glowing armour skating through a zombie-filled arena" loading="lazy" decoding="async">
+          </picture>
+          </a>
+          <div class="game-body">
+            <ul class="tags">
+              <li class="tag tag-live"><span class="pulse-dot" aria-hidden="true"></span>In development</li>
+              <li class="tag">PC</li>
+              <li class="tag">1v1 Online</li>
+            </ul>
+            <h3 id="game-card-title" class="game-title"><a href="/games/hockey-zombie/">Hockey Zombie Multiplayer</a></h3>
+            <p class="game-tagline">Hockey. Zombies. No rules.</p>
+            <p class="game-text">Two players. One frozen arena. A horde of the undead that will not stay down. Score by turning jumper zombies into a living puck — and smash a path through everything else.</p>
+            <a class="btn btn-primary" href="/games/hockey-zombie/">Discover the game<svg class="btn-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+        <p class="more-soon reveal"><span class="more-line" aria-hidden="true"></span>More worlds are thawing. Follow the studio to be the first to know.</p>
+      </div>
+    </section>
+
+    <section class="section tech" id="technology" aria-labelledby="tech-title">
+      <div class="container split-grid">
+        <header class="section-head reveal">
+          <p class="kicker">03 — Technology</p>
+          <h2 id="tech-title" class="h-display">Engineered <br>for chaos</h2>
+          <p class="section-intro">Fifty zombies, ragdolls and two players on the same sheet of ice is a stress test by design. Our stack is built to survive it.</p>
+        </header>
+        <ul class="tech-list">
+          <li class="reveal" style="--i:0">
+            <span class="tech-index" aria-hidden="true">01</span>
+            <h3>Unity 6</h3>
+            <p>Engine and URP rendering pipeline.</p>
+          </li>
+          <li class="reveal" style="--i:1">
+            <span class="tech-index" aria-hidden="true">02</span>
+            <h3>PurrNet</h3>
+            <p>Server-authoritative netcode with our own Unity Relay transport.</p>
+          </li>
+          <li class="reveal" style="--i:2">
+            <span class="tech-index" aria-hidden="true">03</span>
+            <h3>Unity Lobby & Relay</h3>
+            <p>Quick matchmaking and online play without port forwarding.</p>
+          </li>
+          <li class="reveal" style="--i:3">
+            <span class="tech-index" aria-hidden="true">04</span>
+            <h3>PhysX</h3>
+            <p>Ragdolls, stuns and collisions are simulated — never canned.</p>
+          </li>
+          <li class="reveal" style="--i:4">
+            <span class="tech-index" aria-hidden="true">05</span>
+            <h3>Zero-GC hot paths</h3>
+            <p>Pooled zombies and effects. No garbage-collection spikes mid-match.</p>
+          </li>
+          <li class="reveal" style="--i:5">
+            <span class="tech-index" aria-hidden="true">06</span>
+            <h3>Combat Lab</h3>
+            <p>Automated scenarios stress-test AI and hordes before players ever do.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-inner reveal">
+        <p class="kicker">04 — Contact</p>
+        <h2 id="contact-title" class="h-display">Talk to the studio</h2>
+        <p class="section-intro">Press, partnerships and playtest requests are welcome. Our official channels are opening soon — until then, reach the founder directly on GitHub.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/MAKSSMART" rel="noopener" target="_blank"><svg class="btn-icon-left" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.6 3 8.6 7.2 10 .5.1.7-.2.7-.5v-1.8c-2.9.6-3.6-1.4-3.6-1.4-.5-1.2-1.2-1.6-1.2-1.6-1-.7.1-.6.1-.6 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.5 1.2 3.1.9.1-.7.4-1.2.7-1.4-2.3-.3-4.8-1.2-4.8-5.2 0-1.1.4-2.1 1.1-2.8-.1-.3-.5-1.4.1-2.8 0 0 .9-.3 2.9 1.1a10 10 0 0 1 5.2 0c2-1.4 2.9-1.1 2.9-1.1.6 1.4.2 2.5.1 2.8.7.8 1.1 1.7 1.1 2.8 0 4-2.5 4.9-4.8 5.2.4.3.7 1 .7 2v2.9c0 .3.2.6.7.5 4.2-1.4 7.2-5.4 7.2-10C22.5 6.2 17.8 1.5 12 1.5z"/></svg>Message on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-lg" href="/" aria-label="Deadglaze Studios — Home">
+          <img class="brand-emblem" src="/assets/brand/deadglaze-emblem.svg" width="44" height="44" alt="" loading="lazy">
+          <svg class="brand-word" viewBox="0 0 298 40" width="298" height="40" role="img" aria-label="Deadglaze" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M0 0H20L30 10V30L20 40H0ZM7.5 7.5V32.5H17L22.5 27V13L17 7.5Z M36 0H60V7.5H43.5V16.25H56V23.75H43.5V32.5H60V40H36Z M66 40L77 0H87L98 40H90.2L88.3 33H75.7L73.8 40ZM77.6 26H86.4L82 9.8Z M104 0H124L134 10V30L124 40H104ZM111.5 7.5V32.5H121L126.5 27V13L121 7.5Z M150 0H170V7.5H153L147.5 13V27L153 32.5H162.5V25H156V17.5H170V30L160 40H150L140 30V10Z M176 0H183.5V32.5H198V40H176Z M204 40L215 0H225L236 40H228.2L226.3 33H213.7L211.8 40ZM215.6 26H224.4L220 9.8Z M242 0H268V7.5L251.5 32.5H268V40H242V32.5L258.5 7.5H242Z M274 0H298V7.5H281.5V16.25H294V23.75H281.5V32.5H298V40H274Z"/></svg>
+          <span class="brand-sub">Studios</span>
+        </a>
+        <p>Independent game studio crafting brutal, physics-driven multiplayer action.</p>
+      </div>
+      <nav class="footer-col" aria-label="Studio">
+        <h2>Studio</h2>
+        <ul>
+          <li><a href="/#studio">Studio</a></li>
+          <li><a href="/#technology">Technology</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Games">
+        <h2>Games</h2>
+        <ul>
+          <li><a href="/games/hockey-zombie/">Hockey Zombie Multiplayer</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Legal">
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/privacy.html">Privacy & legal</a></li>
+          <li><a href="/humans.txt">humans.txt</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Deadglaze Studios. All rights reserved. <span class="footer-note">All trademarks belong to their respective owners.</span></p>
+      <nav class="lang-switch" aria-label="Language">
+        <a href="/" hreflang="en" lang="en" title="English" data-lang="en" aria-current="true">EN</a>
+        <a href="/ru/" hreflang="ru" lang="ru" title="Русский" data-lang="ru">RU</a>
+        <a href="/uk/" hreflang="uk" lang="uk" title="Українська" data-lang="uk">UA</a>
+      </nav>
+    </div>
+  </footer>
 </body>
-
 </html>

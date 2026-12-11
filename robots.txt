@@ -1,9 +1,6 @@
-# ZombieDrift Studio - Robots.txt
-# https://zombiedrift.github.io
-
+# Deadglaze Studios
 User-agent: *
 Allow: /
-Disallow: /assets/fonts/
+Disallow: /404.html
 
-# Sitemap
 Sitemap: https://zombiedrift.github.io/sitemap.xml
