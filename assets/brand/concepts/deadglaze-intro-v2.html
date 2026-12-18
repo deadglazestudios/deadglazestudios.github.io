@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadglaze Studios: intro (concept v2)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; }
+  body { display: grid; place-items: center; overflow: hidden; }
+  .stage { position: relative; width: min(96vw, 96vh * 16 / 9); aspect-ratio: 16 / 9; cursor: pointer; overflow: hidden; background: #000; }
+  .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .layer { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage" title="Click to replay">
+
+  <!-- shared definitions -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="pool" cx="0.5" cy="0.4" r="0.65">
+        <stop offset="0" stop-color="#0b1c26"/><stop offset="1" stop-color="#020407"/>
+      </radialGradient>
+      <radialGradient id="deep" cx="0.5" cy="0.45" r="0.7">
+        <stop offset="0" stop-color="#113a4f"/><stop offset="1" stop-color="#03131c"/>
+      </radialGradient>
+      <radialGradient id="halo">
+        <stop offset="0" stop-color="#7fd6ff" stop-opacity="0.55"/>
+        <stop offset="0.45" stop-color="#3fa8dc" stop-opacity="0.18"/>
+        <stop offset="1" stop-color="#3fa8dc" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- the studio emblem skull (assets/brand/deadglaze-emblem.svg), split at the mouth so the jaw can drop -->
+      <linearGradient id="dgIce" x1="0.15" y1="0" x2="0.85" y2="1">
+        <stop offset="0" stop-color="#f4fcff"/><stop offset="0.55" stop-color="#bfe9fb"/><stop offset="1" stop-color="#6fb9da"/>
+      </linearGradient>
+      <mask id="dgCut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+        <polygon fill="#fff" points="32,2 56,14 54,38 42,61 22,61 10,38 8,14"/>
+        <polygon points="13,26 28.5,31 27.5,40.5 15.5,36.5"/>
+        <polygon points="51,26 35.5,31 36.5,40.5 48.5,36.5"/>
+        <polygon points="32,42 29,49.5 35,49.5"/>
+        <polygon points="12,51 52,51 52,53 12,53"/>
+        <rect x="23.4" y="52" width="1.7" height="5.6"/><rect x="28.4" y="52" width="1.7" height="6.4"/>
+        <rect x="33.9" y="52" width="1.7" height="6.4"/><rect x="38.9" y="52" width="1.7" height="5.6"/>
+        <polyline fill="none" stroke="#000" stroke-width="1.6" points="32,1 30.2,8.5 33.6,14.5 30.8,21.5"/>
+      </mask>
+      <clipPath id="upperClip"><rect x="0" y="0" width="64" height="52"/></clipPath>
+      <clipPath id="jawClip"><rect x="0" y="52" width="64" height="12"/></clipPath>
+      <g id="face">
+        <polygon fill="url(#dgIce)" points="32,2 56,14 54,38 42,61 22,61 10,38 8,14"/>
+        <polygon fill="#fff" fill-opacity="0.38" points="32,2 8,14 32,22"/>
+        <polygon fill="#0b2a3a" fill-opacity="0.16" points="32,2 56,14 32,22"/>
+        <polygon fill="#0b2a3a" fill-opacity="0.22" points="32,22 56,14 54,38 42,61 32,61"/>
+        <polygon fill="#fff" fill-opacity="0.10" points="32,22 8,14 10,38 22,61 32,61"/>
+      </g>
+      <!-- cold light inside the mouth: dark under the upper teeth, bright at the core -->
+      <linearGradient id="mawGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#01070b"/>
+        <stop offset="0.3" stop-color="#062638"/>
+        <stop offset="0.58" stop-color="#2f93c4"/>
+        <stop offset="0.74" stop-color="#9fe2ff"/>
+        <stop offset="1" stop-color="#1d5f80"/>
+      </linearGradient>
+      <filter id="mawBlur" x="-50%" y="-200%" width="200%" height="500%">
+        <feGaussianBlur stdDeviation="1.6"/>
+      </filter>
+      <g id="emblem">
+        <!-- what shows through the eye and nose holes: deep dark -->
+        <g fill="#01060a">
+          <polygon points="13,26 28.5,31 27.5,40.5 15.5,36.5"/>
+          <polygon points="51,26 35.5,31 36.5,40.5 48.5,36.5"/>
+          <polygon points="32,42 29,49.5 35,49.5"/>
+        </g>
+        <path class="maw" fill="url(#mawGrad)"/>
+        <g class="mawGlow" filter="url(#mawBlur)"><path class="maw" fill="#6fcff8"/></g>
+        <g clip-path="url(#upperClip)"><g mask="url(#dgCut)"><use href="#face"/></g></g>
+        <g class="jaw"><g clip-path="url(#jawClip)"><g mask="url(#dgCut)"><use href="#face"/></g></g></g>
+      </g>
+
+      <path id="slabShape" d="M114,106 L128,101 L170,107 L204,103 L238,104 L262,99 L300,106 L338,102 L362,104 L392,99 L406,112 L404,146 L411,170 L407,214 L403,240 L412,282 L406,318 L409,352 L402,388 L410,404 L382,412 L350,407 L314,411 L280,405 L244,410 L210,408 L176,412 L150,405 L118,410 L101,398 L104,356 L98,326 L106,290 L102,256 L104,224 L99,192 L107,160 L102,128 Z"/>
+      <clipPath id="slabClip"><use href="#slabShape"/></clipPath>
+
+      <filter id="underwater" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="21" result="n"/>
+        <feOffset id="uwFlow" in="n" dx="0" dy="0" result="nf"/>
+        <feDisplacementMap id="uwDisp" in="SourceGraphic" in2="nf" scale="12" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur id="uwBlur" in="d" stdDeviation="2.2"/>
+      </filter>
+      <filter id="haze" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="14"/>
+      </filter>
+      <filter id="chip" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="2" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+
+      <filter id="iceTex" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="5" seed="4" result="cloud"/>
+        <feColorMatrix in="cloud" type="matrix" result="frost" values="0 0 0 0 0.86  0 0 0 0 0.95  0 0 0 0 1  1.5 0 0 0 -0.82"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.03" numOctaves="4" seed="17" result="sweep"/>
+        <feColorMatrix in="sweep" type="matrix" result="streaks" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.2 0 0 0 -1.05"/>
+        <feTurbulence type="turbulence" baseFrequency="0.018" numOctaves="3" seed="8" result="t"/>
+        <feColorMatrix in="t" type="matrix" result="cracks" values="0 0 0 0 0.95  0 0 0 0 1  0 0 0 0 1  -12 0 0 0 1.08"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="1" seed="44" result="b"/>
+        <feColorMatrix in="b" type="matrix" result="bubbles" values="0 0 0 0 0.92  0 0 0 0 0.98  0 0 0 0 1  16 0 0 0 -11.6"/>
+        <feMerge result="tex">
+          <feMergeNode in="frost"/><feMergeNode in="streaks"/><feMergeNode in="cracks"/><feMergeNode in="bubbles"/>
+        </feMerge>
+        <feComposite in="tex" in2="SourceAlpha" operator="in"/>
+      </filter>
+      <radialGradient id="window" cx="0.5" cy="0.47" r="0.62">
+        <stop offset="0.2" stop-color="#fff" stop-opacity="0.16"/><stop offset="1" stop-color="#fff" stop-opacity="0.9"/>
+      </radialGradient>
+      <linearGradient id="tint" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#bfe9fb" stop-opacity="0.32"/>
+        <stop offset="0.5" stop-color="#6fb9da" stop-opacity="0.12"/>
+        <stop offset="1" stop-color="#2f7ea6" stop-opacity="0.38"/>
+      </linearGradient>
+      <filter id="rim" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4"/></filter>
+      <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+      <filter id="crackGlow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.2"/></filter>
+
+      <!-- the ice melting into frost: noise threshold slides from solid to gone -->
+      <filter id="meltF" filterUnits="userSpaceOnUse" x="0" y="0" width="960" height="540" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="33"/>
+        <feColorMatrix id="meltCM" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  7 0 0 0 1"/>
+      </filter>
+      <mask id="melt" maskUnits="userSpaceOnUse" x="0" y="0" width="960" height="540">
+        <rect width="960" height="540" fill="#fff" filter="url(#meltF)"/>
+      </mask>
+
+      <!-- steam / frost fog: noise-torn puffs; the noise streams with the wind -->
+      <filter id="vapor" filterUnits="userSpaceOnUse" x="-120" y="-80" width="1200" height="700" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02 0.03" numOctaves="4" seed="3" result="n"/>
+        <feOffset id="vapFlowA" in="n" dx="0" dy="0" result="nf"/>
+        <feDisplacementMap id="vapDisp" in="SourceGraphic" in2="nf" scale="26" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="4" result="bl"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.035 0.025" numOctaves="3" seed="9" result="n2"/>
+        <feOffset id="vapFlowB" in="n2" dx="0" dy="0" result="n2f"/>
+        <feColorMatrix in="n2f" type="matrix" result="wisps" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3 0 0 0 -0.6"/>
+        <feComposite in="bl" in2="wisps" operator="in"/>
+      </filter>
+      <filter id="fogF" filterUnits="userSpaceOnUse" x="-120" y="-80" width="1200" height="700" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="3" seed="41" result="n"/>
+        <feOffset id="fogFlow" in="n" dx="0" dy="0" result="nf"/>
+        <feDisplacementMap in="SourceGraphic" in2="nf" scale="40" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="9"/>
+      </filter>
+      <radialGradient id="puff">
+        <stop offset="0" stop-color="#eaf8ff" stop-opacity="0.95"/><stop offset="1" stop-color="#eaf8ff" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="fogPuff">
+        <stop offset="0" stop-color="#cfeaf6" stop-opacity="0.8"/><stop offset="1" stop-color="#cfeaf6" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="mistPuff">
+        <stop offset="0" stop-color="#d4e6ee" stop-opacity="0.85"/><stop offset="1" stop-color="#d4e6ee" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="mistF" filterUnits="userSpaceOnUse" x="-120" y="-80" width="1200" height="700">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02 0.035" numOctaves="4" seed="27" result="n"/>
+        <feOffset id="mistFlow" in="n" dx="0" dy="0" result="nf"/>
+        <feDisplacementMap in="SourceGraphic" in2="nf" scale="85" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="4"/>
+      </filter>
+
+      <!-- the dark tide -->
+      <filter id="tide" filterUnits="userSpaceOnUse" x="-60" y="-60" width="1080" height="660">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="4" seed="12" result="n"/>
+        <feOffset id="tideFlow" in="n" dx="0" dy="0" result="nf"/>
+        <feDisplacementMap in="SourceGraphic" in2="nf" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="7"/>
+      </filter>
+      <filter id="tideSoft" filterUnits="userSpaceOnUse" x="-60" y="-60" width="1080" height="660">
+        <feTurbulence type="fractalNoise" baseFrequency="0.01 0.025" numOctaves="3" seed="5" result="n"/>
+        <feOffset id="tideFlow2" in="n" dx="0" dy="0" result="nf"/>
+        <feDisplacementMap in="SourceGraphic" in2="nf" scale="90" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="16"/>
+      </filter>
+
+      <!-- DEADGLAZE wordmark, same letterforms as assets/brand/deadglaze-logo.svg -->
+      <path id="wordmark" fill-rule="evenodd" d="M0 0H20L30 10V30L20 40H0ZM7.5 7.5V32.5H17L22.5 27V13L17 7.5Z M36 0H60V7.5H43.5V16.25H56V23.75H43.5V32.5H60V40H36Z M66 40L77 0H87L98 40H90.2L88.3 33H75.7L73.8 40ZM77.6 26H86.4L82 9.8Z M104 0H124L134 10V30L124 40H104ZM111.5 7.5V32.5H121L126.5 27V13L121 7.5Z M150 0H170V7.5H153L147.5 13V27L153 32.5H162.5V25H156V17.5H170V30L160 40H150L140 30V10Z M176 0H183.5V32.5H198V40H176Z M204 40L215 0H225L236 40H228.2L226.3 33H213.7L211.8 40ZM215.6 26H224.4L220 9.8Z M242 0H268V7.5L251.5 32.5H268V40H242V32.5L258.5 7.5H242Z M274 0H298V7.5H281.5V16.25H294V23.75H281.5V32.5H298V40H274Z"/>
+      <clipPath id="wordClip"><use href="#wordmark"/></clipPath>
+      <linearGradient id="titleMetal" x1="0" y1="0" x2="0" y2="40" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#f4fcff"/>
+        <stop offset="0.42" stop-color="#cdeefc"/>
+        <stop offset="0.52" stop-color="#86bcd4"/>
+        <stop offset="0.62" stop-color="#a9d8ec"/>
+        <stop offset="1" stop-color="#4f87a0"/>
+      </linearGradient>
+      <!-- cold metal: chipped edges, pitted surface, a hard light from the upper left -->
+      <filter id="titleDamage" x="-4%" y="-25%" width="108%" height="150%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="3" seed="19" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.42" numOctaves="2" seed="7" result="pits"/>
+        <feColorMatrix in="pits" type="matrix" result="pitMask" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -9 0 0 0 6.5"/>
+        <feComposite in="d" in2="pitMask" operator="in" result="eroded"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.9 0.12" numOctaves="2" seed="3" result="brush"/>
+        <feColorMatrix in="brush" type="matrix" result="brushA" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.6 0 0 0 -0.75"/>
+        <feComposite in="brushA" in2="eroded" operator="in" result="brushIn"/>
+        <feGaussianBlur in="SourceAlpha" stdDeviation="0.7" result="ab"/>
+        <feSpecularLighting in="ab" surfaceScale="2.4" specularConstant="1" specularExponent="20" lighting-color="#e6f8ff" result="spec">
+          <feDistantLight azimuth="235" elevation="40"/>
+        </feSpecularLighting>
+        <feComposite in="spec" in2="eroded" operator="in" result="specIn"/>
+        <feMerge result="lit"><feMergeNode in="eroded"/><feMergeNode in="brushIn"/></feMerge>
+        <feComposite in="lit" in2="specIn" operator="arithmetic" k1="0" k2="1" k3="0.55" k4="0"/>
+      </filter>
+      <filter id="titleGlowF" x="-15%" y="-80%" width="130%" height="260%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/>
+        <feFlood flood-color="#5fd0ff"/>
+        <feComposite in2="b" operator="in"/>
+      </filter>
+      <filter id="titleFrost" x="-10%" y="-60%" width="120%" height="220%">
+        <feGaussianBlur id="titleBlur" stdDeviation="0"/>
+      </filter>
+      <linearGradient id="revealGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#fff"/><stop offset="0.85" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <mask id="titleReveal" maskUnits="userSpaceOnUse" x="-60" y="-40" width="440" height="140">
+        <rect id="revealRect" x="-60" y="-40" width="0" height="140" fill="url(#revealGrad)"/>
+      </mask>
+      <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+        <stop offset="0.5" stop-color="#fff" stop-opacity="0.85"/>
+        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+
+      <filter id="specks" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="13" result="g"/>
+        <feColorMatrix in="g" type="matrix" values="0 0 0 0 0.8  0 0 0 0 0.93  0 0 0 0 1  9 0 0 0 -6.4"/>
+        <feGaussianBlur stdDeviation="0.5"/>
+      </filter>
+      <filter id="grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="5" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+      <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.75">
+        <stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.75"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <div class="layer" id="cam">
+    <!-- 1. black water -->
+    <svg viewBox="0 0 960 540" aria-hidden="true">
+      <rect width="960" height="540" fill="url(#pool)"/>
+      <rect width="960" height="540" filter="url(#specks)" opacity="0.3"/>
+    </svg>
+
+    <!-- 2. the water inside the slab, behind the skull; melts away with the ice -->
+    <svg viewBox="0 0 960 540" aria-hidden="true">
+      <g mask="url(#melt)">
+        <g transform="translate(224 -41)">
+          <use href="#slabShape" fill="#000" opacity="0.55" filter="url(#soft)"/>
+          <g filter="url(#chip)"><g clip-path="url(#slabClip)">
+            <rect x="96" y="96" width="320" height="320" fill="url(#deep)"/>
+          </g></g>
+        </g>
+      </g>
+    </svg>
+
+    <!-- 3. the skull -->
+    <svg viewBox="0 0 960 540" aria-hidden="true">
+      <ellipse id="halo" cx="480" cy="212" rx="190" ry="170" fill="url(#halo)" opacity="0"/>
+      <g id="skull" opacity="0">
+        <g id="skullHaze" filter="url(#haze)" opacity="0.35">
+          <use href="#emblem" transform="translate(371.2 106.2) scale(3.4)"/>
+        </g>
+        <g filter="url(#underwater)">
+          <use href="#emblem" transform="translate(371.2 106.2) scale(3.4)"/>
+        </g>
+      </g>
+    </svg>
+
+    <!-- 4. the ice, with cracks; melts into frost fog -->
+    <svg viewBox="0 0 960 540" aria-hidden="true">
+      <g mask="url(#melt)">
+        <g transform="translate(224 -41)">
+          <g filter="url(#chip)">
+            <g clip-path="url(#slabClip)">
+              <rect x="96" y="96" width="320" height="320" fill="url(#tint)"/>
+              <ellipse cx="190" cy="170" rx="150" ry="40" transform="rotate(-35 190 170)" fill="#fff" opacity="0.1" filter="url(#soft)"/>
+              <rect x="96" y="96" width="320" height="320" fill="url(#window)" filter="url(#iceTex)"/>
+              <use href="#slabShape" fill="none" stroke="#eef9ff" stroke-width="14" opacity="0.45" filter="url(#rim)"/>
+              <use href="#slabShape" fill="none" stroke="#ffffff" stroke-width="10" opacity="0.35" filter="url(#rim)" transform="translate(4 4)"/>
+              <use href="#slabShape" fill="none" stroke="#04131c" stroke-width="12" opacity="0.4" filter="url(#rim)" transform="translate(-5 -5)"/>
+              <g id="cracks"></g>
+            </g>
+            <use href="#slabShape" fill="none" stroke="#f4fcff" stroke-width="1.6" opacity="0.7"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+
+    <!-- 5. steam and frost fog -->
+    <svg viewBox="0 0 960 540" aria-hidden="true">
+      <g id="fog" filter="url(#fogF)"></g>
+      <g id="steam" filter="url(#vapor)"></g>
+    </svg>
+
+    <!-- 6. DEADGLAZE -->
+    <svg viewBox="0 0 960 540" aria-hidden="true">
+      <g id="title" transform="translate(294 402) scale(1.25)" mask="url(#titleReveal)">
+        <g filter="url(#titleFrost)">
+          <use id="titleGlow" href="#wordmark" filter="url(#titleGlowF)" opacity="0"/>
+          <g filter="url(#titleDamage)"><use href="#wordmark" fill="url(#titleMetal)"/></g>
+          <rect id="sweep" x="-80" y="-10" width="60" height="60" fill="url(#sweepGrad)" clip-path="url(#wordClip)" transform="skewX(-20)" opacity="0"/>
+        </g>
+        <rect id="titleBar" x="0" y="52" width="298" height="2.2" fill="#8fdcff"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 7. the dark tide (transition out) -->
+  <svg viewBox="0 0 960 540" aria-hidden="true">
+    <path id="tideBand" fill="#000" opacity="0.6" filter="url(#tideSoft)"/>
+    <path id="tideBody" fill="#000" filter="url(#tide)"/>
+    <g id="mist" filter="url(#mistF)"></g>
+  </svg>
+
+  <!-- 8. finish -->
+  <svg viewBox="0 0 960 540" aria-hidden="true">
+    <rect width="960" height="540" fill="url(#vignette)"/>
+    <rect width="960" height="540" filter="url(#grain)" opacity="0.07" style="mix-blend-mode:overlay"/>
+    <rect id="fadeIn" width="960" height="540" fill="#000"/>
+  </svg>
+</div>
+
+<script>
+(() => {
+  // 0-0.5 black · 0.5-1.5 ice · 1.2-2.4 skull + cracks · 2.4-3.1 ice melts to frost, skull sharp
+  // 2.7-3.4 DEADGLAZE · 3.4-4.4 hold the logo · 4.4-5.6 dark tide · black to 6.0
+  const LOOP = 6;
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const easeInOut = (t) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(t));
+  const easeOut = (t) => 1 - Math.pow(1 - clamp(t), 3);
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  // slab local (512 box) -> stage coords
+  const SX = 224, SY = -41;
+
+  // ---------- cracks ----------
+  const crackG = $('cracks');
+  const cracks = [];
+  const crackSpecs = [
+    // [x, y, angle, steps, start]  in slab-local coords
+    [256, 104, 1.75, 16, 1.55], [118, 170, 0.35, 14, 1.68], [404, 250, 3.3, 15, 1.76],
+    [300, 408, -1.9, 12, 1.86], [150, 404, -1.1, 11, 1.95], [404, 130, 2.5, 10, 2.02],
+    [104, 300, -0.2, 12, 2.1],
+  ];
+  const walk = (x, y, a, steps) => {
+    const pts = [[x, y]];
+    for (let i = 0; i < steps; i++) {
+      a += (rnd() - 0.5) * 0.9;
+      const step = 8 + rnd() * 10;
+      x += Math.cos(a) * step; y += Math.sin(a) * step;
+      pts.push([x, y]);
+    }
+    return pts;
+  };
+  const toD = (pts) => 'M' + pts.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' L');
+  const plen = (pts) => pts.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
+  for (const [x, y, a, steps, start] of crackSpecs) {
+    const lines = [walk(x, y, a, steps)];
+    // a branch or two off the main line
+    const main = lines[0];
+    for (let b = 0; b < 2; b++) {
+      const at = main[Math.floor(main.length * (0.35 + rnd() * 0.35))];
+      lines.push(walk(at[0], at[1], a + (rnd() < 0.5 ? -1 : 1) * (0.6 + rnd() * 0.5), Math.floor(steps * 0.45)));
+    }
+    lines.forEach((pts, i) => {
+      const d = toD(pts), len = plen(pts);
+      const mk = (stroke, w, op, extra) => {
+        const el = document.createElementNS(NS, 'path');
+        el.setAttribute('d', d); el.setAttribute('fill', 'none');
+        el.setAttribute('stroke', stroke); el.setAttribute('stroke-width', w);
+        el.setAttribute('stroke-linecap', 'round'); el.setAttribute('stroke-linejoin', 'round');
+        el.setAttribute('stroke-dasharray', len.toFixed(1)); el.setAttribute('stroke-dashoffset', len.toFixed(1));
+        el.setAttribute('opacity', op);
+        if (extra) el.setAttribute('transform', extra);
+        crackG.appendChild(el);
+        return el;
+      };
+      const glow = mk('#bfefff', 4, 0.55); glow.setAttribute('filter', 'url(#crackGlow)');
+      const shade = mk('#021019', 2.2, 0.55, 'translate(1.2 1.4)');
+      const line = mk('#f4fcff', i ? 0.9 : 1.3, 0.95);
+      cracks.push({ els: [glow, shade, line], len, start: start + i * 0.08, dur: 0.32 + len / 900 });
+    });
+  }
+  function drawCracks(t) {
+    for (const c of cracks) {
+      const k = easeOut((t - c.start) / c.dur);
+      const off = (c.len * (1 - k)).toFixed(1);
+      for (const el of c.els) el.setAttribute('stroke-dashoffset', off);
+      // the fresh crack flares, then settles
+      c.els[0].setAttribute('opacity', (k > 0 ? 0.25 + 0.6 * Math.exp(-(t - c.start) * 5) : 0).toFixed(3));
+    }
+  }
+  const shake = (t) => {
+    let a = 0;
+    for (const s of crackSpecs) if (t > s[4]) a += 2.2 * Math.exp(-(t - s[4]) * 14);
+    if (t > 2.4) a += 3 * Math.exp(-(t - 2.4) * 8);   // the slab gives way
+    return a;
+  };
+
+  // ---------- skull ----------
+  const maws = document.querySelectorAll('.maw');
+  const jaws = document.querySelectorAll('.jaw');
+  const xl = (y) => 10 + 12 * (y - 38) / 23 + 1.4;
+  const xr = (y) => 54 - 12 * (y - 38) / 23 - 1.4;
+  function drawSkull(t) {
+    const show = smooth(1.2, 2.3, t);
+    const sharp = smooth(2.4, 3.1, t);
+    $('skull').setAttribute('opacity', (show * (0.85 + 0.15 * sharp)).toFixed(3));
+    $('uwBlur').setAttribute('stdDeviation', ((1 - show) * 7 + 2.2 * (1 - sharp)).toFixed(2));
+    $('uwDisp').setAttribute('scale', (12 * (1 - sharp)).toFixed(2));
+    $('uwFlow').setAttribute('dx', (Math.sin(t * 0.7) * 6).toFixed(1));
+    $('skullHaze').setAttribute('opacity', (0.3 + 0.25 * sharp).toFixed(3));
+    const breathe = 0.06 * Math.sin(t * 2.4);
+    $('halo').setAttribute('opacity', (show * (0.35 + 0.5 * sharp + breathe)).toFixed(3));
+
+    // the jaw drops slowly; the light inside the mouth comes up with it
+    const k = easeInOut((t - 1.9) / 1.1);
+    const drop = 5.5 * k;
+    const sy = 1 - 0.1 * k;
+    const tf = `translate(32 ${(52 + drop).toFixed(2)}) scale(1 ${sy.toFixed(3)}) translate(-32 -52)`;
+    jaws.forEach((j) => j.setAttribute('transform', tf));
+    const y1 = 50.4, y2 = 52 + drop + 6;
+    const d = `M${xl(y1).toFixed(2)},${y1} L${xr(y1).toFixed(2)},${y1} L${xr(y2).toFixed(2)},${y2} L${xl(y2).toFixed(2)},${y2} Z`;
+    maws.forEach((m) => m.setAttribute('d', d));
+    document.querySelectorAll('.mawGlow').forEach((g) => g.setAttribute('opacity', (0.1 + 0.4 * k + breathe * k).toFixed(3)));
+  }
+
+  // ---------- ice melt ----------
+  function drawMelt(t) {
+    const u = clamp((t - 2.4) / 0.75);
+    const b = 1 - 8.2 * u * u * (3 - 2 * u);
+    $('meltCM').setAttribute('values', `0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  7 0 0 0 ${b.toFixed(3)}`);
+  }
+
+  // ---------- steam and frost fog ----------
+  const steam = $('steam');
+  const fog = $('fog');
+  const puffs = [];
+  const mkEl = (parent, fill) => {
+    const el = document.createElementNS(NS, 'ellipse');
+    el.setAttribute('fill', fill); parent.appendChild(el); return el;
+  };
+  // resting steam off the slab sides (slab-local coords)
+  [[108,150,22,34,1],[88,140,24,30,.55],[106,250,18,40,.9],[84,270,22,28,.45],[108,360,18,30,.75],
+   [406,186,20,38,1],[428,176,24,28,.5],[408,300,18,36,.9],[430,320,22,26,.45],[404,392,16,20,.6]]
+    .forEach(([x, y, rx, ry, o]) => puffs.push({
+      el: mkEl(steam, 'url(#puff)'), kind: 'side', x0: x + SX, y0: y + SY, rx0: rx, ry0: ry, o0: o,
+      start: 2.4 + (x - 90) / 320 * 0.25 + rnd() * 0.15, dur: 1.5 + rnd() * 0.6,
+      spin: (rnd() < 0.5 ? -1 : 1) * (1.2 + rnd()), phase: rnd() * 6.28, curl: 26 + rnd() * 26, lift: (rnd() - 0.5) * 80,
+    }));
+  // the slab bursts into frost when it melts
+  for (let i = 0; i < 14; i++) {
+    const x = 340 + rnd() * 280, y = 72 + rnd() * 290;
+    puffs.push({
+      el: mkEl(fog, 'url(#fogPuff)'), kind: 'burst', x0: x, y0: y, rx0: 30 + rnd() * 24, ry0: 20 + rnd() * 16,
+      o0: 0.3 + rnd() * 0.2, born: 2.4 + rnd() * 0.35, dur: 1.4 + rnd() * 0.7,
+      spin: (rnd() < 0.5 ? -1 : 1) * (0.8 + rnd() * 0.9), phase: rnd() * 6.28, curl: 20 + rnd() * 30, lift: (rnd() - 0.5) * 120,
+    });
+  }
+  // low frost that lingers under the logo
+  for (let i = 0; i < 7; i++) {
+    puffs.push({
+      el: mkEl(fog, 'url(#fogPuff)'), kind: 'low', x0: 220 + i * 90 + rnd() * 40, y0: 488 + rnd() * 40,
+      rx0: 80 + rnd() * 40, ry0: 16 + rnd() * 8, o0: 0.16 + rnd() * 0.08, phase: rnd() * 6.28,
+    });
+  }
+  function drawSteam(t) {
+    const iceIn = smooth(0.6, 1.5, t);
+    for (const p of puffs) {
+      let x = p.x0, y = p.y0, rx = p.rx0, ry = p.ry0, o = p.o0, ang = 0;
+      if (p.kind === 'side') {
+        y += Math.sin(t * 1.3 + p.phase) * 3;
+        o *= iceIn;
+        const k = clamp((t - p.start) / p.dur);
+        if (k > 0) {
+          const e = k * k, th = p.phase + p.spin * 6.283 * k;
+          const r = p.curl * Math.sin(Math.PI * Math.min(1, k * 1.4));
+          x += 700 * e + r * (Math.cos(th) - Math.cos(p.phase));
+          y += r * (Math.sin(th) - Math.sin(p.phase)) + p.lift * e;
+          rx *= 1 + 2.4 * e; ry *= 1 + 0.5 * e; ang = 22 * Math.sin(th);
+          o *= 1 - smooth(0.45, 1, k);
+        }
+      } else if (p.kind === 'burst') {
+        const k = clamp((t - p.born) / p.dur);
+        if (k <= 0) { o = 0; }
+        else {
+          const e = easeOut(k), th = p.phase + p.spin * 6.283 * k;
+          const r = p.curl * Math.sin(Math.PI * Math.min(1, k * 1.3));
+          x += 420 * k * k + (x - 480) * 0.35 * e + r * (Math.cos(th) - Math.cos(p.phase));
+          y += (y - 215) * 0.3 * e + r * (Math.sin(th) - Math.sin(p.phase)) + p.lift * k * k;
+          rx *= 1 + 1.8 * e; ry *= 1 + 0.9 * e; ang = 25 * Math.sin(th);
+          o *= smooth(0, 0.12, k) * (1 - smooth(0.4, 1, k));
+        }
+      } else {
+        x += (t - 2.6) * 26 + Math.sin(t * 0.8 + p.phase) * 10;
+        o *= smooth(2.7, 3.6, t);
+      }
+      p.el.setAttribute('rx', rx.toFixed(1)); p.el.setAttribute('ry', ry.toFixed(1));
+      p.el.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+      p.el.setAttribute('opacity', clamp(o).toFixed(3));
+    }
+    const gust = smooth(2.3, 2.7, t) * (1 - smooth(3.6, 4.6, t));
+    const flow = 300 * smooth(2.2, 5, t) + 20 * t;
+    $('vapDisp').setAttribute('scale', (26 + 44 * gust).toFixed(1));
+    $('vapFlowA').setAttribute('dx', flow.toFixed(1));
+    $('vapFlowB').setAttribute('dx', (flow * 1.25).toFixed(1));
+    $('vapFlowA').setAttribute('dy', (Math.sin(t * 0.9) * 14).toFixed(1));
+    $('fogFlow').setAttribute('dx', (flow * 0.8).toFixed(1));
+  }
+
+  // ---------- DEADGLAZE ----------
+  function drawTitle(t) {
+    const r = easeInOut((t - 2.7) / 0.8);
+    $('revealRect').setAttribute('width', (440 * r).toFixed(1));
+    $('titleBlur').setAttribute('stdDeviation', (4 * (1 - smooth(2.7, 3.4, t))).toFixed(2));
+    $('titleGlow').setAttribute('opacity', (smooth(2.9, 3.5, t) * (0.5 + 0.08 * Math.sin(t * 2.4))).toFixed(3));
+    const bar = easeOut((t - 3.0) / 0.55);
+    $('titleBar').setAttribute('transform', `translate(149 0) scale(${bar.toFixed(3)} 1) translate(-149 0)`);
+    $('titleBar').setAttribute('opacity', bar.toFixed(3));
+    // a cold glint runs across the letters once they are set
+    const s = clamp((t - 3.45) / 0.6);
+    $('sweep').setAttribute('x', (-80 + 420 * s).toFixed(1));
+    $('sweep').setAttribute('opacity', (Math.sin(Math.PI * s) * 0.9).toFixed(3));
+  }
+
+  // ---------- the dark tide ----------
+  const mist = $('mist');
+  const mistPuffs = [];
+  for (let i = 0; i < 14; i++) {
+    mistPuffs.push({ el: mkEl(mist, 'url(#mistPuff)'), y: -20 + i * 42 + rnd() * 20, ph: rnd() * 6.28, rx: 26 + rnd() * 26, ry: 10 + rnd() * 10, lag: rnd() * 40 });
+  }
+  const edgeX = (front, y, t) =>
+    front + 40 * Math.sin(y * 0.021 + t * 1.5) + 20 * Math.sin(y * 0.055 - t * 2.2) + 26 * Math.sin(y * 0.009 + 1.3);
+  const tidePath = (front, t) => {
+    let d = `M-1400,-60 L${edgeX(front, -60, t).toFixed(1)},-60`;
+    for (let y = -48; y <= 600; y += 12) d += ` L${edgeX(front, y, t).toFixed(1)},${y}`;
+    return d + ' L-1400,600 Z';
+  };
+  function drawTide(t) {
+    const w = easeInOut((t - 4.4) / 1.25);
+    const front = -220 + w * 1360;
+    $('tideBody').setAttribute('d', tidePath(front, t));
+    $('tideBand').setAttribute('d', tidePath(front + 80, t + 0.6));
+    $('tideFlow').setAttribute('dx', (t * 46).toFixed(1));
+    $('tideFlow').setAttribute('dy', (Math.sin(t * 0.8) * 10).toFixed(1));
+    $('tideFlow2').setAttribute('dx', (t * 30).toFixed(1));
+    $('mistFlow').setAttribute('dx', (t * 60).toFixed(1));
+    const crest = Math.pow(Math.sin(Math.PI * clamp(w)), 0.6) * smooth(4.4, 4.7, t);
+    for (const m of mistPuffs) {
+      const y = m.y + Math.sin(t * 1.4 + m.ph) * 16;
+      const x = edgeX(front, y, t) - 6 - m.lag + Math.sin(t * 2.1 + m.ph) * 16;
+      m.el.setAttribute('rx', m.rx); m.el.setAttribute('ry', m.ry);
+      m.el.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(Math.sin(t + m.ph) * 25).toFixed(1)})`);
+      m.el.setAttribute('opacity', (0.6 * crest).toFixed(3));
+    }
+  }
+
+  // ---------- camera ----------
+  function drawCam(t) {
+    const push = 1.06 - 0.06 * easeOut((t - 0.5) / 3.2) + 0.012 * smooth(3.4, 4.6, t);
+    const a = shake(t);
+    const dx = a * Math.sin(t * 93), dy = a * Math.cos(t * 71);
+    $('cam').style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${push.toFixed(4)})`;
+    const flash = 1 + 0.05 * a;
+    const dim = 1 - 0.35 * smooth(4.5, 5.4, t);
+    $('cam').style.filter = `brightness(${(flash * dim).toFixed(3)})`;
+  }
+
+  function frame(t) {
+    $('fadeIn').setAttribute('opacity', (1 - easeOut((t - 0.5) / 1.0)).toFixed(3));
+    drawCam(t);
+    drawCracks(t);
+    drawSkull(t);
+    drawMelt(t);
+    drawSteam(t);
+    drawTitle(t);
+    drawTide(t);
+  }
+
+  let start = performance.now();
+  let held = null;
+  $('stage').addEventListener('click', () => { held = null; start = performance.now(); });
+  // seek(t) holds one frame, seek() resumes; used for checking stills and for recording
+  window.seek = (t) => { held = t ?? null; if (held == null) start = performance.now(); };
+  window.INTRO_LENGTH = LOOP;
+  const tick = (now) => {
+    const t = held ?? ((now - start) / 1000) % LOOP;
+    frame(t);
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

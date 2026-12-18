@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZombieNotes: an encyclopedia of zombie types | Deadglaze Studios</title>
+  <meta name="description" content="ZombieNotes is a library of zombie types, each written by a different author: where they come from, how they spread and how to survive them.">
+  <link rel="canonical" href="https://zombiedrift.github.io/ZombieNotes/">
+  <!-- Google Search Console: вставьте код вместо ВСТАВИТЬ_КОД и уберите знаки комментария вокруг тега.
+  <meta name="google-site-verification" content="ВСТАВИТЬ_КОД">
+  -->
+  <meta name="theme-color" content="#080706">
+  <meta property="og:site_name" content="ZombieNotes">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ZombieNotes: an encyclopedia of zombie types">
+  <meta property="og:description" content="Different zombies. Different authors. One library.">
+  <meta property="og:url" content="https://zombiedrift.github.io/ZombieNotes/">
+  <meta property="og:image" content="https://zombiedrift.github.io/ZombieNotes/images/og-home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A derelict ZombieNotes sign against the last light of a sunset">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#library">Skip to the library</a>
+  <header class="topbar">
+    <a href="/">&larr; Deadglaze Studios</a>
+    <nav aria-label="ZombieNotes">
+      <a href="./" aria-current="page">Library</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>
+        <picture>
+          <source media="(max-width: 560px)" srcset="images/scene-tall.webp" width="1000" height="1120">
+          <img src="images/scene-wide.webp" width="2400" height="1050" alt="ZombieNotes" fetchpriority="high">
+        </picture>
+      </h1>
+      <p class="tagline">Different zombies. Different authors. One library.</p>
+    </div>
+
+    <section class="library" id="library" aria-label="Zombie types">
+      <ul class="grid">
+        <!-- Готовая статья: карточка целиком является ссылкой. -->
+        <li>
+          <a class="card" href="zombies/cordyceps-infected.html">
+            <div class="card-head">
+              <span class="card-no">No. 001</span>
+              <h2>Cordyceps Infected</h2>
+            </div>
+            <div class="card-pic"><img src="images/cordyceps-infected.svg" width="600" height="800" alt="Backlit figure with tall fungal stalks growing from the head"></div>
+            <p class="card-meta">Fungal &middot; by Deadglaze Studios</p>
+          </a>
+        </li>
+
+        <!-- Статьи ещё нет: класс soon, штамп и никакой ссылки. -->
+        <li>
+          <div class="card soon">
+            <div class="card-head">
+              <span class="card-no">No. 002</span>
+              <h2>Feeding Dead</h2>
+            </div>
+            <div class="card-pic"><img src="images/feeding-dead.svg" width="600" height="800" alt="Hunched figure in profile, jaw hanging open"><span class="stamp">Coming soon</span></div>
+            <p class="card-meta">Unknown family <small>similar zombies appear in Andrey Kruz&rsquo;s novel series Epokha Myortvykh</small></p>
+          </div>
+        </li>
+        <li>
+          <div class="card soon">
+            <div class="card-head">
+              <span class="card-no">No. 003</span>
+              <h2>Viral Mutants</h2>
+            </div>
+            <div class="card-pic"><img src="images/viral-mutants.svg" width="600" height="800" alt="Figure with one hugely swollen shoulder"><span class="stamp">Coming soon</span></div>
+            <p class="card-meta">Viral family <small>similar zombies appear in Resident Evil</small></p>
+          </div>
+        </li>
+        <li>
+          <div class="card soon">
+            <div class="card-head">
+              <span class="card-no">No. 004</span>
+              <h2>Radiation Walkers</h2>
+            </div>
+            <div class="card-pic"><img src="images/radiation-walkers.svg" width="600" height="800" alt="Figure in a torn protective hood"><span class="stamp">Coming soon</span></div>
+            <p class="card-meta">Radiation family</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="call">
+        <h2>Write the next entry</h2>
+        <p>Pick a kind of zombie that isn&rsquo;t here yet and describe it in your own words. The entry carries your name. <a href="about.html#write">How to become an author</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p>ZombieNotes is a fan-made encyclopedia by Deadglaze Studios. Game and book titles belong to their owners and are used only to name where similar zombies appear.</p>
+  </footer>
+</body>
+</html>

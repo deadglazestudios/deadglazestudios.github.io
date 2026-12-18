@@ -3,3 +3,4 @@
 exclude:
   - README.md
   - _src
+  - ZombieNotes/README.md

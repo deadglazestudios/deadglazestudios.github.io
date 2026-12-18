@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!--
+  ШАБЛОН СТАТЬИ ZOMBIENOTES
+  1. Скопируйте файл и назовите копию по виду зомби: frozen-dead.html
+     (строчные латинские буквы и дефисы, без подчёркивания в начале).
+  2. Замените всё, что написано ЗАГЛАВНЫМИ_БУКВАМИ. SLUG — это имя файла без .html.
+  3. Текст на странице пишется на английском. Комментарии можно удалить.
+  Файлы, имя которых начинается с «_», GitHub Pages не публикует, поэтому сам шаблон на сайте не виден.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Заголовок для Google: «Название: семейство zombie | ZombieNotes», до 60 знаков -->
+  <title>ZOMBIE_NAME: FAMILY zombie | ZombieNotes</title>
+  <!-- Одно-два предложения о виде, до 155 знаков -->
+  <meta name="description" content="SHORT_DESCRIPTION">
+  <link rel="canonical" href="https://zombiedrift.github.io/ZombieNotes/zombies/SLUG.html">
+  <meta name="theme-color" content="#080706">
+  <meta property="og:site_name" content="ZombieNotes">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ZOMBIE_NAME: FAMILY zombie">
+  <meta property="og:description" content="SHORT_DESCRIPTION">
+  <meta property="og:url" content="https://zombiedrift.github.io/ZombieNotes/zombies/SLUG.html">
+  <!-- Картинка для превью ссылок: JPG 1200x630 (SVG соцсети не показывают).
+       Если своей нет, оставьте og-home.jpg. -->
+  <meta property="og:image" content="https://zombiedrift.github.io/ZombieNotes/images/og-home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A derelict ZombieNotes sign against the last light of a sunset">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#entry">Skip to the entry</a>
+  <header class="topbar">
+    <a href="/">&larr; Deadglaze Studios</a>
+    <nav aria-label="ZombieNotes">
+      <a href="../">Library</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </header>
+
+  <main class="page" id="entry">
+    <header class="page-head">
+      <h1>ZOMBIE_NAME</h1>
+      <!-- Блок автора. Дата: в datetime ГОД-МЕСЯЦ-ДЕНЬ, в тексте «31 January 2026».
+           Если есть редактор или переводчик, добавьте перед </p>:
+           &middot; Edited by NAME
+           &middot; Translated by NAME -->
+      <p class="byline"><strong>Written by AUTHOR_NAME</strong> &middot; <time datetime="2026-01-31">31 January 2026</time></p>
+    </header>
+
+    <div class="entry">
+      <!-- ИНФОБОКС: короткие ответы, по несколько слов. Неизвестно — пишите Unknown. -->
+      <aside class="infobox" aria-label="Quick facts">
+        <!-- Картинка 3:4 (например 600x800). В alt опишите, что на ней нарисовано.
+             Картинка чужая, но со свободной лицензией? Укажите автора и лицензию в блоке sources внизу. -->
+        <img src="../images/placeholder.svg" width="600" height="800" alt="WHAT_THE_PICTURE_SHOWS">
+        <dl>
+          <div><dt>Other names</dt><dd>OTHER_NAMES</dd></div>
+          <div><dt>Author</dt><dd>AUTHOR_NAME</dd></div>
+          <!-- Fungal / Viral / Magic / Radiation / Unknown или своё семейство -->
+          <div><dt>Family</dt><dd>FAMILY</dd></div>
+          <div><dt>Origin</dt><dd>WHERE_IT_CAME_FROM</dd></div>
+          <div><dt>How it spreads</dt><dd>HOW_IT_SPREADS</dd></div>
+          <div><dt>Alive or dead</dt><dd>ALIVE_OR_DEAD</dd></div>
+          <div><dt>Speed</dt><dd>SLOW_OR_FAST</dd></div>
+          <div><dt>Intelligence</dt><dd>INSTINCT_OR_SMART</dd></div>
+          <!-- Угроза от 1 до 5. Поставьте class="on" стольким <i>, какова угроза. -->
+          <div><dt>Threat</dt><dd>3 of 5 <span class="threat" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></dd></div>
+          <div><dt>Weaknesses</dt><dd>WEAKNESSES</dd></div>
+          <!-- Только названия игр, книг и фильмов. Без пересказа сюжета и чужих терминов.
+               Если таких нет, напишите: Original to ZombieNotes -->
+          <div><dt>Appears in</dt><dd>Similar zombies appear in <cite>TITLE</cite></dd></div>
+        </dl>
+      </aside>
+
+      <div class="prose">
+        <section>
+          <h2>Overview</h2>
+          <!-- Кто это и чем отличается от других зомби. Один-два абзаца. -->
+          <p>TEXT</p>
+        </section>
+
+        <section>
+          <h2>Origin</h2>
+          <!-- Откуда взялся вид. Если в основе реальная наука или легенда, отделите факты от вымысла. -->
+          <p>TEXT</p>
+        </section>
+
+        <section>
+          <h2>Infection</h2>
+          <!-- Как заражаются и что чувствует человек в первые часы и дни. -->
+          <p>TEXT</p>
+        </section>
+
+        <section>
+          <h2>Stages</h2>
+          <!-- Стадии со своими названиями. Пример карточек с картинками есть в cordyceps-infected.html -->
+          <ul>
+            <li><strong>STAGE_ONE</strong> (HOW_LONG): TEXT</li>
+            <li><strong>STAGE_TWO</strong> (HOW_LONG): TEXT</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Appearance</h2>
+          <!-- Как выглядит, как его узнать издалека. -->
+          <p>TEXT</p>
+        </section>
+
+        <section>
+          <h2>Behavior</h2>
+          <!-- Что делает, на что реагирует, один или группой. -->
+          <p>TEXT</p>
+        </section>
+
+        <section>
+          <h2>Weaknesses</h2>
+          <ul>
+            <li><strong>WEAKNESS</strong> TEXT</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>How to survive</h2>
+          <!-- Практические советы, по одному в пункте. -->
+          <ul>
+            <li>TEXT</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Related zombies</h2>
+          <!-- Ссылки на похожие статьи этой библиотеки. Ссылайтесь только на готовые. -->
+          <p><a href="cordyceps-infected.html">Cordyceps Infected</a></p>
+        </section>
+
+        <div class="sources">
+          <!-- Автор текста и картинок. Для свободной лицензии: Picture: NAME, CC BY 4.0, ссылка на источник. -->
+          <p>Text and pictures: AUTHOR_NAME.</p>
+        </div>
+
+        <a class="back" href="../">&larr; Back to the library</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <p>ZombieNotes is a fan-made encyclopedia by Deadglaze Studios. Game and book titles belong to their owners and are used only to name where similar zombies appear.</p>
+  </footer>
+</body>
+</html>

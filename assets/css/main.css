@@ -109,6 +109,7 @@ body::after {
 
 /* ---------- Buttons ---------- */
 .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+.actions-next { margin-top: 14px; }
 .btn {
   --btn-bg: transparent;
   position: relative; isolation: isolate;
@@ -175,6 +176,14 @@ body::after {
 }
 .main-nav a:hover, .main-nav a[aria-current="page"] { color: var(--text); }
 .main-nav a:hover::after, .main-nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+/* Five or more menu items: tighten them so the header still fits just above the mobile breakpoint */
+@media (min-width: 901px) and (max-width: 1120px) {
+  .main-nav li:first-child:nth-last-child(n+5) a,
+  .main-nav li:first-child:nth-last-child(n+5) ~ li a { padding-inline: 8px; font-size: 0.74rem; letter-spacing: 0.08em; }
+  .main-nav li:first-child:nth-last-child(n+5) a::after,
+  .main-nav li:first-child:nth-last-child(n+5) ~ li a::after { left: 8px; right: 8px; }
+}
 
 .lang-switch { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
 .lang-switch a {

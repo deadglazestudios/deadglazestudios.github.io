@@ -53,6 +53,10 @@ const PAGES = {
   privacy: { path: '/privacy.html', priority: '0.3', changefreq: 'yearly', og: '/assets/og/og-studio.jpg' },
 };
 
+// ZombieNotes is a separate hand-written site in /ZombieNotes/ (not generated here).
+// Languages without a `zombieNotes` block in their content file don't link to it.
+const ZOMBIE_NOTES = '/ZombieNotes/';
+
 const OG_ALT = {
   '/assets/og/og-studio.jpg': 'Deadglaze Studios — fractured ice skull emblem and logo on black ice',
   '/assets/og/og-hockey-zombie.jpg': 'Hockey Zombie Multiplayer by Deadglaze Studios — undead hockey player on a zombie-filled rink',
@@ -272,7 +276,8 @@ function header(lang, page) {
           <li><a href="${home}#studio">${t.ui.studio}</a></li>
           <li><a href="${home}#games"${page === 'game' ? ' aria-current="page"' : ''}>${t.ui.games}</a></li>
           <li><a href="${home}#technology">${t.ui.technology}</a></li>
-          <li><a href="${home}#contact">${t.ui.contact}</a></li>
+          <li><a href="${home}#contact">${t.ui.contact}</a></li>${t.zombieNotes ? `
+          <li><a href="${ZOMBIE_NOTES}">${t.zombieNotes.nav}</a></li>` : ''}
         </ul>
       </nav>
       ${langSwitch(lang, page)}
@@ -368,7 +373,10 @@ function homePage(lang) {
         <div class="actions">
           <a class="btn btn-primary" href="#games">${t.hero.ctaPrimary}${icon('arrow', 'btn-icon')}</a>
           <a class="btn btn-ghost" href="#studio">${t.hero.ctaSecondary}</a>
-        </div>
+        </div>${t.zombieNotes ? `
+        <div class="actions actions-next">
+          <a class="btn btn-ghost" href="${ZOMBIE_NOTES}">${t.zombieNotes.cta}${icon('arrow', 'btn-icon')}</a>
+        </div>` : ''}
       </div>
       <a class="hero-now" href="${gameUrl}">
         <span class="pulse-dot" aria-hidden="true"></span>
@@ -739,6 +747,7 @@ Allow: /
 Disallow: /404.html
 
 Sitemap: ${SITE.base}/sitemap.xml
+Sitemap: ${SITE.base}${ZOMBIE_NOTES}sitemap.xml
 `;
 }
 

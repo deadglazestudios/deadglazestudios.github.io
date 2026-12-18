@@ -46,6 +46,10 @@ export default {
     now: 'Now in development',
     scroll: 'Scroll',
   },
+  zombieNotes: {
+    nav: 'ZombieNotes',
+    cta: 'ZombieNotes: Zombie Library',
+  },
   studio: {
     kicker: '01 — The studio',
     title: 'Small team.<br>Big-budget mindset.',

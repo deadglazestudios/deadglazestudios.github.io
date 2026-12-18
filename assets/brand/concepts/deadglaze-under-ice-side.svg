@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Deadglaze Studios: the skull under the ice">
+  <title>Deadglaze Studios: under the ice (side view)</title>
+  <defs>
+    <linearGradient id="air" x1="0" y1="0" x2="0" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#04060a"/>
+      <stop offset="0.7" stop-color="#08121a"/>
+      <stop offset="1" stop-color="#132a36"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="226" x2="0" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#16394a"/>
+      <stop offset="0.3" stop-color="#0b2130"/>
+      <stop offset="1" stop-color="#020407"/>
+    </linearGradient>
+    <linearGradient id="slabFill" x1="0" y1="178" x2="0" y2="266" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e9f8ff"/>
+      <stop offset="0.14" stop-color="#a8def3"/>
+      <stop offset="0.5" stop-color="#5aaed2"/>
+      <stop offset="1" stop-color="#1c5878"/>
+    </linearGradient>
+
+    <!-- the studio emblem skull, same shape as assets/brand/deadglaze-emblem.svg -->
+    <linearGradient id="dgIce" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#f4fcff"/><stop offset="0.55" stop-color="#bfe9fb"/><stop offset="1" stop-color="#6fb9da"/>
+    </linearGradient>
+    <mask id="dgCut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <polygon fill="#fff" points="32,2 56,14 54,38 42,61 22,61 10,38 8,14"/>
+      <polygon points="13,26 28.5,31 27.5,40.5 15.5,36.5"/>
+      <polygon points="51,26 35.5,31 36.5,40.5 48.5,36.5"/>
+      <polygon points="32,42 29,49.5 35,49.5"/>
+      <polygon points="12,51 52,51 52,53 12,53"/>
+      <rect x="23.4" y="52" width="1.7" height="5.6"/><rect x="28.4" y="52" width="1.7" height="6.4"/>
+      <rect x="33.9" y="52" width="1.7" height="6.4"/><rect x="38.9" y="52" width="1.7" height="5.6"/>
+      <polyline fill="none" stroke="#000" stroke-width="1.6" points="32,1 30.2,8.5 33.6,14.5 30.8,21.5"/>
+    </mask>
+    <g id="emblem">
+      <g mask="url(#dgCut)">
+        <polygon fill="url(#dgIce)" points="32,2 56,14 54,38 42,61 22,61 10,38 8,14"/>
+        <polygon fill="#fff" fill-opacity="0.38" points="32,2 8,14 32,22"/>
+        <polygon fill="#0b2a3a" fill-opacity="0.16" points="32,2 56,14 32,22"/>
+        <polygon fill="#0b2a3a" fill-opacity="0.22" points="32,22 56,14 54,38 42,61 32,61"/>
+        <polygon fill="#fff" fill-opacity="0.10" points="32,22 8,14 10,38 22,61 32,61"/>
+      </g>
+    </g>
+
+    <!-- skull seen through moving water: refraction wobble + softness -->
+    <filter id="underwater" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.045" numOctaves="3" seed="21" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="1.6"/>
+    </filter>
+    <filter id="haze" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <linearGradient id="fadeGrad" x1="0" y1="300" x2="0" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="depth" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect x="0" y="240" width="512" height="272" fill="url(#fadeGrad)"/>
+    </mask>
+
+    <!-- ice: layered frost streaks, cracks, rough edges -->
+    <filter id="ice" x="-5%" y="-30%" width="110%" height="160%" color-interpolation-filters="sRGB">
+      <!-- long horizontal frozen layers -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.09" numOctaves="5" seed="11" result="layers"/>
+      <feColorMatrix in="layers" type="matrix" result="streaks"
+        values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.6 0 0 0 -1.15"/>
+      <!-- cloudy frosted patches -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="4" seed="4" result="cloud"/>
+      <feColorMatrix in="cloud" type="matrix" result="frost"
+        values="0 0 0 0 0.9  0 0 0 0 0.97  0 0 0 0 1  1.5 0 0 0 -0.72"/>
+      <!-- deep blue pockets -->
+      <feColorMatrix in="cloud" type="matrix" result="pockets"
+        values="0 0 0 0 0.08  0 0 0 0 0.3  0 0 0 0 0.45  0 -2.2 0 0 0.95"/>
+      <!-- hairline cracks from turbulence creases -->
+      <feTurbulence type="turbulence" baseFrequency="0.022 0.04" numOctaves="3" seed="8" result="t"/>
+      <feColorMatrix in="t" type="matrix" result="cracks"
+        values="0 0 0 0 0.95  0 0 0 0 1  0 0 0 0 1  -11 0 0 0 1.1"/>
+      <feMerge result="tex">
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="pockets"/>
+        <feMergeNode in="frost"/>
+        <feMergeNode in="streaks"/>
+        <feMergeNode in="cracks"/>
+      </feMerge>
+      <feComposite in="tex" in2="SourceAlpha" operator="in" result="inside"/>
+      <!-- break the outline so it looks hand-cut, not drawn -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="2" result="edgeN"/>
+      <feDisplacementMap in="inside" in2="edgeN" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- steam: soft blobs torn apart by noise -->
+    <filter id="vapor" x="-80%" y="-60%" width="260%" height="220%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03 0.012" numOctaves="4" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="38" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="3.5" result="b"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.045 0.014" numOctaves="3" seed="9" result="n2"/>
+      <feColorMatrix in="n2" type="matrix" result="wisps"
+        values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3 0 0 0 -0.9"/>
+      <feComposite in="b" in2="wisps" operator="in"/>
+    </filter>
+    <radialGradient id="puff">
+      <stop offset="0" stop-color="#eaf8ff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#eaf8ff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- floating specks and film grain -->
+    <filter id="specks" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="13" result="g"/>
+      <feColorMatrix in="g" type="matrix"
+        values="0 0 0 0 0.8  0 0 0 0 0.93  0 0 0 0 1  9 0 0 0 -6.3"/>
+      <feGaussianBlur stdDeviation="0.5"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="5" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="wave" x="-5%" y="-200%" width="110%" height="500%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04 0.2" numOctaves="2" seed="6" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="0.6"/>
+    </filter>
+    <radialGradient id="vignette" cx="0.5" cy="0.48" r="0.72">
+      <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.7"/>
+    </radialGradient>
+  </defs>
+
+  <!-- air and water -->
+  <rect width="512" height="232" fill="url(#air)"/>
+  <rect y="226" width="512" height="286" fill="url(#water)"/>
+
+  <!-- light falling through the ice -->
+  <g fill="#cfefff" filter="url(#soft)">
+    <polygon opacity="0.07" points="118,262 176,262 150,512 50,512"/>
+    <polygon opacity="0.05" points="226,262 270,262 292,512 196,512"/>
+    <polygon opacity="0.07" points="330,262 396,262 476,512 360,512"/>
+  </g>
+
+  <!-- the studio skull, under the ice -->
+  <g mask="url(#depth)">
+    <!-- cold glow around it -->
+    <g filter="url(#haze)" opacity="0.35">
+      <use href="#emblem" transform="translate(128 262) scale(4)"/>
+    </g>
+    <g filter="url(#underwater)" opacity="0.82">
+      <use href="#emblem" transform="translate(128 262) scale(4)"/>
+    </g>
+  </g>
+  <!-- water between us and it -->
+  <rect y="236" width="512" height="276" fill="#0a2230" opacity="0.32"/>
+  <rect y="236" width="512" height="276" filter="url(#specks)" opacity="0.5"/>
+
+  <!-- the ice slab -->
+  <g filter="url(#ice)">
+    <path fill="url(#slabFill)" d="M66,187 L82,181 C130,178 184,184 250,181 C318,178 380,184 432,180 L446,184 L455,193 L452,209 L460,222 C458,238 452,250 440,261 C380,265 300,260 240,264 C170,267 112,261 72,260 L60,248 L64,232 L54,214 L58,198 Z"/>
+  </g>
+  <!-- soft sheen -->
+  <ellipse cx="210" cy="198" rx="130" ry="8" fill="#ffffff" opacity="0.18" filter="url(#soft)"/>
+  <!-- submerged part of the slab, seen through the water -->
+  <rect x="40" y="229" width="432" height="40" fill="#0b2433" opacity="0.42"/>
+  <!-- water surface -->
+  <path d="M0,228 C80,227 160,229 256,228 C350,227 430,229 512,228" fill="none" stroke="#8fcfe9" stroke-opacity="0.4" stroke-width="1.4" filter="url(#wave)"/>
+
+  <!-- steam rising off both sides -->
+  <g filter="url(#vapor)">
+    <ellipse cx="62" cy="150" rx="18" ry="44" fill="url(#puff)"/>
+    <ellipse cx="44" cy="112" rx="22" ry="52" fill="url(#puff)" opacity="0.7"/>
+    <ellipse cx="86" cy="166" rx="12" ry="26" fill="url(#puff)" opacity="0.8"/>
+    <ellipse cx="30" cy="70" rx="24" ry="40" fill="url(#puff)" opacity="0.35"/>
+    <ellipse cx="452" cy="148" rx="18" ry="46" fill="url(#puff)"/>
+    <ellipse cx="472" cy="106" rx="22" ry="52" fill="url(#puff)" opacity="0.7"/>
+    <ellipse cx="428" cy="166" rx="12" ry="24" fill="url(#puff)" opacity="0.8"/>
+    <ellipse cx="486" cy="64" rx="24" ry="40" fill="url(#puff)" opacity="0.35"/>
+  </g>
+
+  <!-- finish: vignette and grain -->
+  <rect width="512" height="512" fill="url(#vignette)"/>
+  <rect width="512" height="512" filter="url(#grain)" opacity="0.07" style="mix-blend-mode:overlay"/>
+</svg>

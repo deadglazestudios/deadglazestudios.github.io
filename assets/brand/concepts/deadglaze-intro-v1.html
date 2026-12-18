@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadglaze Studios: intro (concept)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; }
+  body { display: grid; place-items: center; overflow: hidden; }
+  .stage { position: relative; width: min(94vmin, 760px); aspect-ratio: 1; cursor: pointer; }
+  .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .scene { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage" title="Click to replay">
+
+  <!-- shared definitions -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="pool" cx="0.5" cy="0.5" r="0.72">
+        <stop offset="0" stop-color="#0c1e28"/><stop offset="1" stop-color="#030508"/>
+      </radialGradient>
+      <radialGradient id="deep" cx="0.5" cy="0.46" r="0.7">
+        <stop offset="0" stop-color="#1b5671"/><stop offset="1" stop-color="#06202e"/>
+      </radialGradient>
+
+      <!-- the studio emblem skull (assets/brand/deadglaze-emblem.svg), split at the mouth so the jaw can drop -->
+      <linearGradient id="dgIce" x1="0.15" y1="0" x2="0.85" y2="1">
+        <stop offset="0" stop-color="#f4fcff"/><stop offset="0.55" stop-color="#bfe9fb"/><stop offset="1" stop-color="#6fb9da"/>
+      </linearGradient>
+      <mask id="dgCut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+        <polygon fill="#fff" points="32,2 56,14 54,38 42,61 22,61 10,38 8,14"/>
+        <polygon points="13,26 28.5,31 27.5,40.5 15.5,36.5"/>
+        <polygon points="51,26 35.5,31 36.5,40.5 48.5,36.5"/>
+        <polygon points="32,42 29,49.5 35,49.5"/>
+        <polygon points="12,51 52,51 52,53 12,53"/>
+        <rect x="23.4" y="52" width="1.7" height="5.6"/><rect x="28.4" y="52" width="1.7" height="6.4"/>
+        <rect x="33.9" y="52" width="1.7" height="6.4"/><rect x="38.9" y="52" width="1.7" height="5.6"/>
+        <polyline fill="none" stroke="#000" stroke-width="1.6" points="32,1 30.2,8.5 33.6,14.5 30.8,21.5"/>
+      </mask>
+      <clipPath id="upperClip"><rect x="0" y="0" width="64" height="52"/></clipPath>
+      <clipPath id="jawClip"><rect x="0" y="52" width="64" height="12"/></clipPath>
+      <g id="face">
+        <polygon fill="url(#dgIce)" points="32,2 56,14 54,38 42,61 22,61 10,38 8,14"/>
+        <polygon fill="#fff" fill-opacity="0.38" points="32,2 8,14 32,22"/>
+        <polygon fill="#0b2a3a" fill-opacity="0.16" points="32,2 56,14 32,22"/>
+        <polygon fill="#0b2a3a" fill-opacity="0.22" points="32,22 56,14 54,38 42,61 32,61"/>
+        <polygon fill="#fff" fill-opacity="0.10" points="32,22 8,14 10,38 22,61 32,61"/>
+      </g>
+      <g id="emblem">
+        <!-- the throat, only seen once the jaw drops -->
+        <ellipse id="throat" cx="32" cy="52" rx="12" ry="1.5" fill="#000306"/>
+        <g clip-path="url(#upperClip)"><g mask="url(#dgCut)"><use href="#face"/></g></g>
+        <g id="jaw"><g clip-path="url(#jawClip)"><g mask="url(#dgCut)"><use href="#face"/></g></g></g>
+      </g>
+
+      <path id="slabShape" d="M114,106 L128,101 L170,107 L204,103 L238,104 L262,99 L300,106 L338,102 L362,104 L392,99 L406,112 L404,146 L411,170 L407,214 L403,240 L412,282 L406,318 L409,352 L402,388 L410,404 L382,412 L350,407 L314,411 L280,405 L244,410 L210,408 L176,412 L150,405 L118,410 L101,398 L104,356 L98,326 L106,290 L102,256 L104,224 L99,192 L107,160 L102,128 Z"/>
+      <clipPath id="slabClip"><use href="#slabShape"/></clipPath>
+
+      <filter id="underwater" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="21" result="n"/>
+        <feOffset id="uwFlow" in="n" dx="0" dy="0" result="nf"/>
+        <feDisplacementMap in="SourceGraphic" in2="nf" scale="12" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="2.2"/>
+      </filter>
+      <filter id="haze" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="14"/>
+      </filter>
+      <filter id="chip" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="2" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+
+      <filter id="iceTex" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="5" seed="4" result="cloud"/>
+        <feColorMatrix in="cloud" type="matrix" result="frost" values="0 0 0 0 0.86  0 0 0 0 0.95  0 0 0 0 1  1.5 0 0 0 -0.82"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.03" numOctaves="4" seed="17" result="sweep"/>
+        <feColorMatrix in="sweep" type="matrix" result="streaks" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.2 0 0 0 -1.05"/>
+        <feTurbulence type="turbulence" baseFrequency="0.018" numOctaves="3" seed="8" result="t"/>
+        <feColorMatrix in="t" type="matrix" result="cracks" values="0 0 0 0 0.95  0 0 0 0 1  0 0 0 0 1  -12 0 0 0 1.08"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="1" seed="44" result="b"/>
+        <feColorMatrix in="b" type="matrix" result="bubbles" values="0 0 0 0 0.92  0 0 0 0 0.98  0 0 0 0 1  16 0 0 0 -11.6"/>
+        <feMerge result="tex">
+          <feMergeNode in="frost"/><feMergeNode in="streaks"/><feMergeNode in="cracks"/><feMergeNode in="bubbles"/>
+        </feMerge>
+        <feComposite in="tex" in2="SourceAlpha" operator="in"/>
+      </filter>
+      <radialGradient id="window" cx="0.5" cy="0.47" r="0.62">
+        <stop offset="0.2" stop-color="#fff" stop-opacity="0.22"/><stop offset="1" stop-color="#fff" stop-opacity="0.9"/>
+      </radialGradient>
+      <linearGradient id="tint" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#bfe9fb" stop-opacity="0.38"/>
+        <stop offset="0.5" stop-color="#6fb9da" stop-opacity="0.16"/>
+        <stop offset="1" stop-color="#2f7ea6" stop-opacity="0.42"/>
+      </linearGradient>
+      <filter id="rim" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4"/></filter>
+      <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+
+      <!-- steam: noise-torn puffs; the noise itself streams with the wind -->
+      <filter id="vapor" filterUnits="userSpaceOnUse" x="-80" y="-80" width="672" height="672" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02 0.03" numOctaves="4" seed="3" result="n"/>
+        <feOffset id="vapFlowA" in="n" dx="0" dy="0" result="nf"/>
+        <feDisplacementMap id="vapDisp" in="SourceGraphic" in2="nf" scale="26" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur id="vapBlur" in="d" stdDeviation="4" result="bl"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.035 0.025" numOctaves="3" seed="9" result="n2"/>
+        <feOffset id="vapFlowB" in="n2" dx="0" dy="0" result="n2f"/>
+        <feColorMatrix in="n2f" type="matrix" result="wisps" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3 0 0 0 -0.6"/>
+        <feComposite in="bl" in2="wisps" operator="in"/>
+      </filter>
+      <radialGradient id="puff">
+        <stop offset="0" stop-color="#eaf8ff" stop-opacity="0.95"/><stop offset="1" stop-color="#eaf8ff" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="mistPuff">
+        <stop offset="0" stop-color="#d4e6ee" stop-opacity="0.85"/><stop offset="1" stop-color="#d4e6ee" stop-opacity="0"/>
+      </radialGradient>
+
+      <filter id="mistF" filterUnits="userSpaceOnUse" x="-80" y="-80" width="672" height="672">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02 0.035" numOctaves="4" seed="27" result="n"/>
+        <feOffset id="mistFlow" in="n" dx="0" dy="0" result="nf"/>
+        <feDisplacementMap in="SourceGraphic" in2="nf" scale="85" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="4"/>
+      </filter>
+      <!-- the dark tide: a soft, smoky, current-driven edge -->
+      <filter id="tide" filterUnits="userSpaceOnUse" x="-40" y="-40" width="592" height="592">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="4" seed="12" result="n"/>
+        <feOffset id="tideFlow" in="n" dx="0" dy="0" result="nf"/>
+        <feDisplacementMap in="SourceGraphic" in2="nf" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="7"/>
+      </filter>
+      <filter id="tideSoft" filterUnits="userSpaceOnUse" x="-40" y="-40" width="592" height="592">
+        <feTurbulence type="fractalNoise" baseFrequency="0.01 0.025" numOctaves="3" seed="5" result="n"/>
+        <feOffset id="tideFlow2" in="n" dx="0" dy="0" result="nf"/>
+        <feDisplacementMap in="SourceGraphic" in2="nf" scale="90" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="16"/>
+      </filter>
+
+      <filter id="specks" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="13" result="g"/>
+        <feColorMatrix in="g" type="matrix" values="0 0 0 0 0.8  0 0 0 0 0.93  0 0 0 0 1  9 0 0 0 -6.4"/>
+        <feGaussianBlur stdDeviation="0.5"/>
+      </filter>
+      <filter id="grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="5" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+      <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.72">
+        <stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.7"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <div class="scene" id="scene">
+    <!-- 1. open water around the slab (static) -->
+    <svg viewBox="0 0 512 512" aria-hidden="true">
+      <rect width="512" height="512" fill="url(#pool)"/>
+      <rect width="512" height="512" filter="url(#specks)" opacity="0.35"/>
+      <use href="#slabShape" fill="#000" opacity="0.55" filter="url(#soft)"/>
+    </svg>
+
+    <!-- 2. water and the skull under the ice (animated) -->
+    <svg viewBox="0 0 512 512" aria-hidden="true">
+      <g filter="url(#chip)">
+        <g clip-path="url(#slabClip)">
+          <rect x="96" y="96" width="320" height="320" fill="url(#deep)"/>
+          <g id="skull">
+            <g filter="url(#haze)" opacity="0.4">
+              <use href="#emblem" transform="translate(140.8 142) scale(3.6)"/>
+            </g>
+            <g filter="url(#underwater)" opacity="0.8">
+              <use href="#emblem" transform="translate(140.8 142) scale(3.6)"/>
+            </g>
+          </g>
+          <rect x="96" y="96" width="320" height="320" fill="#0b2a3a" opacity="0.22"/>
+        </g>
+      </g>
+    </svg>
+
+    <!-- 3. the ice (static, so the browser keeps it cached) -->
+    <svg viewBox="0 0 512 512" aria-hidden="true">
+      <g filter="url(#chip)">
+        <g clip-path="url(#slabClip)">
+          <rect x="96" y="96" width="320" height="320" fill="url(#tint)"/>
+          <ellipse cx="190" cy="170" rx="150" ry="40" transform="rotate(-35 190 170)" fill="#fff" opacity="0.1" filter="url(#soft)"/>
+          <rect x="96" y="96" width="320" height="320" fill="url(#window)" filter="url(#iceTex)"/>
+          <use href="#slabShape" fill="none" stroke="#eef9ff" stroke-width="14" opacity="0.45" filter="url(#rim)"/>
+          <use href="#slabShape" fill="none" stroke="#ffffff" stroke-width="10" opacity="0.35" filter="url(#rim)" transform="translate(4 4)"/>
+          <use href="#slabShape" fill="none" stroke="#04131c" stroke-width="12" opacity="0.4" filter="url(#rim)" transform="translate(-5 -5)"/>
+        </g>
+        <use href="#slabShape" fill="none" stroke="#f4fcff" stroke-width="1.6" opacity="0.7"/>
+      </g>
+    </svg>
+
+    <!-- 4. steam, blown off by the wind -->
+    <svg viewBox="0 0 512 512" aria-hidden="true">
+      <g id="steam" filter="url(#vapor)"></g>
+    </svg>
+
+    <!-- 5. the dark tide rolling in from the left, with mist riding its edge -->
+    <svg viewBox="0 0 512 512" aria-hidden="true">
+      <path id="tideBand" fill="#000" opacity="0.6" filter="url(#tideSoft)"/>
+      <path id="tideBody" fill="#000" filter="url(#tide)"/>
+      <g id="mist" filter="url(#mistF)"></g>
+    </svg>
+  </div>
+
+  <!-- 6. finish: vignette, grain, fade from black at the start -->
+  <svg viewBox="0 0 512 512" aria-hidden="true">
+    <rect width="512" height="512" fill="url(#vignette)"/>
+    <rect width="512" height="512" filter="url(#grain)" opacity="0.07" style="mix-blend-mode:overlay"/>
+    <rect id="fadeIn" width="512" height="512" fill="#000"/>
+  </svg>
+</div>
+
+<script>
+(() => {
+  const LOOP = 10;          // seconds, includes the black hold at the end
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = (id) => document.getElementById(id);
+
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const easeInOut = (t) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(t));
+  // fixed pseudo-random so every play looks the same
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  // ---------- steam puffs ----------
+  // [x, y, rx, ry, opacity]: the resting steam from the still frame, plus a few gusts torn off the left edge
+  const resting = [
+    [108,150,22,34,1],[88,140,24,30,.55],[106,250,18,40,.9],[84,270,22,28,.45],[108,360,18,30,.75],
+    [406,186,20,38,1],[428,176,24,28,.5],[408,300,18,36,.9],[430,320,22,26,.45],[404,392,16,20,.6],
+  ];
+  const torn = [[104,130,18,26,.8],[100,210,20,30,.85],[106,300,18,28,.8],[102,380,16,24,.7],[104,250,16,22,.6],[108,170,14,20,.6],
+    [100,330,20,26,.8],[106,110,16,22,.7],[102,280,22,30,.9],[104,190,18,24,.75],[100,360,16,20,.6],[106,230,20,26,.8]];
+  const steam = $('steam');
+  const puffs = [];
+  const addPuff = (p, born) => {
+    const el = document.createElementNS(NS, 'ellipse');
+    el.setAttribute('fill', 'url(#puff)');
+    steam.appendChild(el);
+    puffs.push({
+      el, x0: p[0], y0: p[1], rx0: p[2], ry0: p[3], o0: p[4], born,
+      // wind reaches the left side first
+      start: (born ?? 1.1) + (p[0] - 90) / 320 * 0.7 + rnd() * 0.35,
+      dur: 3.4 + rnd() * 1.3,
+      spin: (rnd() < 0.5 ? -1 : 1) * (1.4 + rnd() * 1.1),
+      phase: rnd() * Math.PI * 2,
+      curl: 30 + rnd() * 30,
+      lift: (rnd() - 0.5) * 90,
+    });
+  };
+  resting.forEach((p) => addPuff(p, null));
+  torn.forEach((p, i) => addPuff(p, 1.5 + i * 0.28));
+
+  function drawSteam(t) {
+    for (const p of puffs) {
+      let x = p.x0, y = p.y0, rx = p.rx0, ry = p.ry0, o = p.o0, ang = 0;
+      // before the gust: steam just breathes in place
+      y += Math.sin(t * 1.3 + p.phase) * 3;
+      if (p.born != null) o *= smooth(p.born - 0.4, p.born + 0.2, t);
+      const k = clamp((t - p.start) / p.dur);
+      if (k > 0) {
+        const e = k * k;                           // picks up speed as the gust takes it
+        const theta = p.phase + p.spin * Math.PI * 2 * k;
+        const r = p.curl * Math.sin(Math.PI * Math.min(1, k * 1.4));
+        x += 600 * e + r * (Math.cos(theta) - Math.cos(p.phase));
+        y += r * (Math.sin(theta) - Math.sin(p.phase)) + p.lift * e;
+        rx *= 1 + 2.4 * e;                         // stretched by the wind
+        ry *= 1 + 0.5 * e;
+        ang = 22 * Math.sin(theta);
+        o *= 1 - smooth(0.5, 1, k);
+      }
+      p.el.setAttribute('rx', rx.toFixed(1));
+      p.el.setAttribute('ry', ry.toFixed(1));
+      p.el.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+      p.el.setAttribute('opacity', clamp(o).toFixed(3));
+    }
+    // the noise in the steam streams right and churns harder at the height of the gust
+    const gust = smooth(1.0, 2.6, t) * (1 - smooth(6.0, 8.0, t));
+    const flow = 340 * smooth(0.8, 7.5, t);
+    $('vapDisp').setAttribute('scale', (26 + 46 * gust).toFixed(1));
+    $('vapFlowA').setAttribute('dx', flow.toFixed(1));
+    $('vapFlowB').setAttribute('dx', (flow * 1.25).toFixed(1));
+    $('vapFlowA').setAttribute('dy', (Math.sin(t * 0.9) * 14).toFixed(1));
+  }
+
+  // ---------- the jaw ----------
+  function drawJaw(t) {
+    const k = easeInOut((t - 0.6) / 4.8);          // slow, heavy opening
+    const drop = 11 * k;                          // in emblem units (x3.6 on screen)
+    const sy = 1 - 0.14 * k;
+    $('jaw').setAttribute('transform', `translate(32 ${(52 + drop).toFixed(2)}) scale(1 ${sy.toFixed(3)}) translate(-32 -52)`);
+    $('throat').setAttribute('cy', (52 + drop * 0.45).toFixed(2));
+    $('throat').setAttribute('ry', (1.5 + drop * 0.55).toFixed(2));
+    $('throat').setAttribute('rx', (12 + drop * 0.4).toFixed(2));
+    // the water stirs a little as it opens
+    $('uwFlow').setAttribute('dx', (Math.sin(t * 0.7) * 6 + 12 * k).toFixed(1));
+    $('uwFlow').setAttribute('dy', (Math.cos(t * 0.5) * 4).toFixed(1));
+  }
+
+  // ---------- the dark tide ----------
+  const mist = $('mist');
+  const mistPuffs = [];
+  for (let i = 0; i < 12; i++) {
+    const el = document.createElementNS(NS, 'ellipse');
+    el.setAttribute('fill', 'url(#mistPuff)');
+    mist.appendChild(el);
+    mistPuffs.push({ el, y: -20 + i * 48 + rnd() * 24, ph: rnd() * 6.28, rx: 26 + rnd() * 26, ry: 10 + rnd() * 10, lag: rnd() * 40 });
+  }
+  const edgeX = (front, y, t) =>
+    front + 40 * Math.sin(y * 0.021 + t * 1.5) + 20 * Math.sin(y * 0.055 - t * 2.2) + 26 * Math.sin(y * 0.009 + 1.3);
+  const tidePath = (front, t) => {
+    let d = `M-900,-60 L${edgeX(front, -60, t).toFixed(1)},-60`;
+    for (let y = -48; y <= 572; y += 12) d += ` L${edgeX(front, y, t).toFixed(1)},${y}`;
+    return d + ' L-900,572 Z';
+  };
+
+  function drawTide(t) {
+    const w = easeInOut((t - 4.6) / 4.4);
+    const front = -180 + w * 760;
+    $('tideBody').setAttribute('d', tidePath(front, t));
+    $('tideBand').setAttribute('d', tidePath(front + 70, t + 0.6));
+    $('tideFlow').setAttribute('dx', (t * 46).toFixed(1));
+    $('tideFlow').setAttribute('dy', (Math.sin(t * 0.8) * 10).toFixed(1));
+    $('tideFlow2').setAttribute('dx', (t * 30).toFixed(1));
+    $('mistFlow').setAttribute('dx', (t * 60).toFixed(1));
+    // mist rides the crest of the tide
+    const crest = Math.pow(Math.sin(Math.PI * clamp(w)), 0.6) * smooth(4.6, 5.4, t);
+    for (const m of mistPuffs) {
+      const y = m.y + Math.sin(t * 1.4 + m.ph) * 16;
+      const x = edgeX(front, y, t) - 6 - m.lag + Math.sin(t * 2.1 + m.ph) * 16;
+      m.el.setAttribute('rx', m.rx);
+      m.el.setAttribute('ry', m.ry);
+      m.el.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(Math.sin(t + m.ph) * 25).toFixed(1)})`);
+      m.el.setAttribute('opacity', (0.6 * crest).toFixed(3));
+    }
+    // the skull sinks into the dark as the tide comes
+    $('skull').setAttribute('opacity', (1 - 0.8 * smooth(5.4, 8.6, t)).toFixed(3));
+    $('scene').style.filter = `brightness(${(1 - 0.3 * smooth(5.0, 8.4, t)).toFixed(3)})`;
+  }
+
+  function frame(t) {
+    $('fadeIn').setAttribute('opacity', (1 - smooth(0, 0.8, t)).toFixed(3));
+    drawJaw(t);
+    drawSteam(t);
+    drawTide(t);
+  }
+
+  // ?t=3.5 freezes a single frame (for checking stills)
+  const fixed = parseFloat(new URLSearchParams(location.search).get('t'));
+  if (!Number.isNaN(fixed)) { frame(fixed); return; }
+
+  let start = performance.now();
+  let held = null;
+  $('stage').addEventListener('click', () => { held = null; start = performance.now(); });
+  // seek(t) holds one frame, seek() resumes; handy for checking stills from the console
+  window.seek = (t) => { held = t ?? null; if (held == null) start = performance.now(); };
+  const tick = (now) => {
+    const t = held ?? ((now - start) / 1000) % LOOP;
+    frame(t);
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
