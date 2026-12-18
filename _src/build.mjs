@@ -19,7 +19,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = {
   name: 'Deadglaze Studios',
   shortName: 'Deadglaze',
-  base: 'https://zombiedrift.github.io',
+  base: 'https://deadglazestudios.github.io',
   updated: '2026-12-05',
   foundingDate: '2025',
   founder: { name: 'MAKSSMART', url: 'https://github.com/MAKSSMART' },

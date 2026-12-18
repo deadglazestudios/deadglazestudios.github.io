@@ -1,7 +1,7 @@
 # Deadglaze Studios — official website
 
 Independent game studio crafting brutal, physics-driven multiplayer action.
-Live site: <https://zombiedrift.github.io/> · Debut game: **Hockey Zombie Multiplayer** (PC, in development).
+Live site: <https://deadglazestudios.github.io/> · Debut game: **Hockey Zombie Multiplayer** (PC, in development).
 
 ## Structure
 

@@ -1,6 +1,6 @@
 # ZombieNotes: как добавить новый вид зомби
 
-Сайт: <https://zombiedrift.github.io/ZombieNotes/>
+Сайт: <https://deadglazestudios.github.io/ZombieNotes/>
 
 Это обычные HTML-файлы и один `style.css`. Сборка не нужна. Текст на сайте пишется на английском.
 
@@ -12,7 +12,7 @@
 4. **Добавьте карточку** в `index.html`. Скопируйте блок `<li>` с готовой статьёй Cordyceps Infected и поменяйте номер, название, картинку, ссылку, семейство и автора. Если карточка вида уже есть со штампом «Coming soon», замените её на этот вариант.
 5. **Добавьте адрес в `sitemap.xml`.** Только для готовых статей:
    ```xml
-   <url><loc>https://zombiedrift.github.io/ZombieNotes/zombies/frozen-dead.html</loc><lastmod>2026-01-31</lastmod></url>
+   <url><loc>https://deadglazestudios.github.io/ZombieNotes/zombies/frozen-dead.html</loc><lastmod>2026-01-31</lastmod></url>
    ```
 6. **Проверьте** страницу на телефоне и на компьютере и пройдите по всем ссылкам. Адрес чувствителен к регистру: `ZombieNotes`, а не `zombienotes`.
 

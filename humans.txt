@@ -4,7 +4,7 @@
   Studio: Deadglaze Studios
 
 /* GAMES */
-  Hockey Zombie Multiplayer — https://zombiedrift.github.io/games/hockey-zombie/
+  Hockey Zombie Multiplayer — https://deadglazestudios.github.io/games/hockey-zombie/
 
 /* SITE */
   Last update: 2026-12-05
