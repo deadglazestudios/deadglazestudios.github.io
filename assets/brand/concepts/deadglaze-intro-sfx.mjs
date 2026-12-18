@@ -1,4 +1,6 @@
-// Deadglaze intro: sound design v2 (6 s, 48 kHz stereo), fully procedural.
+// Deadglaze intro: sound design v3 (6 s, 48 kHz stereo).
+// Procedural score; the cracks and the slab break use CC0 field recordings from Freesound
+// (snippets in ./sfx-samples, sources in ./sfx-samples/CREDITS.md).
 // Renders stems with per-stem reverb sends and writes:
 //   dry.wav   the dry mix
 //   send.wav  the reverb send bus (convolved with ir.wav by ffmpeg afir)
@@ -9,6 +11,43 @@
 // Musical centre: D (36.7 / 73.4 Hz). Signature: an icy A5 -> D5 fall over a D resonance.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// ------------------------------------------------------------------ recorded snippets (16-bit PCM wav, 48 kHz)
+const SAMPLE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'sfx-samples');
+function loadWav(name) {
+  const b = fs.readFileSync(path.join(SAMPLE_DIR, name + '.wav'));
+  let o = 12, ch = 1, data = null;
+  while (o < b.length) {
+    const id = b.toString('ascii', o, o + 4), sz = b.readUInt32LE(o + 4);
+    if (id === 'fmt ') ch = b.readUInt16LE(o + 10);
+    if (id === 'data') { data = b.subarray(o + 8, o + 8 + sz); break; }
+    o += 8 + sz + (sz & 1);
+  }
+  const n = data.length / 2 / ch, L = new Float32Array(n), R = new Float32Array(n);
+  let pk = 1e-9;
+  for (let i = 0; i < n; i++) {
+    L[i] = data.readInt16LE(i * ch * 2) / 32768;
+    R[i] = ch > 1 ? data.readInt16LE(i * ch * 2 + 2) / 32768 : L[i];
+    pk = Math.max(pk, Math.abs(L[i]), Math.abs(R[i]));
+  }
+  for (let i = 0; i < n; i++) { L[i] /= pk; R[i] /= pk; }   // peak-normalised; placement sets the level
+  return { L, R, n };
+}
+const SAMPLES = {};
+const smp = (name) => (SAMPLES[name] ??= loadWav(name));
+// every snippet starts 30 ms before its onset, so `t` is when the crack is heard
+function place(s, name, t, gain, pan = 0, { width = 1, rate = 1 } = {}) {
+  const w = smp(name), st = Math.round((t - 0.03) * 48000);
+  const gl = Math.cos((clamp(pan, -1, 1) + 1) * Math.PI / 4) * 1.414, gr = Math.sin((clamp(pan, -1, 1) + 1) * Math.PI / 4) * 1.414;
+  const len = Math.floor(w.n / rate);
+  for (let k = 0; k < len; k++) {
+    const p = k * rate, i0 = Math.floor(p), fr = p - i0, i1 = Math.min(w.n - 1, i0 + 1);
+    const l = w.L[i0] * (1 - fr) + w.L[i1] * fr, r = w.R[i0] * (1 - fr) + w.R[i1] * fr;
+    const m = (l + r) / 2, sd = (l - r) / 2 * width;
+    s.addLR(st + k, (m + sd) * gain * gl, (m - sd) * gain * gr);
+  }
+}
 
 const SR = 48000, LEN = 6.0, N = Math.round(SR * LEN);
 const out = process.argv[2] || '.';
@@ -41,7 +80,7 @@ const stem = (gain, send) => ({
 const AMB = stem(1.0, 0.35);      // drone, rumble, frozen wind, distant ice
 const ICE = stem(1.0, 0.4);       // formation: shimmer, particles, creaks, resonance, reverse swell
 const PULSE = stem(1.0, 0.3);     // the skull: pulse, activation
-const CRACK = stem(1.0, 0.22);    // impacts: layered cracks
+const CRACK = stem(1.4, 0.22);    // impacts: layered cracks
 const HIT = stem(1.45, 0.45);      // the slab gives way: suction, sub, bass hit, shatter
 const DEBRIS = stem(0.8, 0.35);   // shards and crystalline debris
 const LOGO = stem(1.0, 0.5);      // DEADGLAZE strike, metallic resonance, glint
@@ -222,43 +261,32 @@ function reversed(s, end, len, gen, pan = 0) {
   for (const t of [1.24, 1.47, 1.66, 1.79, 1.93]) { tick(PULSE, t, 0.14, (rnd() - 0.5) * 0.8, 0.7); }
 }
 
-// ------------------------------------------------------------------ 4. CRACKS (2.0 / 2.17 / 2.28): four layers each
+// ------------------------------------------------------------------ 4. CRACKS (2.0 / 2.17 / 2.28): four layers each, from recordings
+// [sharp, fracture, crunches] per impact; different takes so the three cracks are not copies
+const CRACK_TAKES = [
+  ['sharp-a', 'fracture-a', ['crunch-a', 'crunch-c', 'crunch-b']],
+  ['sharp-b', 'fracture-b', ['crunch-b', 'crunch-a']],
+  ['sharp-c', 'fracture-a', ['crunch-c', 'crunch-b']],
+];
+let crackNo = 0;
 function crack(t, s, pan) {
-  const st = at(t);
-  // 1. the sharp initial crack: a hard click and a bright, very short noise burst
-  const hp = svf();
-  for (let k = 0; k < at(0.03); k++) {
-    const tt = k / SR;
-    CRACK.add(st + k, (nz() * Math.exp(-tt / 0.0011) * 0.9 + hp(nz(), 3600, 0.8).hp * Math.exp(-tt / 0.006) * 0.8) * s, pan);
-  }
-  // 2. the structural fracture: a low-mid crunch (grains of fracture) and the slab's weight
-  const lp = svf();
-  const grains = 7 + Math.round(rnd() * 4);
-  const gt = Array.from({ length: grains }, () => Math.pow(rnd(), 1.6) * 0.14).sort((a, b) => a - b);
-  for (let k = 0; k < at(0.25); k++) {
-    const tt = k / SR;
-    let env = 0;
-    for (const g of gt) { const d = tt - g; if (d >= 0) env += Math.exp(-d / 0.008); }
-    CRACK.add(st + k, lp(nz(), 650, 0.9).lp * env * 0.55 * s * Math.exp(-tt / 0.12), pan * 0.6);
-  }
-  thump(CRACK, t, 0.75 * s, 120, 58, 0.03, 0.13, 0.002, pan * 0.2);
-  // heavier plate modes (lower than v1, so it reads as thick ice, not glass)
-  for (const [f, d, a] of [[430, 0.07, 0.25], [940, 0.05, 0.2], [1610, 0.035, 0.14], [2600, 0.025, 0.1]]) {
-    const ff = f * (0.93 + rnd() * 0.14), ph = rnd() * TAU;
-    for (let k = 0; k < at(d * 6); k++) { const tt = k / SR; CRACK.add(st + k, Math.sin(TAU * ff * tt + ph) * Math.exp(-tt / d) * a * s, pan); }
-  }
-  pew(CRACK, t + 0.006, 0.17 * s, pan + 0.1);   // the frozen-lake signature, quieter than v1
-  // 3. secondary cracks following the branches
-  for (let j = 0; j < 3; j++) {
-    const tj = t + 0.05 + rnd() * 0.16, pj = clamp(pan + (rnd() - 0.5) * 0.8, -0.8, 0.8), sj = s * (0.3 + rnd() * 0.2);
-    const sj0 = at(tj);
-    for (let k = 0; k < at(0.02); k++) { const tt = k / SR; CRACK.add(sj0 + k, nz() * Math.exp(-tt / 0.0018) * 0.8 * sj, pj); }
-    thump(CRACK, tj, 0.25 * sj, 160, 90, 0.02, 0.05, 0.002, pj);
-  }
-  // 4. crystalline debris: fine ticks running along the line, thinning out
-  for (let i = 0; i < 55 * s; i++) {
+  const [sharp, fracture, crunches] = CRACK_TAKES[crackNo++];
+  // 1. the sharp initial crack (recorded)
+  place(CRACK, sharp, t, 0.72 * s, pan, { width: 0.5 });
+  // 2. the structural fracture: a recorded lake-ice fracture, pitched down a touch for weight, plus a sub under it
+  place(CRACK, fracture, t + 0.004, 0.78 * s, pan * 0.5, { width: 0.6, rate: 0.9 });
+  thump(CRACK, t, 0.4 * s, 110, 56, 0.03, 0.12, 0.002, pan * 0.2);
+  pew(CRACK, t + 0.006, 0.1 * s, pan + 0.1);   // the frozen-lake chirp: a quiet thread of identity
+  // 3. secondary cracks following the branches (recorded crunches)
+  crunches.forEach((c, j) => {
+    const tj = t + 0.06 + j * 0.05 + rnd() * 0.05, pj = clamp(pan + (j % 2 ? 0.35 : -0.35) * (0.6 + rnd() * 0.4), -0.8, 0.8);
+    place(CRACK, c, tj, (0.34 - 0.06 * j) * s, pj, { width: 0.7, rate: 0.95 + rnd() * 0.1 });
+  });
+  // 4. crystalline debris along the line: a recorded crackle run plus a few fine ticks
+  place(DEBRIS, 'crackle-run', t + 0.03, 0.28 * s, clamp(pan * 1.3, -0.8, 0.8), { width: 0.8 });
+  for (let i = 0; i < 22 * s; i++) {
     const u = Math.pow(rnd(), 1.8);
-    tick(DEBRIS, t + 0.015 + u * (0.3 + 0.2 * s), (0.12 + rnd() * 0.16) * s * (1 - 0.7 * u), clamp(pan + (rnd() - 0.5) * 0.9 * (0.3 + u), -0.85, 0.85), 0.65 + rnd() * 0.5);
+    tick(DEBRIS, t + 0.015 + u * (0.3 + 0.2 * s), (0.08 + rnd() * 0.1) * s * (1 - 0.7 * u), clamp(pan + (rnd() - 0.5) * 0.9 * (0.3 + u), -0.85, 0.85), 0.65 + rnd() * 0.5);
   }
 }
 crack(2.0, 1.0, -0.05);
@@ -289,14 +317,19 @@ crack(2.28, 0.62, 0.35);
       HIT.add(st + k, Math.tanh(x * 1.3) * 0.32 * e, 0);
     }
   }
-  // the icy shatter: a bright crash plus a dense burst of fragments (mixed with darker shards so it is ice, not glass)
+  // the break itself: two recorded lake-ice fractures, centred, with the recorded crack tails spreading out
+  place(HIT, 'fracture-big', T, 0.95, 0, { width: 0.5, rate: 0.92 });
+  place(HIT, 'fracture-big2', T + 0.05, 0.45, 0.1, { width: 0.8 });
+  place(HIT, 'crack-tail', T + 0.02, 0.3, -0.15, { width: 1 });
+  place(DEBRIS, 'shatter-tail', T + 0.06, 0.42, 0.1, { width: 1 });
+  // the icy shatter: a bright crash plus a burst of fragments (mixed with darker shards so it is ice, not glass)
   {
     const hp = svf(), st = at(T);
     for (let k = 0; k < at(0.6); k++) {
       const tt = k / SR;
-      HIT.add(st + k, hp(nz(), 3000, 0.7).hp * Math.min(1, tt / 0.001) * Math.exp(-tt / 0.07) * 0.42, (rnd() - 0.5) * 0.3);
+      HIT.add(st + k, hp(nz(), 3000, 0.7).hp * Math.min(1, tt / 0.001) * Math.exp(-tt / 0.07) * 0.2, (rnd() - 0.5) * 0.3);
     }
-    for (let i = 0; i < 150; i++) {
+    for (let i = 0; i < 70; i++) {
       const u = Math.pow(rnd(), 2.2);
       tick(HIT, T + 0.002 + u * 0.28, (0.12 + rnd() * 0.22) * (1 - 0.6 * u), (rnd() - 0.5) * 1.1, 0.55 + rnd() * 0.7);
     }
@@ -305,7 +338,7 @@ crack(2.28, 0.62, 0.35);
   // crystalline debris scattering wide, slowing down, with a few late bounces
   for (let i = 0; i < 380; i++) {
     const u = Math.pow(rnd(), 1.35), t = T + 0.05 + u * 1.0;
-    tick(DEBRIS, t, (0.04 + rnd() * 0.12) * (1 - 0.85 * u), (rnd() - 0.5) * 1.6, 0.7 + rnd() * 0.55);
+    tick(DEBRIS, t, (0.03 + rnd() * 0.08) * (1 - 0.85 * u), (rnd() - 0.5) * 1.6, 0.7 + rnd() * 0.55);
   }
   // a subtle atmospheric tail: frost hanging in the air after the break
   {
