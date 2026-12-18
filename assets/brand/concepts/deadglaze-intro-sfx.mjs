@@ -1,220 +1,395 @@
-// Procedural sound design for the Deadglaze intro (6 s, 48 kHz stereo).
-// Writes dry.wav (the mix) and ir.wav (a cold hall impulse response for ffmpeg afir).
+// Deadglaze intro: sound design v2 (6 s, 48 kHz stereo), fully procedural.
+// Renders stems with per-stem reverb sends and writes:
+//   dry.wav   the dry mix
+//   send.wav  the reverb send bus (convolved with ir.wav by ffmpeg afir)
+//   ir.wav    a cold hall impulse response
+// Usage: node deadglaze-intro-sfx.mjs <outDir>
+// Picture cues (from deadglaze-intro.html): ice forms 0.45-1.75 · skull rises 1.0-2.35 (recognisable ~1.6)
+// impacts 2.0 / 2.17 / 2.28 · slab gives way 2.42 · DEADGLAZE 2.86 · glint 3.56 · darkness 4.5-5.75 · black 6.0
+// Musical centre: D (36.7 / 73.4 Hz). Signature: an icy A5 -> D5 fall over a D resonance.
 import fs from 'node:fs';
 import path from 'node:path';
 
 const SR = 48000, LEN = 6.0, N = Math.round(SR * LEN);
 const out = process.argv[2] || '.';
-const L = new Float32Array(N), R = new Float32Array(N);
-
+const TAU = Math.PI * 2;
 let seed = 1234567;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 const nz = () => rnd() * 2 - 1;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
-const TAU = Math.PI * 2;
-
-// simple filters
+const at = (t) => Math.round(t * SR);
 const onePoleLP = (fc) => { const a = Math.exp(-TAU * fc / SR); let y = 0; return (x) => (y = (1 - a) * x + a * y); };
 const svf = () => { let lp = 0, bp = 0; return (x, fc, q) => { const f = 2 * Math.sin(Math.PI * Math.min(fc, SR / 6) / SR); const hp = x - lp - bp / q; bp += f * hp; lp += f * bp; return { lp, bp, hp }; }; };
+const D1 = 36.71, D2 = 73.42, A2 = 110, D5 = 587.33, A5 = 880;
 
-const add = (i, v, pan = 0) => { if (i < 0 || i >= N) return; const gl = Math.cos((pan + 1) * Math.PI / 4), gr = Math.sin((pan + 1) * Math.PI / 4); L[i] += v * gl * 1.414; R[i] += v * gr * 1.414; };
-const at = (t) => Math.round(t * SR);
+// ------------------------------------------------------------------ stems and the reverb send bus
+const DRY_L = new Float32Array(N), DRY_R = new Float32Array(N), SEND_L = new Float32Array(N), SEND_R = new Float32Array(N);
+const stem = (gain, send) => ({
+  gain, send,
+  add(i, v, pan = 0) {
+    if (i < 0 || i >= N) return;
+    const p = clamp(pan, -1, 1), gl = Math.cos((p + 1) * Math.PI / 4) * 1.414, gr = Math.sin((p + 1) * Math.PI / 4) * 1.414;
+    const l = v * gl * this.gain, r = v * gr * this.gain;
+    DRY_L[i] += l; DRY_R[i] += r; SEND_L[i] += l * this.send; SEND_R[i] += r * this.send;
+  },
+  addLR(i, l, r) {
+    if (i < 0 || i >= N) return;
+    DRY_L[i] += l * this.gain; DRY_R[i] += r * this.gain; SEND_L[i] += l * this.gain * this.send; SEND_R[i] += r * this.gain * this.send;
+  },
+});
+const AMB = stem(1.0, 0.35);      // drone, rumble, frozen wind, distant ice
+const ICE = stem(1.0, 0.4);       // formation: shimmer, particles, creaks, resonance, reverse swell
+const PULSE = stem(1.0, 0.3);     // the skull: pulse, activation
+const CRACK = stem(1.0, 0.22);    // impacts: layered cracks
+const HIT = stem(1.45, 0.45);      // the slab gives way: suction, sub, bass hit, shatter
+const DEBRIS = stem(0.8, 0.35);   // shards and crystalline debris
+const LOGO = stem(1.0, 0.5);      // DEADGLAZE strike, metallic resonance, glint
+const SIG = stem(1.0, 0.6);       // the closing signature and dark tail
 
-// ---------------------------------------------------------------- tiny ice tick (crystal forming / crackle)
-function tick(t, amp, pan, bright = 1) {
-  const f = (2600 + rnd() * 5200) * bright, f2 = f * (1.47 + rnd() * 0.3);
-  const dec = 0.004 + rnd() * 0.012, n = at(dec * 6), s = at(t);
+// ------------------------------------------------------------------ building blocks
+// a tiny ice tick: particles, debris, crackle (bright < 1 is darker and heavier)
+function tick(s, t, amp, pan, bright = 1) {
+  const f = (2200 + rnd() * 4600) * bright, f2 = f * (1.47 + rnd() * 0.3);
+  const dec = 0.004 + rnd() * 0.012, n = at(dec * 6), st = at(t);
   for (let k = 0; k < n; k++) {
     const tt = k / SR, e = Math.exp(-tt / dec);
     const v = (Math.sin(TAU * f * tt) * 0.7 + Math.sin(TAU * f2 * tt) * 0.3) * e + (k < 24 ? nz() * (1 - k / 24) * 0.8 : 0);
-    add(s + k, v * amp, pan);
+    s.add(st + k, v * amp, pan);
   }
 }
-
-// ---------------------------------------------------------------- the frozen-lake "pew": a dispersive chirp falling in pitch
-function pew(t, amp, pan, f0 = 5200, f1 = 260, dur = 0.16) {
-  const s = at(t), n = at(dur * 1.6);
+// the frozen-lake chirp: kept from v1, used sparingly as part of the identity
+function pew(s, t, amp, pan, f0 = 5200, f1 = 260, dur = 0.16) {
+  const st = at(t), n = at(dur * 1.6);
   let ph = 0;
   for (let k = 0; k < n; k++) {
-    const tt = k / SR, u = clamp(tt / dur);
-    const f = f0 * Math.pow(f1 / f0, Math.pow(u, 0.55));
+    const tt = k / SR, u = clamp(tt / dur), f = f0 * Math.pow(f1 / f0, Math.pow(u, 0.55));
     ph += TAU * f / SR;
-    const e = Math.min(1, tt / 0.0015) * Math.exp(-tt / (dur * 0.42));
-    add(s + k, Math.sin(ph) * e * amp, pan);
+    s.add(st + k, Math.sin(ph) * Math.min(1, tt / 0.0015) * Math.exp(-tt / (dur * 0.42)) * amp, pan);
   }
 }
-
-// ---------------------------------------------------------------- an ice crack: snap + modal ring + low thump + pew + running crackle
-function crack(t, s, pan) {
+// pitch-dropping sine thump (sub impacts, pulses)
+function thump(s, t, amp, f0, f1, drop, decay, attack = 0.003, pan = 0) {
   const st = at(t);
-  // the snap: a broadband click with a hard body
-  const bp = svf();
-  for (let k = 0; k < at(0.03); k++) {
-    const tt = k / SR, e = Math.exp(-tt / 0.0045);
-    add(st + k, bp(nz(), 3200, 0.9).bp * e * 1.9 * s, pan);
-    add(st + k, nz() * Math.exp(-tt / 0.0012) * 0.9 * s, pan);
-  }
-  // the slab ringing: inharmonic modes of a thick plate
-  const modes = [[612, 0.09, 0.35], [1347, 0.06, 0.3], [2290, 0.045, 0.22], [3710, 0.03, 0.18], [5480, 0.02, 0.12]];
-  for (const [f, d, a] of modes) {
-    const ff = f * (0.93 + rnd() * 0.14), ph = rnd() * TAU;
-    for (let k = 0; k < at(d * 6); k++) { const tt = k / SR; add(st + k, Math.sin(TAU * ff * tt + ph) * Math.exp(-tt / d) * a * s, pan); }
-  }
-  // the weight behind it: a short pitch-dropping thump
   let ph = 0;
-  for (let k = 0; k < at(0.45); k++) {
-    const tt = k / SR, f = 48 + 70 * Math.exp(-tt / 0.05);
+  for (let k = 0; k < at(decay * 6); k++) {
+    const tt = k / SR, f = f1 + (f0 - f1) * Math.exp(-tt / drop);
     ph += TAU * f / SR;
-    add(st + k, Math.sin(ph) * Math.exp(-tt / 0.14) * Math.min(1, tt / 0.002) * 0.95 * s, pan * 0.3);
-  }
-  pew(t + 0.006, 0.42 * s, pan + 0.1);
-  pew(t + 0.05 + rnd() * 0.03, 0.2 * s, pan - 0.25, 4200, 380, 0.12);
-  // the crack running through the ice: a crackle that thins out, panning with the line
-  const run = 0.32 + 0.2 * s;
-  for (let i = 0; i < 90 * s; i++) {
-    const u = Math.pow(rnd(), 1.9), tt = t + 0.01 + u * run;
-    tick(tt, (0.32 + rnd() * 0.3) * s * (1 - u * 0.7), clamp(pan + (rnd() - 0.5) * 0.9 * (0.3 + u), -1, 1), 0.7 + rnd() * 0.5);
+    s.add(st + k, Math.sin(ph) * Math.min(1, tt / attack) * Math.exp(-tt / decay) * amp, pan);
   }
 }
-
-// ---------------------------------------------------------------- noise beds (creak, hiss, wind, tide) rendered per sample
-const creakF = svf(), hissF = svf(), windF = svf(), windF2 = svf(), tideF = svf(), rumbleLP = onePoleLP(120), rumbleLP2 = onePoleLP(70);
-const windSpeed = (t) => (t < 2.3 ? 0 : t < 2.9 ? Math.pow((t - 2.3) / 0.6, 2) : t < 3.6 ? 1 : 1 - (380 / 520) * smooth(3.6, 4.8, t));
-let creakPh = 0, subPh = 0, subPh2 = 0;
-for (let i = 0; i < N; i++) {
-  const t = i / SR;
-  let l = 0, r = 0;
-
-  // room tone: a faint cold air, comes in with the picture
-  const room = 0.012 * smooth(0.2, 1.2, t) * (1 - smooth(5.4, 5.9, t));
-  const rn = rumbleLP(nz());
-  l += rn * room * 6; r += rn * room * 6;
-
-  // ice forming: a groaning creak sweeping through the slab
-  const form = smooth(0.45, 0.8, t) * (1 - smooth(1.45, 1.9, t));
-  if (form > 0) {
-    creakPh += TAU * (2.2 + 1.6 * Math.sin(t * 3.1)) / SR;      // stick-slip rate
-    const pulses = Math.pow(0.5 + 0.5 * Math.sin(creakPh), 6);
-    const fc = 280 + 220 * Math.sin(t * 1.7) + 120 * Math.sin(t * 5.3);
-    const c = creakF(nz() * pulses, fc, 9).bp * 0.8 * form;
-    l += c * 0.8; r += c * 1.0;
-  }
-
-  // the jaw clench: one tight creak
-  const jaw = Math.exp(-Math.pow((t - 1.9) / 0.09, 2));
-  if (jaw > 0.001) { const c = creakF(nz() * Math.pow(0.5 + 0.5 * Math.sin(TAU * 31 * t), 8), 420, 12).bp * 0.5 * jaw; l += c; r += c; }
-
-  // the presence under the ice: a low drone that swells as the skull rises
-  const drone = smooth(0.9, 2.3, t) * (1 - smooth(2.6, 3.6, t)) * 0.6;
-  if (drone > 0) {
-    subPh += TAU * 41 / SR; subPh2 += TAU * 41.7 / SR;
-    const d = (Math.sin(subPh) + Math.sin(subPh2) * 0.8 + Math.sin(subPh * 2.01) * 0.25) * 0.06 * drone;
-    l += d; r += d;
-  }
-
-  // the slab giving way: a hiss of shattered frost
-  const melt = smooth(2.38, 2.55, t) * (1 - smooth(2.9, 3.6, t));
-  if (melt > 0) {
-    const h = hissF(nz(), 5200 - 1600 * smooth(2.4, 3.4, t), 0.7).bp * 0.2 * melt;
-    l += h * (0.8 + 0.2 * Math.sin(t * 7)); r += h * (0.8 - 0.2 * Math.sin(t * 7));
-  }
-
-  // wind: one gust that tracks the steam, left to right
-  const v = windSpeed(t) * (1 - smooth(5.3, 5.8, t));
-  if (v > 0.001) {
-    const w1 = windF(nz(), 380 + 900 * v + 220 * Math.sin(t * 2.3), 1.6).bp;
-    const w2 = windF2(nz(), 1400 + 1800 * v + 500 * Math.sin(t * 3.7 + 1), 3.5).bp * 0.35;
-    const g = (w1 + w2) * 0.3 * Math.pow(v, 1.3) * (0.85 + 0.15 * Math.sin(t * 5.1));
-    const pan = clamp(-0.6 + 1.2 * smooth(2.3, 3.8, t), -1, 1);
-    l += g * Math.cos((pan + 1) * Math.PI / 4) * 1.41; r += g * Math.sin((pan + 1) * Math.PI / 4) * 1.41;
-  }
-
-  // darkness: a deep tide that rolls in from the left and swallows everything
-  const tide = smooth(4.45, 5.2, t) * (1 - smooth(5.55, 5.95, t));
-  if (tide > 0) {
-    const tn = tideF(nz(), 140 + 420 * smooth(4.5, 5.3, t) * (1 - smooth(5.3, 5.8, t)), 0.9).lp * 1.4 * tide;
-    const rb = rumbleLP2(nz()) * 5 * tide;
-    const pan = -0.8 + 1.4 * smooth(4.5, 5.6, t);
-    const gl = Math.cos((pan + 1) * Math.PI / 4) * 1.41, gr = Math.sin((pan + 1) * Math.PI / 4) * 1.41;
-    l += (tn + rb) * gl; r += (tn + rb) * gr;
-  }
-
-  L[i] += l; R[i] += r;
-}
-
-// ---------------------------------------------------------------- crystals growing as the ice forms (denser as it sets)
-for (let i = 0; i < 260; i++) {
-  const t = 0.5 + Math.pow(rnd(), 0.75) * 1.3;
-  tick(t, 0.05 + rnd() * 0.09 * smooth(0.5, 1.4, t), (rnd() - 0.5) * 1.6, 1.1 + rnd() * 0.4);
-}
-// a few fine stress pops while the skull rises
-for (const t of [1.24, 1.47, 1.63, 1.79, 1.86]) { tick(t, 0.22, (rnd() - 0.5), 0.8); pew(t + 0.002, 0.05, (rnd() - 0.5), 6000, 1400, 0.05); }
-
-// ---------------------------------------------------------------- the three impacts (same times and positions as the picture)
-crack(2.0, 1.0, -0.05);
-crack(2.17, 0.72, -0.45);
-crack(2.28, 0.62, 0.4);
-
-// ---------------------------------------------------------------- the slab gives way: a heavy hit and a shower of shards
-{
-  const st = at(2.42);
-  let ph = 0;
-  for (let k = 0; k < at(1.2); k++) {
-    const tt = k / SR, f = 34 + 60 * Math.exp(-tt / 0.08);
-    ph += TAU * f / SR;
-    const v = Math.sin(ph) * Math.exp(-tt / 0.38) * Math.min(1, tt / 0.004) * 0.85;
-    add(st + k, v, 0);
-  }
-  pew(2.425, 0.3, 0.05, 4800, 200, 0.22);
-  for (let i = 0; i < 520; i++) {
-    const u = Math.pow(rnd(), 1.4), t = 2.42 + u * 0.95;
-    tick(t, (0.07 + rnd() * 0.22) * (1 - u * 0.8), (rnd() - 0.5) * 1.9, 0.75 + rnd() * 0.6);
-  }
-}
-
-// ---------------------------------------------------------------- DEADGLAZE: a cold metallic strike, then a glint
-function bell(t, amp, partials, pan = 0, attack = 0.004) {
+// inharmonic bell / struck-metal / ice tone
+function bell(s, t, amp, partials, pan = 0, attack = 0.004, vib = 0.4) {
   const st = at(t);
   for (const [f, d, a] of partials) {
     const ph = rnd() * TAU;
     for (let k = 0; k < at(d * 5); k++) {
-      const tt = k / SR;
-      const e = Math.min(1, tt / attack) * Math.exp(-tt / d);
-      add(st + k, Math.sin(TAU * f * tt + ph + 0.4 * Math.sin(TAU * 4.5 * tt)) * e * a * amp, pan);
+      const tt = k / SR, e = Math.min(1, tt / attack) * Math.exp(-tt / d);
+      s.add(st + k, Math.sin(TAU * f * tt + ph + vib * Math.sin(TAU * 4.5 * tt)) * e * a * amp, pan);
     }
   }
 }
-bell(2.86, 1.0, [[196, 0.9, 0.4], [523.3, 1.3, 0.38], [987, 0.9, 0.22], [1414, 0.7, 0.16], [2297, 0.45, 0.12], [3610, 0.3, 0.08]], 0, 0.006);
-bell(2.86, 0.22, [[98, 0.7, 0.9]], 0, 0.02);   // weight under the strike
-bell(3.56, 0.3, [[2637, 0.5, 0.5], [3951, 0.4, 0.35], [5274, 0.3, 0.25], [7040, 0.22, 0.15]], -0.5, 0.01);   // the glint, crossing
-bell(3.74, 0.2, [[3136, 0.45, 0.5], [4699, 0.3, 0.3], [6272, 0.25, 0.2]], 0.5, 0.01);
+// render a sound forward into a buffer, then lay it in reversed so it ENDS at `end`
+function reversed(s, end, len, gen, pan = 0) {
+  const n = at(len), buf = new Float32Array(n);
+  gen(buf, n);
+  const st = at(end) - n;
+  for (let k = 0; k < n; k++) {
+    const fade = Math.min(1, (n - 1 - k) / at(0.004));   // no click at the end of the swell
+    s.add(st + k, buf[n - 1 - k] * fade, pan);
+  }
+}
 
-// ---------------------------------------------------------------- write
-function wav(file, chans, sr) {
+// ------------------------------------------------------------------ 1. AMBIENCE: drone, rumble, frozen wind (continuous)
+{
+  const lpA = svf(), lpB = svf(), rum = onePoleLP(55), rum2 = onePoleLP(55);
+  const wL = svf(), wR = svf(), gL = svf(), gR = svf(), gL2 = svf(), gR2 = svf();
+  let p1 = 0, p2 = 0, p3 = 0, p4 = 0;
+  const saw = (p) => 2 * (p / TAU - Math.floor(p / TAU + 0.5));
+  const windSpeed = (t) => (t < 2.3 ? 0 : t < 2.9 ? Math.pow((t - 2.3) / 0.6, 2) : t < 3.6 ? 1 : 1 - 0.73 * smooth(3.6, 4.8, t));
+  for (let i = 0; i < N; i++) {
+    const t = i / SR;
+    // the drone: something large and cold below the surface. It grows until the slab breaks,
+    // ducks under the impact, settles under the logo, then hands over to the signature.
+    const dAmp = 0.5 * smooth(0.0, 0.9, t) + 0.2 * smooth(0.9, 2.4, t)
+      - 0.35 * smooth(2.42, 2.6, t) * (1 - smooth(2.6, 3.4, t))
+      - 0.25 * smooth(3.4, 4.7, t) - 0.25 * smooth(4.7, 5.9, t);
+    const cutoff = 70 + 260 * smooth(0, 2.4, t) - 140 * smooth(3.0, 4.8, t) + 25 * Math.sin(t * 1.3);
+    p1 += TAU * D2 * 0.997 / SR; p2 += TAU * D2 * 1.004 / SR; p3 += TAU * D1 / SR; p4 += TAU * A2 * 1.002 / SR;
+    const src = saw(p1) + saw(p2) + 0.6 * saw(p3) + 0.18 * saw(p4);
+    const dl = lpA(src, cutoff, 0.8).lp, dr = lpB(src, cutoff * 1.04, 0.8).lp;
+    const d = 0.09 * Math.max(0, dAmp);
+    // a deep rumble under it: the mass of the ice
+    const rAmp = 0.06 * smooth(0, 0.6, t) + 0.05 * smooth(0.6, 2.4, t) - 0.12 * smooth(2.6, 4.0, t) - 0.04 * smooth(4.8, 5.9, t);
+    const rl = rum(nz()) * 4 * Math.max(0, rAmp), rr = rum2(nz()) * 4 * Math.max(0, rAmp);
+    // frozen wind: barely there, two decorrelated bands drifting across the field
+    const wAmp = 0.022 * smooth(0, 0.8, t) * (1 - 0.5 * smooth(4.6, 5.9, t));
+    const wf = 900 + 380 * Math.sin(t * 0.9), wf2 = 1100 + 380 * Math.sin(t * 0.7 + 2);
+    const wl = wL(nz(), wf, 1.3).bp * wAmp * (1 + 0.4 * Math.sin(t * 1.7)), wr = wR(nz(), wf2, 1.3).bp * wAmp * (1 + 0.4 * Math.sin(t * 1.3 + 1));
+    // the gust that carries the steam (picture: 2.3-4.8, left to right); softer than v1, a texture, not an effect
+    const v = windSpeed(t) * (1 - smooth(5.0, 5.8, t));
+    let gl = 0, gr = 0;
+    if (v > 0.001) {
+      const g = 0.16 * Math.pow(v, 1.3);
+      const pan = clamp(-0.5 + 1.0 * smooth(2.3, 3.8, t), -1, 1);
+      const a = gL(nz(), 420 + 800 * v, 1.6).bp + 0.3 * gL2(nz(), 1500 + 1500 * v, 3).bp;
+      const b = gR(nz(), 440 + 820 * v, 1.6).bp + 0.3 * gR2(nz(), 1550 + 1500 * v, 3).bp;
+      gl = a * g * Math.cos((pan + 1) * Math.PI / 4) * 1.41; gr = b * g * Math.sin((pan + 1) * Math.PI / 4) * 1.41;
+    }
+    AMB.addLR(i, dl * d + rl + wl + gl, dr * d + rr + wr + gr);
+  }
+  // distant ice: faint settling ticks far away, mostly reverb
+  for (let i = 0; i < 26; i++) {
+    const t = 0.1 + rnd() * 1.1;
+    const s2 = stem(0.6, 1.6);
+    tick(s2, t, 0.03 + rnd() * 0.03, (rnd() - 0.5) * 1.2, 0.45);
+  }
+}
+
+// ------------------------------------------------------------------ 2. ICE FORMATION (0.45-1.75)
+{
+  // crystalline shimmer: a cloud of tiny tuned grains (D minor colour), drifting in stereo
+  const notes = [1174.7, 1396.9, 1760, 2349.3, 2793.8, 3520, 4698.6];
+  for (let i = 0; i < 420; i++) {
+    const t = 0.5 + Math.pow(rnd(), 0.9) * 1.5;
+    const dens = smooth(0.5, 1.1, t) * (1 - smooth(1.5, 2.05, t));
+    if (rnd() > dens) continue;
+    const f = notes[Math.floor(rnd() * notes.length)] * (1 + (rnd() - 0.5) * 0.006);
+    const dur = 0.06 + rnd() * 0.16, n = at(dur), st = at(t), a = 0.006 + rnd() * 0.012;
+    const pan = clamp(Math.sin(t * 2.4 + i) * 0.6, -0.7, 0.7);
+    for (let k = 0; k < n; k++) { const w = 0.5 - 0.5 * Math.cos(TAU * k / n); ICE.add(st + k, Math.sin(TAU * f * k / SR) * w * a, pan); }
+  }
+  // particles: v1's crystallising ticks, a little darker and softer
+  for (let i = 0; i < 240; i++) {
+    const t = 0.5 + Math.pow(rnd(), 0.75) * 1.3;
+    tick(ICE, t, (0.035 + rnd() * 0.06) * smooth(0.45, 1.3, t), (rnd() - 0.5) * 1.3, 0.85 + rnd() * 0.35);
+  }
+  // low frozen resonance and the heavy creak of the slab setting (centred: the slab is the anchor)
+  const res1 = svf(), res2 = svf(), cr = svf();
+  let creakPh = 0;
+  for (let i = at(0.45); i < at(2.3); i++) {
+    const t = i / SR;
+    const r = smooth(0.55, 1.25, t) * (1 - smooth(1.5, 2.2, t));
+    const x = nz();
+    const v = res1(x, 98, 30).bp * 0.5 + res2(x, 147, 26).bp * 0.32;
+    let c = 0;
+    const form = smooth(0.5, 0.85, t) * (1 - smooth(1.45, 1.9, t));
+    if (form > 0) {
+      creakPh += TAU * (2.0 + 1.4 * Math.sin(t * 3.1)) / SR;
+      const pulses = Math.pow(0.5 + 0.5 * Math.sin(creakPh), 6);
+      c = cr(nz() * pulses, 190 + 120 * Math.sin(t * 1.7) + 60 * Math.sin(t * 5.3), 9).bp * 0.6 * form;
+    }
+    ICE.add(i, v * 0.05 * r + c, 0);
+  }
+  // the reverse swell: the slab "breathes in" as it becomes solid, landing at 1.38 on a soft settle
+  reversed(ICE, 1.38, 0.75, (buf, n) => {
+    const f = svf();
+    for (let k = 0; k < n; k++) {
+      const tt = k / SR, e = Math.exp(-tt / 0.22);
+      buf[k] = (f(nz(), 1800 - 900 * (k / n), 1.2).bp * 0.5
+        + Math.sin(TAU * D5 * tt) * 0.12 + Math.sin(TAU * A5 * 1.003 * tt) * 0.08 + Math.sin(TAU * 1174.7 * tt) * 0.06) * e * 0.35;
+    }
+  });
+  bell(ICE, 1.38, 0.05, [[D5, 0.5, 0.5], [A5, 0.4, 0.35], [1174.7 * 1.01, 0.3, 0.25], [2637, 0.18, 0.15]], 0, 0.01, 0.1);
+  thump(ICE, 1.38, 0.12, 90, 55, 0.05, 0.12, 0.01);
+}
+
+// ------------------------------------------------------------------ 3. THE SKULL (visible ~1.6)
+{
+  // a deep pulse as the skull becomes readable, and a softer echo leading into the cracks
+  thump(PULSE, 1.6, 0.3, 58, 40, 0.06, 0.22, 0.025);
+  thump(PULSE, 1.6, 0.1, 116, 82, 0.05, 0.1, 0.02);       // upper body: audible on small speakers
+  thump(PULSE, 1.86, 0.18, 54, 39, 0.06, 0.2, 0.025);
+  thump(PULSE, 1.86, 0.06, 110, 80, 0.05, 0.09, 0.02);
+  // crystalline activation: a short rising cold tone as the eyes catch the light
+  {
+    const st = at(1.58), n = at(0.26);
+    let ph = 0, ph2 = 0;
+    for (let k = 0; k < n; k++) {
+      const tt = k / SR, u = tt / 0.26, f = 880 * Math.pow(2, u);
+      ph += TAU * f / SR; ph2 += TAU * f * 2.01 / SR;
+      const e = Math.sin(Math.PI * clamp(u)) * (0.6 + 0.4 * Math.sin(TAU * 18 * tt));
+      PULSE.add(st + k, (Math.sin(ph) + 0.35 * Math.sin(ph2)) * e * 0.035, 0);
+    }
+    bell(PULSE, 1.82, 0.05, [[1760, 0.35, 0.5], [2637 * 1.004, 0.25, 0.3], [3520, 0.18, 0.2]], 0, 0.006, 0.15);
+  }
+  // internal stress: the jaw clench creak and a few small pops inside the ice
+  const cr = svf();
+  for (let i = at(1.6); i < at(2.2); i++) {
+    const t = i / SR, jaw = Math.exp(-Math.pow((t - 1.9) / 0.09, 2));
+    PULSE.add(i, cr(nz() * Math.pow(0.5 + 0.5 * Math.sin(TAU * 31 * t), 8), 330, 12).bp * 0.45 * jaw, 0.05);
+  }
+  for (const t of [1.24, 1.47, 1.66, 1.79, 1.93]) { tick(PULSE, t, 0.14, (rnd() - 0.5) * 0.8, 0.7); }
+}
+
+// ------------------------------------------------------------------ 4. CRACKS (2.0 / 2.17 / 2.28): four layers each
+function crack(t, s, pan) {
+  const st = at(t);
+  // 1. the sharp initial crack: a hard click and a bright, very short noise burst
+  const hp = svf();
+  for (let k = 0; k < at(0.03); k++) {
+    const tt = k / SR;
+    CRACK.add(st + k, (nz() * Math.exp(-tt / 0.0011) * 0.9 + hp(nz(), 3600, 0.8).hp * Math.exp(-tt / 0.006) * 0.8) * s, pan);
+  }
+  // 2. the structural fracture: a low-mid crunch (grains of fracture) and the slab's weight
+  const lp = svf();
+  const grains = 7 + Math.round(rnd() * 4);
+  const gt = Array.from({ length: grains }, () => Math.pow(rnd(), 1.6) * 0.14).sort((a, b) => a - b);
+  for (let k = 0; k < at(0.25); k++) {
+    const tt = k / SR;
+    let env = 0;
+    for (const g of gt) { const d = tt - g; if (d >= 0) env += Math.exp(-d / 0.008); }
+    CRACK.add(st + k, lp(nz(), 650, 0.9).lp * env * 0.55 * s * Math.exp(-tt / 0.12), pan * 0.6);
+  }
+  thump(CRACK, t, 0.75 * s, 120, 58, 0.03, 0.13, 0.002, pan * 0.2);
+  // heavier plate modes (lower than v1, so it reads as thick ice, not glass)
+  for (const [f, d, a] of [[430, 0.07, 0.25], [940, 0.05, 0.2], [1610, 0.035, 0.14], [2600, 0.025, 0.1]]) {
+    const ff = f * (0.93 + rnd() * 0.14), ph = rnd() * TAU;
+    for (let k = 0; k < at(d * 6); k++) { const tt = k / SR; CRACK.add(st + k, Math.sin(TAU * ff * tt + ph) * Math.exp(-tt / d) * a * s, pan); }
+  }
+  pew(CRACK, t + 0.006, 0.17 * s, pan + 0.1);   // the frozen-lake signature, quieter than v1
+  // 3. secondary cracks following the branches
+  for (let j = 0; j < 3; j++) {
+    const tj = t + 0.05 + rnd() * 0.16, pj = clamp(pan + (rnd() - 0.5) * 0.8, -0.8, 0.8), sj = s * (0.3 + rnd() * 0.2);
+    const sj0 = at(tj);
+    for (let k = 0; k < at(0.02); k++) { const tt = k / SR; CRACK.add(sj0 + k, nz() * Math.exp(-tt / 0.0018) * 0.8 * sj, pj); }
+    thump(CRACK, tj, 0.25 * sj, 160, 90, 0.02, 0.05, 0.002, pj);
+  }
+  // 4. crystalline debris: fine ticks running along the line, thinning out
+  for (let i = 0; i < 55 * s; i++) {
+    const u = Math.pow(rnd(), 1.8);
+    tick(DEBRIS, t + 0.015 + u * (0.3 + 0.2 * s), (0.12 + rnd() * 0.16) * s * (1 - 0.7 * u), clamp(pan + (rnd() - 0.5) * 0.9 * (0.3 + u), -0.85, 0.85), 0.65 + rnd() * 0.5);
+  }
+}
+crack(2.0, 1.0, -0.05);
+crack(2.17, 0.72, -0.4);
+crack(2.28, 0.62, 0.35);
+
+// ------------------------------------------------------------------ 5. THE SLAB GIVES WAY (2.42): the main event, centred
+{
+  const T = 2.42;
+  // reverse suction: the air pulled into the break, rising to a hard stop just before the hit
+  reversed(HIT, T - 0.006, 0.34, (buf, n) => {
+    const f = svf(), f2 = svf();
+    for (let k = 0; k < n; k++) {
+      const tt = k / SR, u = k / n, e = Math.exp(-tt / 0.11);
+      buf[k] = (f(nz(), 4200 - 3000 * u, 1.1).bp * 0.6 + f2(nz(), 300 - 180 * u, 1.4).bp * 0.5) * e * 0.55;
+    }
+  });
+  reversed(HIT, T - 0.006, 0.3, (buf, n) => { for (let k = 0; k < n; k++) { const tt = k / SR; buf[k] = Math.sin(TAU * (D2 + 30 * tt) * tt) * Math.exp(-tt / 0.1) * 0.22; } });
+  // the low-frequency impact: controlled sub with a body you also hear on laptop speakers
+  thump(HIT, T, 1.0, 64, 31, 0.07, 0.45, 0.003);
+  thump(HIT, T, 0.32, 150, 92, 0.025, 0.08, 0.002);
+  // the dark bass hit: a tonal D under the impact, lightly saturated
+  {
+    const st = at(T);
+    for (let k = 0; k < at(2.4); k++) {
+      const tt = k / SR, e = Math.min(1, tt / 0.006) * Math.exp(-tt / 0.55);
+      const x = Math.sin(TAU * D1 * tt) * 0.9 + Math.sin(TAU * D2 * tt) * 0.55 + Math.sin(TAU * A2 * tt) * 0.12;
+      HIT.add(st + k, Math.tanh(x * 1.3) * 0.32 * e, 0);
+    }
+  }
+  // the icy shatter: a bright crash plus a dense burst of fragments (mixed with darker shards so it is ice, not glass)
+  {
+    const hp = svf(), st = at(T);
+    for (let k = 0; k < at(0.6); k++) {
+      const tt = k / SR;
+      HIT.add(st + k, hp(nz(), 3000, 0.7).hp * Math.min(1, tt / 0.001) * Math.exp(-tt / 0.07) * 0.42, (rnd() - 0.5) * 0.3);
+    }
+    for (let i = 0; i < 150; i++) {
+      const u = Math.pow(rnd(), 2.2);
+      tick(HIT, T + 0.002 + u * 0.28, (0.12 + rnd() * 0.22) * (1 - 0.6 * u), (rnd() - 0.5) * 1.1, 0.55 + rnd() * 0.7);
+    }
+    pew(HIT, T + 0.004, 0.16, 0.05, 4800, 200, 0.22);
+  }
+  // crystalline debris scattering wide, slowing down, with a few late bounces
+  for (let i = 0; i < 380; i++) {
+    const u = Math.pow(rnd(), 1.35), t = T + 0.05 + u * 1.0;
+    tick(DEBRIS, t, (0.04 + rnd() * 0.12) * (1 - 0.85 * u), (rnd() - 0.5) * 1.6, 0.7 + rnd() * 0.55);
+  }
+  // a subtle atmospheric tail: frost hanging in the air after the break
+  {
+    const f = svf(), g = svf();
+    for (let i = at(T); i < at(3.9); i++) {
+      const t = i / SR, e = smooth(T, T + 0.06, t) * Math.exp(-(t - T) / 0.55);
+      const x = f(nz(), 2600 - 1200 * smooth(T, 3.6, t), 0.8).bp * 0.12 + g(nz(), 420, 1).bp * 0.08;
+      HIT.add(i, x * e, Math.sin(t * 3) * 0.3);
+    }
+  }
+}
+
+// ------------------------------------------------------------------ 6. DEADGLAZE (2.86) and the logo settling (3.4-4.7)
+{
+  // the wordmark lands: v1's cold metallic strike, a step back so the slab break stays the main hit
+  bell(LOGO, 2.86, 0.6, [[196, 0.9, 0.4], [523.3, 1.3, 0.38], [987, 0.9, 0.22], [1414, 0.7, 0.16], [2297, 0.45, 0.12], [3610, 0.3, 0.08]], 0, 0.006);
+  bell(LOGO, 2.86, 0.16, [[98, 0.7, 0.9]], 0, 0.02);
+  // metallic resonance that keeps the logo alive: a bowed, slowly beating D/A
+  for (let i = at(2.95); i < at(4.9); i++) {
+    const t = i / SR, e = smooth(2.95, 3.5, t) * (1 - smooth(4.1, 4.9, t));
+    const x = Math.sin(TAU * D5 * t) * (0.6 + 0.4 * Math.sin(TAU * 0.7 * t))
+      + Math.sin(TAU * A5 * 1.0015 * t) * 0.45 * (0.6 + 0.4 * Math.sin(TAU * 0.45 * t + 1))
+      + Math.sin(TAU * 1318.5 * t) * 0.12;
+    LOGO.add(i, x * 0.012 * e, 0);
+  }
+  // the glint: a crystalline shimmer crossing the letters (v1)
+  bell(LOGO, 3.56, 0.24, [[2637, 0.5, 0.5], [3951, 0.4, 0.35], [5274, 0.3, 0.25], [7040, 0.22, 0.15]], -0.45, 0.01);
+  bell(LOGO, 3.74, 0.16, [[3136, 0.45, 0.5], [4699, 0.3, 0.3], [6272, 0.25, 0.2]], 0.45, 0.01);
+  // faint cold texture: a few last shimmer grains while it holds
+  const notes = [2349.3, 2793.8, 3520];
+  for (let i = 0; i < 40; i++) {
+    const t = 3.2 + rnd() * 1.4, f = notes[i % 3], dur = 0.1 + rnd() * 0.15, n = at(dur), st = at(t), a = 0.004 + rnd() * 0.006;
+    for (let k = 0; k < n; k++) LOGO.add(st + k, Math.sin(TAU * f * k / SR) * (0.5 - 0.5 * Math.cos(TAU * k / n)) * a, (rnd() - 0.5) * 1.2);
+  }
+}
+
+// ------------------------------------------------------------------ 7. THE SIGNATURE (4.7-6.0): resonance, icy fall A5 -> D5, dark tail
+{
+  // 1. deep bass resonance: swells in, no attack
+  for (let i = at(4.6); i < N; i++) {
+    const t = i / SR, e = smooth(4.6, 4.95, t) * (1 - smooth(5.3, 5.95, t));
+    const x = Math.sin(TAU * D1 * t) * 0.7 + Math.sin(TAU * D2 * t) * 0.5 + Math.sin(TAU * A2 * 0.999 * t) * 0.14 + Math.sin(TAU * 146.8 * t) * 0.06;
+    SIG.add(i, x * 0.16 * e, 0);
+  }
+  // 2. the icy tone: two short struck notes falling a fifth, "dead - glaze"
+  const ice = (f) => [[f, 0.55, 0.5], [f * 2.003, 0.38, 0.28], [f * 2.76, 0.26, 0.17], [f * 4.07, 0.18, 0.1], [f * 5.43, 0.12, 0.06]];
+  bell(SIG, 4.72, 0.22, ice(A5), 0, 0.004, 0.12);
+  bell(SIG, 4.98, 0.3, ice(D5), 0, 0.004, 0.12);
+  bell(SIG, 4.98, 0.06, [[D2 * 2, 1.0, 1]], 0, 0.03, 0);
+  // 3. dark atmospheric tail: the darkness arriving from the left and settling
+  const f = svf(), g = onePoleLP(90), g2 = onePoleLP(90);
+  for (let i = at(4.45); i < N; i++) {
+    const t = i / SR, e = smooth(4.45, 5.15, t) * (1 - smooth(5.45, 5.95, t));
+    const pan = -0.6 + 1.0 * smooth(4.5, 5.6, t);
+    const x = f(nz(), 160 + 260 * smooth(4.5, 5.2, t) * (1 - smooth(5.2, 5.8, t)), 0.8).lp * 0.5;
+    SIG.addLR(i, (x + g(nz()) * 1.8) * e * Math.cos((pan + 1) * Math.PI / 4) * 1.41, (x + g2(nz()) * 1.8) * e * Math.sin((pan + 1) * Math.PI / 4) * 1.41);
+  }
+}
+
+// ------------------------------------------------------------------ write
+function wav(file, chans) {
   const n = chans[0].length, nc = chans.length, buf = Buffer.alloc(44 + n * nc * 4);
   buf.write('RIFF', 0); buf.writeUInt32LE(36 + n * nc * 4, 4); buf.write('WAVE', 8);
   buf.write('fmt ', 12); buf.writeUInt32LE(16, 16); buf.writeUInt16LE(3, 20); buf.writeUInt16LE(nc, 22);
-  buf.writeUInt32LE(sr, 24); buf.writeUInt32LE(sr * nc * 4, 28); buf.writeUInt16LE(nc * 4, 32); buf.writeUInt16LE(32, 34);
+  buf.writeUInt32LE(SR, 24); buf.writeUInt32LE(SR * nc * 4, 28); buf.writeUInt16LE(nc * 4, 32); buf.writeUInt16LE(32, 34);
   buf.write('data', 36); buf.writeUInt32LE(n * nc * 4, 40);
   let o = 44;
   for (let i = 0; i < n; i++) for (let c = 0; c < nc; c++) { buf.writeFloatLE(chans[c][i], o); o += 4; }
   fs.writeFileSync(file, buf);
 }
-// gentle fades at both ends
-for (let i = 0; i < N; i++) { const t = i / SR; const g = smooth(0, 0.05, t) * (1 - smooth(5.88, 6.0, t)); L[i] *= g; R[i] *= g; }
-let peak = 0; for (let i = 0; i < N; i++) peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i]));
-const g = 0.7 / peak; for (let i = 0; i < N; i++) { L[i] *= g; R[i] *= g; }
-wav(path.join(out, 'dry.wav'), [L, R], SR);
-
-// cold hall: 2.2 s of decorrelated decaying noise, darker as it fades
-const irN = at(2.2), IL = new Float32Array(irN), IR = new Float32Array(irN);
-const lpL = onePoleLP(9000), lpR = onePoleLP(9000);
-for (let k = 0; k < irN; k++) {
-  const tt = k / SR, e = Math.exp(-tt / 0.42) * Math.min(1, tt / 0.012);
-  const darken = 1 - Math.min(0.85, tt / 1.6);
-  IL[k] = (lpL(nz()) * (1 - darken) + nz() * darken) * e;
-  IR[k] = (lpR(nz()) * (1 - darken) + nz() * darken) * e;
+for (let i = 0; i < N; i++) {   // controlled ends: a breath of fade in, a full fade out to black
+  const t = i / SR, g = smooth(0, 0.08, t) * (1 - smooth(5.82, 5.99, t));
+  DRY_L[i] *= g; DRY_R[i] *= g; SEND_L[i] *= g; SEND_R[i] *= g;
 }
-wav(path.join(out, 'ir.wav'), [IL, IR], SR);
-console.log('peak before norm', peak.toFixed(3));
+wav(path.join(out, 'dry.wav'), [DRY_L, DRY_R]);
+wav(path.join(out, 'send.wav'), [SEND_L, SEND_R]);
+
+// cold hall: 15 ms pre-delay, ~2 s decay, highs die first
+const irN = at(2.4), IL = new Float32Array(irN), IR = new Float32Array(irN);
+const lpL = onePoleLP(7000), lpR = onePoleLP(7000), lpL2 = onePoleLP(1800), lpR2 = onePoleLP(1800), pre = at(0.015);
+for (let k = pre; k < irN; k++) {
+  const tt = (k - pre) / SR, e = Math.exp(-tt / 0.38) * Math.min(1, tt / 0.01), mix = Math.min(1, tt / 1.2);
+  IL[k] = (lpL(nz()) * (1 - mix) + lpL2(nz()) * 2.2 * mix) * e;
+  IR[k] = (lpR(nz()) * (1 - mix) + lpR2(nz()) * 2.2 * mix) * e;
+}
+wav(path.join(out, 'ir.wav'), [IL, IR]);
+console.log('rendered', out);
