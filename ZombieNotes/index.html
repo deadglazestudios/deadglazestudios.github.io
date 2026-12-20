@@ -22,6 +22,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="kiosk.css">
+  <script src="kiosk.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#library">Skip to the library</a>
@@ -34,14 +36,23 @@
   </header>
 
   <main>
-    <div class="hero">
+    <!-- Живая сцена: kiosk.js рисует её поверх картинки. Без видеокарты остаётся картинка. -->
+    <div class="hero kiosk" data-kiosk="images/kiosk/">
       <h1>
         <picture>
-          <source media="(max-width: 560px)" srcset="images/scene-tall.webp" width="1000" height="1120">
-          <img src="images/scene-wide.webp" width="2400" height="1050" alt="ZombieNotes" fetchpriority="high">
+          <source media="(max-width: 560px)" srcset="images/kiosk/poster-tall.webp" width="1120" height="1254">
+          <img src="images/kiosk/poster-wide.webp" width="2000" height="980" alt="ZombieNotes" fetchpriority="high">
         </picture>
       </h1>
       <p class="tagline">Different zombies. Different authors. One library.</p>
+      <div class="board-ui">
+        <button class="board-open" type="button"><span>Choose a zombie</span></button>
+        <a class="board-pick" href="zombies/cordyceps-infected.html"><b>Cordyceps Infected</b></a>
+        <div class="board-pick"><b>Feeding Dead, coming soon</b></div>
+        <div class="board-pick"><b>Viral Mutants, coming soon</b></div>
+        <div class="board-pick"><b>Radiation Walkers, coming soon</b></div>
+        <button class="board-back" type="button">&larr; Step back</button>
+      </div>
     </div>
 
     <section class="library" id="library" aria-label="Zombie types">

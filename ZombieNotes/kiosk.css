@@ -1,0 +1,31 @@
+/* Шапка главной: живой киоск-лаборатория (kiosk.js). */
+.hero.kiosk { height: clamp(420px, calc(100svh - 46px), 54vw); background: var(--bar); }
+.kiosk h1, .kiosk picture { display: block; height: 100%; }
+.kiosk h1 img { height: 100%; max-height: none; min-height: 0; aspect-ratio: auto; object-position: 50% 50%; animation: none; }
+.kiosk canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s ease; touch-action: pan-y; }
+.kiosk.is-live canvas { opacity: 1; }
+.kiosk .tagline { transition: opacity .5s ease; pointer-events: none; text-shadow: 0 1px 6px #080706, 0 0 18px #080706; }
+.kiosk.is-near .tagline { opacity: 0; }
+
+/* Всё поверх доски появляется, только когда сцена запустилась. */
+.board-ui { display: none; }
+.kiosk.is-live .board-ui { display: block; }
+.board-ui > * { position: absolute; left: 0; top: 0; }
+.board-open { padding: 0; border: 0; background: none; color: var(--gold); font: inherit; cursor: zoom-in; }
+.board-open span {
+  position: absolute; left: 50%; top: calc(100% + 10px); transform: translateX(-50%);
+  padding: 5px 14px 6px; background: rgba(8, 7, 6, .82); border: 1px solid var(--rust);
+  font-size: 1.05rem; line-height: 1.3; white-space: nowrap; transition: background .25s, color .25s;
+}
+.board-open:hover span { background: var(--gold); color: #14110d; }
+.kiosk.is-near .board-open, .kiosk:not(.is-near) .board-pick, .kiosk:not(.is-near) .board-back { visibility: hidden; }
+.board-pick { cursor: default; }
+a.board-pick { cursor: pointer; }
+a.board-pick::after { content: ""; position: absolute; inset: -3px; border: 2px solid var(--gold); box-shadow: 0 0 34px rgba(232, 160, 80, .5); opacity: 0; transition: opacity .25s; }
+a.board-pick:hover::after, a.board-pick:focus-visible::after { opacity: 1; }
+a.board-pick:focus-visible { outline: none; }
+.board-pick b { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); }
+.board-back { left: var(--edge); top: 20px; padding: 9px 16px 10px; border: 1px solid var(--rust); background: rgba(8, 7, 6, .82); color: var(--gold); font: inherit; font-size: 1.05rem; line-height: 1.3; cursor: pointer; }
+.board-back:hover { background: var(--gold); color: #14110d; }
+@media (max-width: 560px) { .hero.kiosk { height: min(112vw, calc(100svh - 90px)); } }
+@media (prefers-reduced-motion: reduce) { .kiosk canvas { transition: none; } }
