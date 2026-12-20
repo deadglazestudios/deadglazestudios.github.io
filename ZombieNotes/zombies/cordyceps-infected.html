@@ -19,6 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
+  <script src="../lab.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#entry">Skip to the entry</a>
@@ -38,7 +39,10 @@
 
     <div class="entry">
       <aside class="infobox" aria-label="Quick facts">
-        <img src="../images/cordyceps-infected.svg" width="600" height="800" alt="Backlit figure with tall fungal stalks growing from the head and shelf fungus along one shoulder">
+        <!-- Живая сцена: ../lab.js рисует её поверх картинки. Без видеокарты остаётся картинка. -->
+        <div class="lab" data-lab>
+          <img src="../images/cordyceps-infected.webp" width="900" height="1200" alt="Fungus-infected man in a torn lab coat standing in an abandoned laboratory, fungal stalks growing from his head">
+        </div>
         <dl>
           <div><dt>Other names</dt><dd>Sporewalkers, the Rooted</dd></div>
           <div><dt>Author</dt><dd>Deadglaze Studios</dd></div>
