@@ -24,6 +24,10 @@ export default {
     skip: 'Skip to content',
     menu: 'Menu',
     close: 'Close',
+    theme: 'Appearance',
+    themeAuto: 'Auto',
+    themeLight: 'Light',
+    themeDark: 'Dark',
     language: 'Language',
     mainNav: 'Main navigation',
     breadcrumb: 'Breadcrumb',
@@ -77,6 +81,7 @@ export default {
     status: 'In development',
     platform: 'PC',
     mode: '1v1 Online',
+    labels: ['Status', 'Platform', 'Mode'],
     tagline: 'Hockey. Zombies. No rules.',
     text:
       'Two players. One frozen arena. A horde of the undead that will not stay down. Score by turning jumper zombies into a living puck — and smash a path through everything else.',

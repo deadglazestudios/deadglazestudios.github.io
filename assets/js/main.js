@@ -10,6 +10,53 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
   };
 
+  /* ---------- Appearance: auto / light / dark ---------- */
+  const THEME_COLOR = { dark: '#0c0b09', light: '#f3efe7' };
+  const systemLight = window.matchMedia('(prefers-color-scheme: light)');
+  const applyTheme = (pref) => {
+    const mode = pref === 'light' || pref === 'dark' ? pref : (systemLight.matches ? 'light' : 'dark');
+    const changed = doc.dataset.theme !== mode;
+    doc.dataset.theme = mode;
+    doc.dataset.themePref = pref;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = THEME_COLOR[mode];
+    document.querySelectorAll('[data-theme-set]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.themeSet === pref)));
+    if (changed) window.dispatchEvent(new Event('dg:theme'));
+  };
+  applyTheme(doc.dataset.themePref || 'auto');
+  systemLight.addEventListener('change', () => { if (doc.dataset.themePref === 'auto') applyTheme('auto'); });
+
+  const themeBox = document.querySelector('[data-theme-switch]');
+  if (themeBox) {
+    const btn = themeBox.querySelector('.theme-btn');
+    const menu = themeBox.querySelector('.theme-menu');
+    const items = [...menu.querySelectorAll('[data-theme-set]')];
+    const setMenu = (open, focus) => {
+      menu.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      if (open && focus) (items.find((b) => b.getAttribute('aria-checked') === 'true') || items[0]).focus();
+    };
+    btn.addEventListener('click', () => setMenu(menu.hidden, true));
+    items.forEach((b, i) => {
+      b.addEventListener('click', () => {
+        const pref = b.dataset.themeSet;
+        if (pref === 'auto') { try { localStorage.removeItem('dg_theme'); } catch (e) { /* private mode */ } }
+        else store.set('dg_theme', pref);
+        applyTheme(pref);
+        setMenu(false);
+        btn.focus();
+      });
+      b.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus();
+        }
+      });
+    });
+    document.addEventListener('click', (e) => { if (!menu.hidden && !themeBox.contains(e.target)) setMenu(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); btn.focus(); } });
+  }
+
   /* ---------- Header: scrolled state ---------- */
   const header = document.querySelector('[data-header]');
   const onScroll = () => header && header.classList.toggle('is-scrolled', window.scrollY > 24);
@@ -93,7 +140,7 @@
     }
   }
 
-  /* ---------- Hero: fractured black ice ---------- */
+  /* ---------- Hero: fractured ice (flat lines, follows the theme) ---------- */
   const canvas = document.querySelector('.hero-ice');
   if (canvas && canvas.getContext) initIce(canvas);
 
@@ -107,7 +154,6 @@
     let W = 0, H = 0, DPR = 1, cx = 0, cy = 0;
     let running = false, inView = true, raf = 0;
     const light = { x: 0, y: 0, tx: 0, ty: 0, active: false, last: 0 };
-    let dust = [];
 
     function rng(seed) {
       let s = seed % 2147483647;
@@ -179,7 +225,6 @@
       c.lineCap = 'round';
       c.lineJoin = 'round';
       c.strokeStyle = style.color;
-      if (style.glow) { c.shadowColor = style.glow; c.shadowBlur = 8; }
       for (const l of lines) {
         c.lineWidth = l.w * style.width;
         c.beginPath();
@@ -217,14 +262,12 @@
         cy = H * 0.36;
       }
       const lines = generate(rng(90210));
-      paint(dim, lines, { color: 'rgba(150, 210, 240, 0.42)', width: 1, falloff: true });
-      paint(bright, lines, { color: 'rgba(225, 248, 255, 0.95)', width: 1.35, glow: 'rgba(140, 220, 255, 0.9)' });
-      const rand = rng(7);
-      const count = Math.round(Math.min(70, (W * H) / 22000));
-      dust = Array.from({ length: count }, () => ({
-        x: rand() * W, y: rand() * H, r: 0.4 + rand() * 1.4,
-        vx: 0.05 + rand() * 0.18, vy: -0.04 - rand() * 0.12, a: 0.15 + rand() * 0.45, p: rand() * 6.28,
-      }));
+      const cs = getComputedStyle(doc);
+      const rgb = (cs.getPropertyValue('--crack').trim() || '222, 210, 188');
+      const a1 = parseFloat(cs.getPropertyValue('--crack-a')) || 0.2;
+      const a2 = parseFloat(cs.getPropertyValue('--crack-a2')) || 0.45;
+      paint(dim, lines, { color: `rgba(${rgb}, ${a1})`, width: 1, falloff: true });
+      paint(bright, lines, { color: `rgba(${rgb}, ${a2})`, width: 1.2 });
       if (!light.active) { light.x = light.tx = cx; light.y = light.ty = cy; }
     }
 
@@ -263,18 +306,6 @@
       s.fillStyle = g;
       s.fillRect(0, 0, w, h);
       ctx.drawImage(scratch, 0, 0);
-      // Ice dust
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      for (const p of dust) {
-        if (now) {
-          p.x += p.vx; p.y += p.vy;
-          if (p.x > W + 4) p.x = -4;
-          if (p.y < -4) p.y = H + 4;
-        }
-        const tw = 0.6 + 0.4 * Math.sin((now || 0) / 900 + p.p);
-        ctx.fillStyle = `rgba(214, 240, 255, ${p.a * tw})`;
-        ctx.fillRect(p.x, p.y, p.r, p.r);
-      }
     }
 
     function start() {
@@ -301,6 +332,7 @@
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => { build(); if (!running) draw(0); }, 150);
     });
+    window.addEventListener('dg:theme', () => { build(); draw(0); });
     document.addEventListener('visibilitychange', () => (document.hidden ? stop() : inView && start()));
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => {

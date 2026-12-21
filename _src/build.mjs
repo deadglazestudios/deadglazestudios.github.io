@@ -25,7 +25,8 @@ const SITE = {
   founder: { name: 'MAKSSMART', url: 'https://github.com/MAKSSMART' },
   contactUrl: 'https://github.com/MAKSSMART',
   googleVerification: 'VF6XMZrwy6AhMK0q1wyKyUwlzG-ASBN-I_6LHaWsWwU',
-  themeColor: '#05070a',
+  themeColor: '#0c0b09',
+  themeColorLight: '#f3efe7',
 };
 
 const GAME = {
@@ -80,6 +81,10 @@ const ICON = {
   impact: '<path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3l2.8 2.8M15.9 15.9l2.8 2.8M5.3 18.7l2.8-2.8M15.9 8.1l2.8-2.8"/><circle cx="12" cy="12" r="2.2"/>',
   voice: '<rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7"/>',
   arrow: '<path d="M4 12h15M13 6l6 6-6 6"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  auto: '<circle cx="12" cy="12" r="8.5"/><path fill="currentColor" stroke="none" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   github:
     '<path fill="currentColor" stroke="none" d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.6 3 8.6 7.2 10 .5.1.7-.2.7-.5v-1.8c-2.9.6-3.6-1.4-3.6-1.4-.5-1.2-1.2-1.6-1.2-1.6-1-.7.1-.6.1-.6 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.5 1.2 3.1.9.1-.7.4-1.2.7-1.4-2.3-.3-4.8-1.2-4.8-5.2 0-1.1.4-2.1 1.1-2.8-.1-.3-.5-1.4.1-2.8 0 0 .9-.3 2.9 1.1a10 10 0 0 1 5.2 0c2-1.4 2.9-1.1 2.9-1.1.6 1.4.2 2.5.1 2.8.7.8 1.1 1.7 1.1 2.8 0 4-2.5 4.9-4.8 5.2.4.3.7 1 .7 2v2.9c0 .3.2.6.7.5 4.2-1.4 7.2-5.4 7.2-10C22.5 6.2 17.8 1.5 12 1.5z"/>',
 };
@@ -206,15 +211,15 @@ function head(lang, page, { title, description, ogImage, ogType = 'website', gra
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <script>document.documentElement.classList.add('js');${legacy}</script>
+  <meta name="theme-color" content="${SITE.themeColor}">
+  <meta name="color-scheme" content="dark light">
+  <script>(function(){var d=document.documentElement,s=null;d.classList.add('js');try{s=localStorage.getItem('dg_theme')}catch(e){}if(s!=='light'&&s!=='dark')s=null;var m=s||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');d.dataset.theme=m;d.dataset.themePref=s||'auto';var c=document.querySelector('meta[name="theme-color"]');if(c)c.content=m==='light'?'${SITE.themeColorLight}':'${SITE.themeColor}';})();${legacy}</script>
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta name="author" content="${SITE.founder.name}">
   <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}">
   ${canonical ? `<link rel="canonical" href="${canonical}">` : ''}
   ${alternates}
-  <meta name="theme-color" content="${SITE.themeColor}">
-  <meta name="color-scheme" content="dark">
   <meta name="application-name" content="${SITE.name}">
   <meta name="apple-mobile-web-app-title" content="${SITE.shortName}">
   <meta name="format-detection" content="telephone=no">${verification}
@@ -260,6 +265,22 @@ function langSwitch(lang, page) {
       </nav>`;
 }
 
+function themeSwitch(lang) {
+  const t = lang.t;
+  const opt = (v, ic, label) =>
+    `<button type="button" role="menuitemradio" aria-checked="false" data-theme-set="${v}">${icon(ic, 'theme-opt-icon')}<span>${label}</span>${icon('check', 'theme-opt-check')}</button>`;
+  return `<div class="theme-switch" data-theme-switch>
+        <button class="theme-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu" title="${t.ui.theme}">
+          ${icon('sun', 'theme-icon theme-icon-light')}${icon('moon', 'theme-icon theme-icon-dark')}<span class="visually-hidden">${t.ui.theme}</span>
+        </button>
+        <div class="theme-menu" id="theme-menu" role="menu" aria-label="${t.ui.theme}" hidden>
+          ${opt('auto', 'auto', t.ui.themeAuto)}
+          ${opt('light', 'sun', t.ui.themeLight)}
+          ${opt('dark', 'moon', t.ui.themeDark)}
+        </div>
+      </div>`;
+}
+
 function header(lang, page) {
   const t = lang.t;
   const home = urlFor(lang, 'home');
@@ -281,6 +302,7 @@ function header(lang, page) {
         </ul>
       </nav>
       ${langSwitch(lang, page)}
+      ${themeSwitch(lang)}
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-label-open="${t.ui.menu}" data-label-close="${t.ui.close}">
         <span class="nav-toggle-bars" aria-hidden="true"></span><span class="visually-hidden">${t.ui.menu}</span>
       </button>
@@ -362,8 +384,15 @@ function homePage(lang) {
   const body = `
     <section class="hero" id="top" aria-labelledby="hero-title">
       <canvas class="hero-ice" aria-hidden="true"></canvas>
-      <div class="hero-fog" aria-hidden="true"></div>
-      <img class="hero-emblem" src="/assets/brand/deadglaze-emblem.svg" width="560" height="560" alt="" fetchpriority="high">
+      <div class="hero-mark" aria-hidden="true">
+        <svg class="hero-rink" viewBox="0 0 400 400" fill="none">
+          <circle cx="200" cy="200" r="190" />
+          <path d="M120 22v-14M280 22v-14M120 378v14M280 378v14M10 170h-10M10 230h-10M390 170h10M390 230h10" />
+          <circle class="hero-rink-dot" cx="200" cy="200" r="7" />
+        </svg>
+        <img class="hero-emblem" src="/assets/brand/deadglaze-emblem.svg" width="560" height="560" alt="" fetchpriority="high">
+      </div>
+      <div class="hero-line" aria-hidden="true"></div>
       <div class="container hero-inner">
         <h1 class="hero-title" id="hero-title">
           <span class="eyebrow">${t.hero.eyebrow}</span>
@@ -379,7 +408,6 @@ function homePage(lang) {
         </div>` : ''}
       </div>
       <a class="hero-now" href="${gameUrl}">
-        <span class="pulse-dot" aria-hidden="true"></span>
         <span class="hero-now-label">${t.hero.now}</span>
         <strong>${GAME.name}</strong>
         ${icon('arrow', 'hero-now-icon')}
@@ -432,14 +460,12 @@ function homePage(lang) {
           ${keyartPicture(t.games.imgAlt, { cls: 'game-img', sizes: '(min-width: 1100px) 560px, 92vw' })}
           </a>
           <div class="game-body">
-            <ul class="tags">
-              <li class="tag tag-live"><span class="pulse-dot" aria-hidden="true"></span>${t.games.status}</li>
-              <li class="tag">${t.games.platform}</li>
-              <li class="tag">${t.games.mode}</li>
-            </ul>
             <h3 id="game-card-title" class="game-title"><a href="${gameUrl}">${GAME.name}</a></h3>
             <p class="game-tagline">${t.games.tagline}</p>
             <p class="game-text">${t.games.text}</p>
+            <dl class="game-meta">
+              ${[t.games.status, t.games.platform, t.games.mode].map((v, i) => `<div${i === 0 ? ' class="is-status"' : ''}><dt>${t.games.labels[i]}</dt><dd>${v}</dd></div>`).join('\n              ')}
+            </dl>
             <a class="btn btn-primary" href="${gameUrl}">${t.games.cta}${icon('arrow', 'btn-icon')}</a>
           </div>
         </article>
@@ -517,7 +543,7 @@ function gamePage(lang) {
           <h1 id="game-title" class="h-display game-h1">${GAME.name}</h1>
           <p class="game-tagline">${t.games.tagline}</p>
           <ul class="tags">
-            ${g.chips.map((c, i) => `<li class="tag${i === 0 ? ' tag-live' : ''}">${i === 0 ? '<span class="pulse-dot" aria-hidden="true"></span>' : ''}${c}</li>`).join('\n            ')}
+            ${g.chips.map((c, i) => `<li class="tag${i === 0 ? ' tag-live' : ''}">${c}</li>`).join('\n            ')}
           </ul>
           <div class="actions">
             <a class="btn btn-primary" href="#gameplay">${g.ctaPrimary}${icon('arrow', 'btn-icon')}</a>
