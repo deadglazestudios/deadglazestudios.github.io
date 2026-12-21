@@ -1,5 +1,7 @@
-# Упаковывает рендеры scene.py и zombies.py в WebP для ZombieNotes/kiosk.js:
-#   blender -b --factory-startup -P _src/kiosk/pack.py -- ПАПКА_РЕНДЕРА ZombieNotes/images/kiosk
+# Упаковывает рендеры scene.py и кадры зомби (zombies.py или morph.py) в WebP для ZombieNotes/kiosk.js:
+#   blender -b --factory-startup -P _src/kiosk/pack.py -- ПАПКА_РЕНДЕРА ZombieNotes/images/kiosk          порт
+#   blender -b --factory-startup -P _src/kiosk/pack.py -- ПАПКА_РЕНДЕРА ZombieNotes/images/kiosk/blocks   двор
+# Кадры берутся из morph.npy или zombies.npy в той же папке. Если их там нет, старые zombie-*.webp остаются.
 import bpy, sys, os, numpy as np
 D, OUT = sys.argv[sys.argv.index('--') + 1:][:2]
 MAXV, GAMMA = 8., 2.6                                  # повторены в kiosk.js
@@ -24,6 +26,8 @@ zi = np.minimum(zi, 4.6)                               # проёмы и ств�
 di, do = np.clip(2.5 / zi, 0, 1), np.clip(4.5 / np.maximum(zo, 4.5), 0, 1)
 wet = np.concatenate([half(load('inrest_wet')[..., 0]), half(load('outrest_wet')[..., 0])], 1)
 save(np.concatenate([wet, np.concatenate([half(di), half(do)], 1)]), 'geo', 94)      # снизу мокрое, сверху глубина
-z = np.load(D + '/zombies.npy'); print('MAX', [float(np.percentile(s[z[3] > .9], 99.5)) for s in z])
-for k in range(3): save((np.clip(z[k], 0, 2) / 2) ** .5, f'zombie-{k}', 86)
-save(z[3], 'zombie-3', 88)
+npy = next((f'{D}/{n}.npy' for n in ('morph', 'zombies') if os.path.exists(f'{D}/{n}.npy')), None)
+if npy:
+    z = np.load(npy); print('MAX', [float(np.percentile(s[z[3] > .9], 99.5)) for s in z])
+    for k in range(3): save((np.clip(z[k], 0, 2) / 2) ** .5, f'zombie-{k}', 86)
+    save(z[3], 'zombie-3', 88)

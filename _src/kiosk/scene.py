@@ -1,9 +1,11 @@
 # Киоск-лаборатория в порту: модель и просчёт света (Blender 4.5, Cycles).
-#   blender -b --factory-startup -P _src/kiosk/scene.py -- ПАПКА papers.png [test|full]
+#   blender -b --factory-startup -P _src/kiosk/scene.py -- ПАПКА papers.png [test|full] [port|blocks]
+# Место: port (порт, Cordyceps Infected) или blocks (двор девятиэтажек, Feeding Dead, снаружи строит blocks.py). Комната везде одна.
 # Единицы: метры. Камера внутри киоска смотрит по +Y на стену с дверью. Числа камеры повторены в kiosk.js.
 import bpy, sys, math, random, os
 from mathutils import Vector
-OUT, PAPERS, MODE = (sys.argv[sys.argv.index('--') + 1:] + ['test'])[:3]
+ARGS = sys.argv[sys.argv.index('--') + 1:]; OUT, PAPERS, MODE, PLACE = (ARGS + ['test', 'port'][len(ARGS) - 2:])[:4]
+HERE = os.path.dirname(os.path.abspath(sys.argv[sys.argv.index('-P') + 1]))
 random.seed(4)
 R = random.uniform
 
@@ -79,8 +81,8 @@ def plain(name, c, rough=.5, metal=0., emit=0., ec=None):
     if emit: n.set('Emission Color', hexc(ec or c)); n.set('Emission Strength', emit)
     return n.m
 
-def glass_mat(name, dirt=.5, tint='6b5a3c', refl=.9):
-    """чистое место прозрачно, грязь ловит свет фонаря"""
+def glass_mat(name, dirt=.5, tint='6b5a3c', refl=.9, frost=0.):
+    """чистое место прозрачно, грязь ловит свет фонаря, зимой на стекле иней"""
     n = N(name); t = n.t
     tr = n.new('ShaderNodeBsdfTransparent'); tl = n.new('ShaderNodeBsdfTranslucent'); df = n.new('ShaderNodeBsdfDiffuse'); gl = n.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = .06
     tl.inputs[0].default_value = df.inputs[0].default_value = hexc(tint)
@@ -89,6 +91,11 @@ def glass_mat(name, dirt=.5, tint='6b5a3c', refl=.9):
     d = n.math('MULTIPLY', n.math('ADD', d, .03), dirt)
     m0 = n.new('ShaderNodeMixShader'); n.link(df.outputs[0], m0.inputs[1]); n.link(tl.outputs[0], m0.inputs[2])
     m1 = n.new('ShaderNodeMixShader'); n.link(d, m1.inputs[0]); n.link(tr.outputs[0], m1.inputs[1]); n.link(m0.outputs[0], m1.inputs[2])
+    if frost:
+        fr = n.math('MULTIPLY', n.ramp(n.math('ADD', n.math('MULTIPLY', n.noise(2.4, 10, rough=.7), .75), n.math('MULTIPLY', n.noise(55, 4), .25)), .5, .64), frost)
+        ft = n.new('ShaderNodeBsdfTranslucent'); ft.inputs[0].default_value = hexc('c9c7bd'); fd = n.new('ShaderNodeBsdfDiffuse'); fd.inputs[0].default_value = hexc('b9b7ad')
+        mf = n.new('ShaderNodeMixShader'); mf.inputs[0].default_value = .5; n.link(ft.outputs[0], mf.inputs[1]); n.link(fd.outputs[0], mf.inputs[2])
+        m3 = n.new('ShaderNodeMixShader'); n.link(fr, m3.inputs[0]); n.link(m1.outputs[0], m3.inputs[1]); n.link(mf.outputs[0], m3.inputs[2]); m1 = m3
     lw = n.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .25
     m2 = n.new('ShaderNodeMixShader'); n.link(n.math('MULTIPLY', lw.outputs['Fresnel'], refl), m2.inputs[0]); n.link(m1.outputs[0], m2.inputs[1]); n.link(gl.outputs[0], m2.inputs[2])
     out = t.nodes['Material Output']; n.link(m2.outputs[0], out.inputs[0]); return n.m
@@ -204,7 +211,7 @@ def liquid(name, c1, c2):
 M = dict(
     wall=wall_mat(), floor=ground_mat(True), quay=ground_mat(False),
     frame=worn('frame', '6f6a58', '3b352a', .45), dark=worn('dark', '2b2620', '17130f', .4), steel=worn('steel', '77705f', '48402f', .3, metal=.7, rough=(.3, .75)),
-    wood=worn('wood', '5a3d22', '2f1e10', .2, 5), glass=glass_mat('glass', .34, '8a744c', .28), jar=glass_mat('jar', .12, '8a744a', 1.0), black=plain('black', '14110d', .6), rubber=plain('rubber', '100e0c', .9),
+    wood=worn('wood', '5a3d22', '2f1e10', .2, 5), glass=glass_mat('glass', .34, '8a744c', .28, .8 if PLACE == 'blocks' else 0), jar=glass_mat('jar', .12, '8a744a', 1.0), black=plain('black', '14110d', .6), rubber=plain('rubber', '100e0c', .9),
     paper=paper_mat('paper'), stencil=paper_mat('stencil', True), white=plain('white', '8e836a', .5), red=plain('red', '7d1c10', .5), string=plain('string', '9c1f12', .8),
     c1=worn('c1', '7a3018', '43180c', .5, 1.2), c2=worn('c2', '8a6a2c', '4a3715', .45, 1.2), c3=worn('c3', '3f4632', '23271b', .5, 1.2), c4=worn('c4', '6a5f4c', '3a3226', .55, 1.2),
     amber=liquid('amber', '8a4208', 'd07a1c'), murk=liquid('murk', '33300f', '7d7428'), fung=plain('fung', '8a6238', .85), skin=plain('spec', 'a08560', .5),
@@ -315,89 +322,90 @@ box((.92, 2.75, 0), (1.42, 3.15, .34), M['wood'], .006, (0, 0, .1)); box((1.5, 2
 for i in range(9):
     x, y, a = R(-1.6, 1.6), R(.9, 2.9), R(0, 6); o = box((x - .1, y - .14, .002), (x + .1, y + .14, .003), M['white'], 0, (R(-.02, .02), 0, a))
 
-# ================= СНАРУЖИ =================
-cur[0] = 'out'
-box((-90, WALL + .16, -.3), (90, 42, -.03), M['quay'], 0)
-def container(x, y, z, rot, mat, L=6.06, txt=None):
-    before = set(bpy.data.objects); Wd, Hh = 2.44, 2.59; vs, fs = [], []
-    n = int(L / .07); prof = [(-L / 2 + i * L / n, .035 if i % 4 in (1, 2) else 0) for i in range(n + 1)]
-    for sgn in (-1, 1):
-        k = len(vs)
-        for px, o in prof: vs += [(px, sgn * (Wd / 2 - o), .12), (px, sgn * (Wd / 2 - o), Hh - .1)]
-        fs += [(k + 2 * i, k + 2 * i + 2, k + 2 * i + 3, k + 2 * i + 1) for i in range(n)]
-    me = bpy.data.meshes.new('c'); me.from_pydata(vs, [], fs); o = bpy.data.objects.new('c', me); cols['out'].objects.link(o); me.materials.append(mat)
-    for sx in (-1, 1):
-        for sy in (-1, 1): box((sx * L / 2 - .08, sy * Wd / 2 - .06, 0), (sx * L / 2 + .08, sy * Wd / 2 + .06, Hh), mat, .01)
-        box((sx * (L / 2 - .04) - .02, -Wd / 2, .1), (sx * (L / 2 - .04) + .02, Wd / 2, Hh), mat, 0)
-        for yy in (-.75, -.35, .35, .75): cyl((sx * (L / 2 + .02), yy, .15), (sx * (L / 2 + .02), yy, Hh - .15), .02, M['steel'])
-        box((sx * L / 2 - .01, -.01, .1), (sx * L / 2 + .01, .01, Hh - .1), M['black'], 0)
-    for sy in (-1, 1):
-        for zz in (.06, Hh - .06): box((-L / 2, sy * Wd / 2 - .05, zz - .06), (L / 2, sy * Wd / 2 + .05, zz + .06), mat, .01)
-    box((-L / 2, -Wd / 2, Hh - .06), (L / 2, Wd / 2, Hh - .02), mat, 0)
-    if txt: card(txt, (0, -Wd / 2 - .02, 1.45), 2.9, .77, M['stencil'], 0, 0)
-    e = bpy.data.objects.new('e', None); cols['out'].objects.link(e)
-    for ob in set(bpy.data.objects) - before - {e}: ob.parent = e
-    e.location = (x, y, z); e.rotation_euler = (0, 0, rot)
-P04, S17 = (0, 1400, 1500, 400), (1600, 1400, 1500, 400)
-container(-7.2, 19.5, 0, .1, M['c1'], 12.2, P04); container(-8, 19.8, 2.6, .05, M['c3'], 12.2); container(-13.5, 12.5, 0, 1.35, M['c2'], 6.06); container(-11.5, 14.6, 2.6, .1, M['c4'], 6.06)
-container(8.6, 20.5, 0, -.12, M['c2'], 12.2, S17); container(10.2, 20.6, 2.6, -.05, M['c1'], 12.2); container(12.2, 11.5, 0, -1.2, M['c3'], 6.06); container(2.2, 31, 0, .02, M['c4'], 12.2)
-# фонарь
-lx, ly, lz = LAMP
-cyl((lx + .95, ly + .05, 0), (lx + .95, ly + .05, 3.75), .06, M['steel'], .045); cyl((lx + .95, ly + .05, 3.72), (lx, ly, 3.72), .03, M['steel']); cyl((lx, ly, 3.74), (lx, ly, 3.5), .05, M['dark'], .2); cyl((lx + .95, ly + .05, 0), (lx + .95, ly + .05, .5), .11, M['dark'])
-# забор из сетки с колючкой
-def mesh_mat():
-    n = N('link'); x, y, z = n.xyz(); k = 1 / .075
-    a = n.math('ABSOLUTE', n.math('SUBTRACT', n.math('FRACT', n.math('MULTIPLY', n.math('ADD', x, z), k)), .5)); b = n.math('ABSOLUTE', n.math('SUBTRACT', n.math('FRACT', n.math('MULTIPLY', n.math('SUBTRACT', x, z), k)), .5))
-    n.set('Alpha', n.math('LESS_THAN', n.math('MINIMUM', a, b), .05)); n.set('Base Color', hexc('6a5c48')); n.set('Metallic', .6); n.set('Roughness', .5); return n.m
-FM = mesh_mat()
-for x0, x1 in ((-12, -2.1), (3.4, 14)):
-    box((x0, 16.5, .05), (x1, 16.502, 2.2), FM, 0); k = int((x1 - x0) / 2.4)
-    for i in range(k + 1):
-        x = x0 + (x1 - x0) * i / k; cyl((x, 16.52, 0), (x, 16.52, 2.25), .03, M['steel']); cyl((x, 16.52, 2.25), (x, 16.25, 2.55), .02, M['steel'])
-    cyl((x0, 16.52, 2.2), (x1, 16.52, 2.2), .02, M['steel'])
-    for j in range(3): sag((x0, 16.5 - .09 * j, 2.3 + .1 * j), (x1, 16.5 - .09 * j, 2.3 + .1 * j), .03, .006, M['steel'])
-# распахнутая створка ворот
-box((-2.1, 16.4, .05), (-.4, 16.402, 2.1), FM, 0, (0, 0, .55))
-# хлам на причале
-def barrel(x, y, m, lay=0):
-    if lay: cyl((x, y, .29), (x + .85 * math.cos(lay), y + .85 * math.sin(lay), .29), .29, m); return
-    cyl((x, y, 0), (x, y, .88), .29, m)
-    for z in (.3, .58, .87): cyl((x, y, z - .012), (x, y, z + .012), .302, m)
-barrel(-3.4, 11.2, M['c1']); barrel(-4.05, 11.6, M['c2']); barrel(-3.6, 12.2, M['c3']); barrel(4.2, 10.4, M['c1'], .6); barrel(5.2, 12.4, M['c4'])
-for i in range(5): box((-6.6, 9.6, .14 * i), (-5.3, 10.7, .14 * i + .03), M['wood'], .004); [box((-6.6 + k * .6, 9.6, .14 * i + .03), (-6.5 + k * .6, 10.7, .14 * i + .14), M['wood'], .004) for k in range(3)]
-for x, y, z in ((3.2, 13.3, 0), (3.25, 13.35, .2), (3.9, 13.5, 0)):
-    bpy.ops.mesh.primitive_torus_add(location=(x, y, z + .1), major_radius=.27, minor_radius=.1); link(bpy.context.object, M['rubber'], True)
-for x in (-1.9, 2.5): cyl((x, 18.2, 0), (x, 18.2, .42), .16, M['dark']); cyl((x, 18.2, .42), (x, 18.2, .52), .25, M['dark'])
-for i in range(70): s = R(.012, .035); x, y = R(3, 8) * random.choice((-1, 1)), R(6, 15); box((x, y, -.03), (x + s * 2, y + s, -.03 + s), M['c4'], .004, (R(0, 1), R(0, 1), R(0, 3)))
-# ЛЭП: столбы и провода
-for (x, y, hh) in ((-4.6, 24, 7.2), (6.0, 27, 7.4), (-16, 30, 9)):
-    cyl((x, y, 0), (x, y, hh), .13, M['wood'], .09); box((x - 1.1, y - .06, hh - .5), (x + 1.1, y + .06, hh - .38), M['wood']);
-for k in (-1, 0, 1):
-    sag((-4.6 + k, 24, 6.75), (6 + k, 27, 6.95), 1.4, .018, M['black']); sag((-16 + k, 30, 8.6), (-4.6 + k, 24, 6.75), 1.4, .018, M['black']); sag((6 + k, 27, 6.95), (22 + k, 30, 8), 1.5, .018, M['black'])
-def beam(a, b, t): cyl(a, b, t, M['dark'], v=4)
-def pylon(x, y, h):
-    w = h * .11
-    lv = [0, .28, .5, .66, .78, .88, 1]; ww = [w * (1 - v * .86) for v in lv]
-    for s in (-1, 1):
-        for a, b, p, q in zip(lv, lv[1:], ww, ww[1:]): beam((x + s * p, y, a * h), (x + s * q, y, b * h), .16); beam((x + s * p, y, a * h), (x - s * q, y, b * h), .09)
-        for v, l in ((.7, .2), (.82, .26), (.93, .17)): beam((x, y, v * h + .03 * h), (x + s * l * h, y, v * h), .12); beam((x, y, v * h), (x + s * l * h, y, v * h), .12)
-pylon(-21, 95, 22); pylon(34, 120, 25)
-for v, l in ((.7, .2), (.82, .26)):
-    for s in (-1, 1): sag((-21 + s * l * 22, 95, v * 22), (34 + s * l * 25, 120, v * 25), 4, .05, M['black']); sag((-90, 70, v * 22), (-21 + s * l * 22, 95, v * 22), 4, .05, M['black'])
-# портовый кран и вода за причалом
-def crane(x, y, s, boom):
-    for a in (-1, 1):
-        for b in (-1, 1): beam((x + a * 4 * s, y + b * 4 * s, 0), (x + a * 2 * s, y + b * 2 * s, 11 * s), .42 * s)
-        beam((x + a * 4 * s, y, 4 * s), (x - a * 2.6 * s, y, 9 * s), .22 * s)
-    box((x - 2.6 * s, y - 2 * s, 11 * s), (x + 2.6 * s, y + 2 * s, 14 * s), M['dark'], 0)
-    top = (x, y, 20 * s); beam((x - s, y, 14 * s), top, .3 * s); beam((x + s, y, 14 * s), top, .3 * s); tip = (x + boom * 15 * s, y, 21 * s)
-    beam((x + boom * s, y, 14 * s), tip, .3 * s); beam((x + boom * s, y, 15.6 * s), tip, .22 * s); beam(top, tip, .1 * s); beam(tip, (tip[0], y, 8 * s), .07 * s)
-    for i in range(7): u, v = i / 7, (i + 1) / 7; beam((x + boom * (1 + 14 * u) * s, y, (14 + 7 * u) * s), (x + boom * (1 + 14 * v) * s, y, (15.6 + 5.4 * v) * s), .12 * s)
-    ball((tip[0], y, 21.5 * s), .5 * s, RED); ball((x, y, 20.5 * s), .45 * s, RED)
-RED = plain('beacon', '300000', .5, emit=9, ec='ff2a10'); DIM = plain('farlamp', '302010', .5, emit=7, ec='ffa040')
-crane(6, 140, 1.0, -1); crane(17, 170, 1.15, 1); crane(52, 150, 1.0, -1); crane(-62, 150, 1.1, 1)
-box((-60, 150, 0), (30, 158, 6), M['dark'], 0); box((-20, 150, 6), (-8, 157, 13), M['dark'], 0); box((-400, 42, -1.2), (400, 900, -1), plain('water', '0a0806', .12), 0)
-for x, y, z in ((-14, 149, 11), (-30, 149, 7), (24, 160, 5), (70, 200, 6), (-80, 190, 8)): ball((x, y, z), .28, DIM)
+if PLACE == 'port':
+    # ================= СНАРУЖИ =================
+    cur[0] = 'out'
+    box((-90, WALL + .16, -.3), (90, 42, -.03), M['quay'], 0)
+    def container(x, y, z, rot, mat, L=6.06, txt=None):
+        before = set(bpy.data.objects); Wd, Hh = 2.44, 2.59; vs, fs = [], []
+        n = int(L / .07); prof = [(-L / 2 + i * L / n, .035 if i % 4 in (1, 2) else 0) for i in range(n + 1)]
+        for sgn in (-1, 1):
+            k = len(vs)
+            for px, o in prof: vs += [(px, sgn * (Wd / 2 - o), .12), (px, sgn * (Wd / 2 - o), Hh - .1)]
+            fs += [(k + 2 * i, k + 2 * i + 2, k + 2 * i + 3, k + 2 * i + 1) for i in range(n)]
+        me = bpy.data.meshes.new('c'); me.from_pydata(vs, [], fs); o = bpy.data.objects.new('c', me); cols['out'].objects.link(o); me.materials.append(mat)
+        for sx in (-1, 1):
+            for sy in (-1, 1): box((sx * L / 2 - .08, sy * Wd / 2 - .06, 0), (sx * L / 2 + .08, sy * Wd / 2 + .06, Hh), mat, .01)
+            box((sx * (L / 2 - .04) - .02, -Wd / 2, .1), (sx * (L / 2 - .04) + .02, Wd / 2, Hh), mat, 0)
+            for yy in (-.75, -.35, .35, .75): cyl((sx * (L / 2 + .02), yy, .15), (sx * (L / 2 + .02), yy, Hh - .15), .02, M['steel'])
+            box((sx * L / 2 - .01, -.01, .1), (sx * L / 2 + .01, .01, Hh - .1), M['black'], 0)
+        for sy in (-1, 1):
+            for zz in (.06, Hh - .06): box((-L / 2, sy * Wd / 2 - .05, zz - .06), (L / 2, sy * Wd / 2 + .05, zz + .06), mat, .01)
+        box((-L / 2, -Wd / 2, Hh - .06), (L / 2, Wd / 2, Hh - .02), mat, 0)
+        if txt: card(txt, (0, -Wd / 2 - .02, 1.45), 2.9, .77, M['stencil'], 0, 0)
+        e = bpy.data.objects.new('e', None); cols['out'].objects.link(e)
+        for ob in set(bpy.data.objects) - before - {e}: ob.parent = e
+        e.location = (x, y, z); e.rotation_euler = (0, 0, rot)
+    P04, S17 = (0, 1400, 1500, 400), (1600, 1400, 1500, 400)
+    container(-7.2, 19.5, 0, .1, M['c1'], 12.2, P04); container(-8, 19.8, 2.6, .05, M['c3'], 12.2); container(-13.5, 12.5, 0, 1.35, M['c2'], 6.06); container(-11.5, 14.6, 2.6, .1, M['c4'], 6.06)
+    container(8.6, 20.5, 0, -.12, M['c2'], 12.2, S17); container(10.2, 20.6, 2.6, -.05, M['c1'], 12.2); container(12.2, 11.5, 0, -1.2, M['c3'], 6.06); container(2.2, 31, 0, .02, M['c4'], 12.2)
+    # фонарь
+    lx, ly, lz = LAMP
+    cyl((lx + .95, ly + .05, 0), (lx + .95, ly + .05, 3.75), .06, M['steel'], .045); cyl((lx + .95, ly + .05, 3.72), (lx, ly, 3.72), .03, M['steel']); cyl((lx, ly, 3.74), (lx, ly, 3.5), .05, M['dark'], .2); cyl((lx + .95, ly + .05, 0), (lx + .95, ly + .05, .5), .11, M['dark'])
+    # забор из сетки с колючкой
+    def mesh_mat():
+        n = N('link'); x, y, z = n.xyz(); k = 1 / .075
+        a = n.math('ABSOLUTE', n.math('SUBTRACT', n.math('FRACT', n.math('MULTIPLY', n.math('ADD', x, z), k)), .5)); b = n.math('ABSOLUTE', n.math('SUBTRACT', n.math('FRACT', n.math('MULTIPLY', n.math('SUBTRACT', x, z), k)), .5))
+        n.set('Alpha', n.math('LESS_THAN', n.math('MINIMUM', a, b), .05)); n.set('Base Color', hexc('6a5c48')); n.set('Metallic', .6); n.set('Roughness', .5); return n.m
+    FM = mesh_mat()
+    for x0, x1 in ((-12, -2.1), (3.4, 14)):
+        box((x0, 16.5, .05), (x1, 16.502, 2.2), FM, 0); k = int((x1 - x0) / 2.4)
+        for i in range(k + 1):
+            x = x0 + (x1 - x0) * i / k; cyl((x, 16.52, 0), (x, 16.52, 2.25), .03, M['steel']); cyl((x, 16.52, 2.25), (x, 16.25, 2.55), .02, M['steel'])
+        cyl((x0, 16.52, 2.2), (x1, 16.52, 2.2), .02, M['steel'])
+        for j in range(3): sag((x0, 16.5 - .09 * j, 2.3 + .1 * j), (x1, 16.5 - .09 * j, 2.3 + .1 * j), .03, .006, M['steel'])
+    # распахнутая створка ворот
+    box((-2.1, 16.4, .05), (-.4, 16.402, 2.1), FM, 0, (0, 0, .55))
+    # хлам на причале
+    def barrel(x, y, m, lay=0):
+        if lay: cyl((x, y, .29), (x + .85 * math.cos(lay), y + .85 * math.sin(lay), .29), .29, m); return
+        cyl((x, y, 0), (x, y, .88), .29, m)
+        for z in (.3, .58, .87): cyl((x, y, z - .012), (x, y, z + .012), .302, m)
+    barrel(-3.4, 11.2, M['c1']); barrel(-4.05, 11.6, M['c2']); barrel(-3.6, 12.2, M['c3']); barrel(4.2, 10.4, M['c1'], .6); barrel(5.2, 12.4, M['c4'])
+    for i in range(5): box((-6.6, 9.6, .14 * i), (-5.3, 10.7, .14 * i + .03), M['wood'], .004); [box((-6.6 + k * .6, 9.6, .14 * i + .03), (-6.5 + k * .6, 10.7, .14 * i + .14), M['wood'], .004) for k in range(3)]
+    for x, y, z in ((3.2, 13.3, 0), (3.25, 13.35, .2), (3.9, 13.5, 0)):
+        bpy.ops.mesh.primitive_torus_add(location=(x, y, z + .1), major_radius=.27, minor_radius=.1); link(bpy.context.object, M['rubber'], True)
+    for x in (-1.9, 2.5): cyl((x, 18.2, 0), (x, 18.2, .42), .16, M['dark']); cyl((x, 18.2, .42), (x, 18.2, .52), .25, M['dark'])
+    for i in range(70): s = R(.012, .035); x, y = R(3, 8) * random.choice((-1, 1)), R(6, 15); box((x, y, -.03), (x + s * 2, y + s, -.03 + s), M['c4'], .004, (R(0, 1), R(0, 1), R(0, 3)))
+    # ЛЭП: столбы и провода
+    for (x, y, hh) in ((-4.6, 24, 7.2), (6.0, 27, 7.4), (-16, 30, 9)):
+        cyl((x, y, 0), (x, y, hh), .13, M['wood'], .09); box((x - 1.1, y - .06, hh - .5), (x + 1.1, y + .06, hh - .38), M['wood']);
+    for k in (-1, 0, 1):
+        sag((-4.6 + k, 24, 6.75), (6 + k, 27, 6.95), 1.4, .018, M['black']); sag((-16 + k, 30, 8.6), (-4.6 + k, 24, 6.75), 1.4, .018, M['black']); sag((6 + k, 27, 6.95), (22 + k, 30, 8), 1.5, .018, M['black'])
+    def beam(a, b, t): cyl(a, b, t, M['dark'], v=4)
+    def pylon(x, y, h):
+        w = h * .11
+        lv = [0, .28, .5, .66, .78, .88, 1]; ww = [w * (1 - v * .86) for v in lv]
+        for s in (-1, 1):
+            for a, b, p, q in zip(lv, lv[1:], ww, ww[1:]): beam((x + s * p, y, a * h), (x + s * q, y, b * h), .16); beam((x + s * p, y, a * h), (x - s * q, y, b * h), .09)
+            for v, l in ((.7, .2), (.82, .26), (.93, .17)): beam((x, y, v * h + .03 * h), (x + s * l * h, y, v * h), .12); beam((x, y, v * h), (x + s * l * h, y, v * h), .12)
+    pylon(-21, 95, 22); pylon(34, 120, 25)
+    for v, l in ((.7, .2), (.82, .26)):
+        for s in (-1, 1): sag((-21 + s * l * 22, 95, v * 22), (34 + s * l * 25, 120, v * 25), 4, .05, M['black']); sag((-90, 70, v * 22), (-21 + s * l * 22, 95, v * 22), 4, .05, M['black'])
+    # портовый кран и вода за причалом
+    def crane(x, y, s, boom):
+        for a in (-1, 1):
+            for b in (-1, 1): beam((x + a * 4 * s, y + b * 4 * s, 0), (x + a * 2 * s, y + b * 2 * s, 11 * s), .42 * s)
+            beam((x + a * 4 * s, y, 4 * s), (x - a * 2.6 * s, y, 9 * s), .22 * s)
+        box((x - 2.6 * s, y - 2 * s, 11 * s), (x + 2.6 * s, y + 2 * s, 14 * s), M['dark'], 0)
+        top = (x, y, 20 * s); beam((x - s, y, 14 * s), top, .3 * s); beam((x + s, y, 14 * s), top, .3 * s); tip = (x + boom * 15 * s, y, 21 * s)
+        beam((x + boom * s, y, 14 * s), tip, .3 * s); beam((x + boom * s, y, 15.6 * s), tip, .22 * s); beam(top, tip, .1 * s); beam(tip, (tip[0], y, 8 * s), .07 * s)
+        for i in range(7): u, v = i / 7, (i + 1) / 7; beam((x + boom * (1 + 14 * u) * s, y, (14 + 7 * u) * s), (x + boom * (1 + 14 * v) * s, y, (15.6 + 5.4 * v) * s), .12 * s)
+        ball((tip[0], y, 21.5 * s), .5 * s, RED); ball((x, y, 20.5 * s), .45 * s, RED)
+    RED = plain('beacon', '300000', .5, emit=9, ec='ff2a10'); DIM = plain('farlamp', '302010', .5, emit=7, ec='ffa040')
+    crane(6, 140, 1.0, -1); crane(17, 170, 1.15, 1); crane(52, 150, 1.0, -1); crane(-62, 150, 1.1, 1)
+    box((-60, 150, 0), (30, 158, 6), M['dark'], 0); box((-20, 150, 6), (-8, 157, 13), M['dark'], 0); box((-400, 42, -1.2), (400, 900, -1), plain('water', '0a0806', .12), 0)
+    for x, y, z in ((-14, 149, 11), (-30, 149, 7), (24, 160, 5), (70, 200, 6), (-80, 190, 8)): ball((x, y, z), .28, DIM)
 
 # ================= СВЕТ =================
 def lamp(kind, col, loc, power, c, tgt=None, **k):
@@ -406,20 +414,23 @@ def lamp(kind, col, loc, power, c, tgt=None, **k):
     o = bpy.data.objects.new('l', d); o.location = loc; cols[col].objects.link(o)
     if tgt: o.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
     return o
-lamp('POINT', 'lampL', LAMP, 1500, 'ffb05c', shadow_soft_size=.07)
-cur[0] = 'lampL'; ball((lx, ly, lz + .03), .085, plain('bulb', '402010', .5, emit=60, ec='ffb868')).visible_shadow = False
-bl = cols['lampL'].objects[-1]; bl.visible_diffuse = False
 lamp('SPOT', 'restL', (bx, WALL - .46, 2.2), 42, 'ffb269', (bx, WALL - .02, 1.4), spot_size=2.5, spot_blend=.9, shadow_soft_size=.05)
 lamp('AREA', 'restL', (-2.4, 1.2, 2.9), 16, 'd9a060', (-2.3, 2.9, .9), size=.5)
 lamp('AREA', 'restL', (0, -2.2, 2.6), 30, 'b58a5c', (.3, 3, .9), size=2.2)
 lamp('AREA', 'restL', (3.4, 2.95, .93), 3, 'ffa040', (3.4, 2.95, 0), size=1., size_y=.2, shape='RECTANGLE')
-wd = bpy.data.worlds.new('w'); sc.world = wd; wd.use_nodes = True; nt = wd.node_tree; bg = nt.nodes['Background']
-g = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(g.outputs['Generated'], sp.inputs[0])
-rp = nt.nodes.new('ShaderNodeValToRGB'); nt.links.new(sp.outputs[2], rp.inputs[0]); e = rp.color_ramp.elements
-e[0].position = 0; e[0].color = (.12, .05, .018, 1); e[1].position = .35; e[1].color = (.010, .0075, .006, 1); m = e.new(.1); m.color = (.05, .024, .012, 1)
-cl = nt.nodes.new('ShaderNodeTexNoise'); cl.inputs['Scale'].default_value = 5; cl.inputs['Detail'].default_value = 8; mp = nt.nodes.new('ShaderNodeVectorMath'); mp.operation = 'MULTIPLY'; mp.inputs[1].default_value = (1, 1, 4)
-nt.links.new(g.outputs['Generated'], mp.inputs[0]); nt.links.new(mp.outputs[0], cl.inputs['Vector'])
-mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = .75; nt.links.new(rp.outputs[0], mx.inputs[6]); nt.links.new(cl.outputs['Fac'], mx.inputs[7]); nt.links.new(mx.outputs[2], bg.inputs[0])
+if PLACE == 'port':
+    lamp('POINT', 'lampL', LAMP, 1500, 'ffb05c', shadow_soft_size=.07)
+    cur[0] = 'lampL'; ball((lx, ly, lz + .03), .085, plain('bulb', '402010', .5, emit=60, ec='ffb868')).visible_shadow = False
+    bl = cols['lampL'].objects[-1]; bl.visible_diffuse = False
+    wd = bpy.data.worlds.new('w'); sc.world = wd; wd.use_nodes = True; nt = wd.node_tree; bg = nt.nodes['Background']
+    g = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(g.outputs['Generated'], sp.inputs[0])
+    rp = nt.nodes.new('ShaderNodeValToRGB'); nt.links.new(sp.outputs[2], rp.inputs[0]); e = rp.color_ramp.elements
+    e[0].position = 0; e[0].color = (.12, .05, .018, 1); e[1].position = .35; e[1].color = (.010, .0075, .006, 1); m = e.new(.1); m.color = (.05, .024, .012, 1)
+    cl = nt.nodes.new('ShaderNodeTexNoise'); cl.inputs['Scale'].default_value = 5; cl.inputs['Detail'].default_value = 8; mp = nt.nodes.new('ShaderNodeVectorMath'); mp.operation = 'MULTIPLY'; mp.inputs[1].default_value = (1, 1, 4)
+    nt.links.new(g.outputs['Generated'], mp.inputs[0]); nt.links.new(mp.outputs[0], cl.inputs['Vector'])
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = .75; nt.links.new(rp.outputs[0], mx.inputs[6]); nt.links.new(cl.outputs['Fac'], mx.inputs[7]); nt.links.new(mx.outputs[2], bg.inputs[0])
+else:
+    exec(open(os.path.join(HERE, 'blocks.py'), encoding='utf-8').read())
 
 # ================= ПРОСЧЁТ =================
 pr = bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type = 'OPTIX'; pr.get_devices()

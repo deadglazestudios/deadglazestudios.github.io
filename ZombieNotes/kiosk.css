@@ -1,11 +1,17 @@
-/* Шапка главной: живой киоск-лаборатория (kiosk.js). */
+/* Шапка главной и статей: живой киоск-лаборатория (kiosk.js). За дверью место того зомби, чья это страница. */
 .hero.kiosk { height: clamp(420px, calc(100svh - 46px), 54vw); background: var(--bar); }
 .kiosk h1, .kiosk picture { display: block; height: 100%; }
-.kiosk h1 img { height: 100%; max-height: none; min-height: 0; aspect-ratio: auto; object-position: 50% 50%; animation: none; }
+.kiosk picture img { height: 100%; max-height: none; min-height: 0; aspect-ratio: auto; object-position: 50% 50%; animation: none; }
 .kiosk canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s ease; touch-action: pan-y; }
 .kiosk.is-live canvas { opacity: 1; }
 .kiosk .tagline { transition: opacity .5s ease; pointer-events: none; text-shadow: 0 1px 6px #080706, 0 0 18px #080706; }
 .kiosk.is-near .tagline { opacity: 0; }
+.kiosk .tagline a { pointer-events: auto; }
+
+/* Пришли нырком в снимок: картинку не показываем, сцена сама выныривает из темноты. */
+.kiosk.is-arriving picture { visibility: hidden; }
+.kiosk.is-arriving canvas { transition: none; }
+.kiosk.is-arriving .board-ui, .kiosk.is-arriving .tagline { visibility: hidden; }
 
 /* Всё поверх доски появляется, только когда сцена запустилась. */
 .board-ui { display: none; }

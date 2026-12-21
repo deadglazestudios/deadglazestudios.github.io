@@ -1,12 +1,14 @@
-/* ZombieNotes: киоск-лаборатория в ночном порту, шапка главной страницы.
-   Комната и причал заранее просчитаны в Blender (_src/kiosk/): отдельно свет фонаря, отдельно всё остальное.
-   Здесь каждый кадр: поворот взгляда, зомби, их тени от фонаря, отражения в лужах, туман.
-   Клик по доске подводит камеру, снимки на доске ведут к статьям. Нет WebGL2? Остаётся картинка. */
+/* ZombieNotes: киоск-лаборатория. Комната всегда одна, а за дверью место того зомби, которого выбрали на доске:
+   data-place="port" (ночной порт, Cordyceps Infected) или "blocks" (двор девятиэтажек зимой, Feeding Dead).
+   Комната и улица заранее просчитаны в Blender (_src/kiosk/): отдельно слой «лампы», отдельно всё остальное.
+   Здесь каждый кадр: поворот взгляда, зомби, их тени, отражения, туман или снег.
+   Клик по доске подводит камеру, камера ныряет в снимок и выныривает из него уже в месте этого зомби.
+   Нет WebGL2? Остаётся картинка. */
 (() => {
   'use strict';
   const box = document.querySelector('[data-kiosk]');
   if (!box) return;
-  const DIR = box.dataset.kiosk, canvas = document.createElement('canvas');
+  const DIR = box.dataset.kiosk, PLACE = box.dataset.place === 'blocks' ? 'blocks' : 'port', canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
   if (!gl || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 4096) return;
@@ -174,6 +176,149 @@
     outColor = vec4(max(col, vec3(.028, .023, .018)), 1.);
   }`;
 
+  /* ================= Двор девятиэтажек (blocks.py, morph.py) =================
+     Слой «лампы» тут один: керосинка в живом окне. Луна светит из-за домов, свет киоска выходит в дверь на снег. */
+  const BHEAD = `#version 300 es
+  precision highp float; precision highp int;
+  uniform sampler2D uInL, uInR, uOutL, uOutR, uBoard, uGeo, uMask, uZ, uNoise;
+  uniform vec2 uRes; uniform vec3 uCam; uniform vec2 uRot; uniform float uTan, uT, uFl, uNear, uFade, uHasBoard;
+  uniform vec4 uA[${MAX}];      // x, y, рост со знаком (минус = смотрит влево), кадр
+  uniform float uAz[${MAX}];    // высота лап над землёй
+  uniform vec4 uPuff[2];        // снежные облачка от прыжков: x, y, z, возраст
+  uniform int uN;
+  out vec4 outColor;
+  #define sat(x) clamp(x, 0., 1.)
+  const vec3 CAM = vec3(0., -1.4, 1.5), WIN = vec3(2.5, 38., 5.35), SRC = vec3(0., -1.3, 2.2), MOON = vec3(-.4415, .8026, .4013);
+  const vec2 HALF = vec2(3.7 / 4.6, 3.7 / 4.6 * 1216. / 2560.);
+  const float GROUND = -.03;
+  const vec3 SKY = vec3(.05, .052, .05), WARM = vec3(1., .6, .3), FOGC = vec3(.022, .023, .022);
+  vec3 dec(vec3 c){ return pow(c, vec3(2.6)) * 8.; }
+  float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+  vec2 proj(vec3 p){ p -= CAM; return vec2(p.x, p.z) / p.y / HALF * .5 + .5; }
+  float geo(vec2 uv, vec2 cell){ uv = clamp(uv, vec2(.0008, .0017), vec2(.9992, .9983)); return textureLod(uGeo, (uv + cell) * .5, 0.).r; }
+
+  // кадр морфа: свет сверху, спереди, сзади, маска. Ячейка 3 x 2 м, земля на 0.1 м выше низа
+  vec4 cell(int i, vec2 q, float lod){
+    vec4 a = uA[i]; float s = abs(a.z); q.x = (q.x - a.x) / (3. * a.z) + .5; q.y = (q.y - GROUND - uAz[i] + .1 * s) / (2. * s);
+    if (q.x < .005 || q.x > .995 || q.y < .005 || q.y > .995) return vec4(0.);
+    vec2 c = vec2(mod(a.w, 10.), 5. - floor(a.w / 10.));
+    q = clamp(q, .003 * exp2(lod), 1. - .003 * exp2(lod));
+    return textureLod(uZ, (c + q) / vec2(10., 6.), lod);
+  }
+  float spill(vec3 p){                      // свет киоска, вышедший через дверь и окна
+    vec3 q = SRC + (p - SRC) * ((3.28 - SRC.y) / max(p.y - SRC.y, .01)); float e = .06;
+    float d = smoothstep(-e, e, q.x + .95) * smoothstep(-e, e, .65 - q.x) * smoothstep(-e, e, 2.25 - q.z) * smoothstep(-e, e, q.z);
+    d += (smoothstep(-e, e, q.x + 3.1) * smoothstep(-e, e, -1.4 - q.x) + smoothstep(-e, e, q.x - 2.65) * smoothstep(-e, e, 3.85 - q.x)) * smoothstep(-e, e, 2.2 - q.z) * smoothstep(-e, e, q.z - 1.05) * .3;
+    vec3 v = p - SRC; return d * 9. / (dot(v, v) + 2.);
+  }
+  vec4 actor(int i, vec3 p, float lod){    // цвет, умноженный на прозрачность
+    vec4 z = cell(i, p.xz, lod); if (z.a < .004) return vec4(0.);
+    vec3 b = z.rgb * z.rgb * 2., o = vec3(uA[i].x, uA[i].y, uAz[i] + .6);
+    vec3 c = b.x * SKY * .42 + b.z * vec3(.06, .062, .06) + b.y * (WARM * spill(o) * .4 + SKY * .14);
+    return vec4(c * vec3(.92, .9, .84), z.a);
+  }
+  float shadow(vec3 q){                     // тени морфа на снегу: от луны, от света киоска и прямо под ним
+    float s = 1.;
+    for (int i = 0; i < uN; i++) {
+      float k = (uA[i].y - q.y) / MOON.y; if (k > .05) s *= 1. - .6 * cell(i, (q + MOON * k).xz, 2.5).a;
+      vec3 v = q - SRC; float k2 = (uA[i].y - SRC.y) / v.y; if (k2 > .05 && k2 < .98) s *= 1. - .8 * sat(spill(q) * .6) * cell(i, (SRC + v * k2).xz, 2.).a;
+      vec2 d = (q.xy - uA[i].xy) * vec2(1. / (1.3 * abs(uA[i].z)), 2.2);
+      s *= 1. - .5 * exp(-dot(d, d) * 2.) * sat(1. - uAz[i] * .7) * step(abs(q.z - uAz[i]), .6);
+    }
+    return s;
+  }
+  vec3 ray(vec2 v){
+    float cy = cos(uRot.x), sy = sin(uRot.x), cp = cos(uRot.y), sp = sin(uRot.y);
+    vec3 f = vec3(sy * cp, cy * cp, sp), r = vec3(cy, -sy, 0.), u = cross(r, f);
+    return normalize(f + r * v.x + u * v.y);
+  }
+  float toRoom(vec3 rd){
+    float t = (3.2 - uCam.y) / rd.y;
+    for (int i = 0; i < 3; i++) t = (CAM.y + 2.5 / max(geo(proj(uCam + rd * t), vec2(0., 1.)), .05) - uCam.y) / rd.y;
+    return t;
+  }
+  float toOut(vec3 rd){
+    float t = (12. - uCam.y) / rd.y;
+    for (int i = 0; i < 3; i++) t = (CAM.y + 4.5 / max(geo(proj(uCam + rd * t), vec2(1., 1.)), .004) - uCam.y) / rd.y;
+    return t;
+  }
+  vec3 flakes(vec3 rd, float tmax){         // падающий снег: слои на разной глубине, ветер, около двери тёплые искры
+    vec3 s = vec3(0.);
+    for (int i = 0; i < 10; i++) {
+      float fi = float(i), y = 3.9 + fi * fi * .45 + fi * .9, k = (y - uCam.y) / rd.y; if (k > tmax) break;
+      vec3 q = uCam + rd * k; float den = 6.5 / (1. + fi * .45);
+      vec2 g = vec2(q.x + sin(uT * .37 + fi * 1.7 + q.z * .2) * .35 + uT * .22, q.z + uT * (.75 + .12 * mod(fi, 3.))) * den;
+      vec2 id = floor(g); float h = hash(id + fi * 17.31); if (h < .8) continue;
+      vec2 f = fract(g) - .5 - (vec2(hash(id + 2.7), hash(id + 9.1)) - .5) * .6; f.y *= .55;
+      float r = .025 + .04 * hash(id + 5.3);
+      s += smoothstep(r, r * .15, length(f)) * (SKY * 2.6 + WARM * spill(q) * 1.4) * (1. - fi * .06);
+    }
+    return s;
+  }
+  vec3 puffs(vec3 rd, float tmax){          // снег, поднятый прыжком
+    vec3 s = vec3(0.);
+    for (int i = 0; i < 2; i++) {
+      vec4 p = uPuff[i]; if (p.w < 0. || p.w > 1.3) continue;
+      float k = (p.y - uCam.y) / rd.y; if (k > tmax) continue;
+      vec3 q = uCam + rd * k; vec2 d = (q.xz - vec2(p.x, p.z + .12 + p.w * .35)) / vec2(.35 + p.w * 1.1, .18 + p.w * .45);
+      float n = texture(uNoise, q.xz * 1.3 + vec2(0., -p.w * .4) + p.xy * .1).r;
+      s += exp(-dot(d, d) * 2.2) * (.4 + n) * pow(1. - p.w / 1.3, 2.) * .7 * (SKY * 4. + WARM * spill(q) * .9);
+    }
+    return s;
+  }`;
+
+  const BFRAG = BHEAD + `
+  void main(){
+    vec2 px = gl_FragCoord.xy; vec3 rd = ray((px * 2. - uRes) / uRes.y * uTan);
+    float jit = hash(px + fract(uT * 3.71) * 57.), lodPx = uTan * 2. / uRes.y;
+
+    // ---- внутри
+    float t = toRoom(rd); vec3 p = uCam + rd * t; vec2 uv = proj(p);
+    if (p.z < .05 && rd.z < 0.) { t = -uCam.z / rd.z; p = uCam + rd * t; }
+    float a = smoothstep(.02, .98, texture(uMask, uv).r);
+    vec3 room = dec(texture(uInL, uv).rgb) * uFl + dec(texture(uInR, uv).rgb);
+    if (uHasBoard > 0. && uNear > 0.) {
+      vec2 b = vec2(p.x - 1.625, p.z - 1.52) / (p.y - 1.66), bu = b / vec2(1., 1944. / 3072.) * .5 + .5;
+      vec2 e = smoothstep(vec2(0.), vec2(.02), bu) * smoothstep(vec2(1.), vec2(.98), bu);
+      float w = smoothstep(.2, .95, uNear) * e.x * e.y * uHasBoard;
+      room = mix(room, dec(texture(uBoard, bu).rgb), w * mix(a, 1., w)); a = mix(a, 1., w * w);
+    }
+
+    // ---- снаружи
+    vec3 col = vec3(0.);
+    if (a < .995) {
+      float to = toOut(rd); vec3 q = uCam + rd * to; vec2 uo = proj(q);
+      col = dec(texture(uOutL, uo).rgb) * uFl + dec(texture(uOutR, uo).rgb);
+      if (q.z < 3.3 && uN > 0) col *= shadow(q);
+      if (q.z < .7 && rd.z < 0. && uN > 0) {                // наледь на тропинке отражает
+        float wet = geo(uo, vec2(1., 0.));
+        if (wet > .03) {
+          vec3 rr = vec3(rd.x, rd.y, -rd.z); rr.xz += (texture(uNoise, q.xy * .4).ra - .5) * .05; float F = .3 + .7 * pow(1. - abs(rd.z), 4.);
+          for (int i = 0; i < uN; i++) { float k = (uA[i].y - q.y) / rr.y; if (k <= 0.) continue; vec4 z = actor(i, q + rr * k, 1.5); col = mix(col, z.rgb * F, z.a * wet * .8); }
+        }
+      }
+      col = mix(col, FOGC, (1. - exp(-max(to - 8., 0.) * .01)) * .75);
+      for (int i = 0; i < uN; i++) {
+        float k = (uA[i].y - uCam.y) / rd.y; if (k > to + .25) continue;
+        vec4 z = actor(i, uCam + rd * k, max(0., log2(k * lodPx / (2. / 256.))));
+        col = mix(col, z.rgb / max(z.a, .25) + FOGC * (1. - exp(-k * .01)), z.a); to = mix(to, min(to, k), z.a);
+      }
+      float tout = min(to, 80.);
+      col += puffs(rd, tout);
+      float hb = dot(WIN - uCam, rd), hd = length(cross(rd, WIN - uCam));          // ореол живого окна
+      col += WARM * uFl * (tout > hb - 3. ? .00035 / (hd * hd + .02) + .0012 / (hd + .3) : 0.) * (1. - uNear);
+      col += flakes(rd, tout) * (1. - uNear * .7);
+      col *= 3.;
+    }
+    col = room + col * (1. - a);
+
+    // плёнка
+    col *= 1.55; col = (col * (2.51 * col + .03)) / (col * (2.43 * col + .59) + .14); col = pow(sat(col), vec3(1. / 2.2));
+    vec2 vg = px / uRes - .5; col *= 1. - .62 * pow(dot(vg, vg) * 1.7, 1.2);
+    col *= 1. - .75 * uNear * smoothstep(.42, .95, length((px * 2. - uRes) / uRes.y * uTan / max(uTan, .3) * vec2(.62, .5))); col += (jit - .5) * .035; col *= uFade;
+    outColor = vec4(max(col, vec3(.022, .021, .019)), 1.);
+  }`;
+
   /* ================= WebGL: обвязка ================= */
   const parallel = gl.getExtension('KHR_parallel_shader_compile');
   function build(frag) {
@@ -275,6 +420,64 @@
     return (0.96 + 0.04 * Math.sin(t * 5.1) * Math.sin(t * 3.3)) * (1 - dip * (0.5 + 0.3 * Math.sin(t * 11)));
   }
 
+  /* ================= Двор: морф =================
+     Один морф ходит по маршрутам: бег прыжками, прыжок на козырёк, гаражи или перекладину качелей, сидит, озирается, уходит.
+     Кадры из morph.py: бег 12, прыжок 16, сидит 16, шаг 16. Высоты: козырьки 2.98, гаражи 2.66, качели 2.35. */
+  const MF = { bound: [0, 12], leap: [12, 16], perch: [28, 16], walk: [44, 16] }, SNOW = 0.06;
+  const ROUTES = [
+    { w: 1, at: [-13, 35.6, SNOW], go: [['run', -4.3, 35.1, SNOW], ['leap', -0.5, 37.1, 2.98, 1.3], ['perch', 5.5], ['leap', 2.9, 33.0, SNOW, 1.1], ['run', 15, 29.5, SNOW]] },
+    { w: 1, at: [-12, 9.6, SNOW], go: [['run', -2.9, 8.7, SNOW], ['leap', 2.5, 8.3, SNOW, 0.9], ['run', 5.3, 10.9, SNOW], ['leap', 9.6, 14.6, 2.66, 1.1], ['perch', 4.5], ['walk', 13.6, 15.2, 2.66], ['leap', 20, 12.8, SNOW, 1.2]] },
+    { w: 1, at: [-13.4, 11.5, SNOW], go: [['run', -12, 19.5, SNOW], ['leap', -13.1, 24.4, 2.98, 1.0], ['perch', 4], ['leap', -8.4, 22.6, SNOW, 0.9], ['run', -5.2, 21.6, SNOW], ['leap', -3.4, 21.05, 2.35, 0.8], ['perch', 3.2], ['leap', 0.9, 24.6, SNOW, 1.0], ['run', 7, 31.5, SNOW]] },
+    { w: 0.35, at: [9, 6.3, SNOW], go: [['run', 2.3, 6.4, SNOW], ['leap', -3.6, 6.8, SNOW, 0.95], ['run', -11, 7.2, SNOW]] },
+  ];
+  const mo = { on: false, x: 0, y: 0, z: 0, dir: 1, n: 'perch', ph: 0, go: null, i: 0, t: 0, wait: 1.2, last: -1, from: null };
+  const puffs = new Float32Array([0, 0, 0, -1, 0, 0, 0, -1]); let puffAt = 0;
+  function puff(x, y, z) { puffs.set([x, y, z, 0], puffAt * 4); puffAt = (puffAt + 1) % 2; }
+  function pick() {
+    const ok = ROUTES.map((r, i) => (i === mo.last ? 0 : r.w)), sum = ok.reduce((a, b) => a + b, 0); let r = Math.random() * sum, i = 0;
+    while ((r -= ok[i]) > 0) i++;
+    const R = ROUTES[i]; mo.last = i; [mo.x, mo.y, mo.z] = R.at; mo.go = R.go; mo.i = -1; mo.on = true; nextStep();
+  }
+  function nextStep() {
+    mo.i++; mo.t = 0; const s = mo.go[mo.i];
+    if (!s) { mo.on = false; mo.wait = rand(4, 10); return; }
+    mo.from = [mo.x, mo.y, mo.z];
+    if (s[0] !== 'perch' && Math.abs(s[1] - mo.x) > 0.05) mo.dir = Math.sign(s[1] - mo.x);
+    mo.n = s[0] === 'run' ? 'bound' : s[0]; if (s[0] === 'leap') mo.ph = 0;
+  }
+  function liveB(dt) {
+    for (let k = 0; k < 2; k++) if (puffs[k * 4 + 3] >= 0) puffs[k * 4 + 3] += dt;
+    if (!mo.on) { mo.wait -= dt; if (mo.wait <= 0) pick(); return; }
+    const s = mo.go[mo.i]; mo.t += dt;
+    if (s[0] === 'perch') { mo.ph = (mo.ph + dt / 3.4) % 1; if (mo.t > s[1]) nextStep(); return; }
+    const [x0, y0, z0] = mo.from, dx = s[1] - x0, dy = s[2] - y0, d = Math.hypot(dx, dy);
+    if (s[0] === 'leap') {
+      const T = 0.42 + d * 0.065, u = Math.min(1, mo.t / T), k = clamp((u - 0.12) / 0.76, 0, 1), was = mo.ph;
+      mo.ph = u; mo.x = x0 + dx * k; mo.y = y0 + dy * k; mo.z = z0 + (s[3] - z0) * k + s[4] * 4 * k * (1 - k);
+      if (was < 0.12 && u >= 0.12 && z0 < 0.2) puff(x0, y0, z0);
+      if (u >= 1) { if (s[3] < 0.2) puff(mo.x, mo.y, mo.z); nextStep(); }
+      return;
+    }
+    const [stride, time] = s[0] === 'run' ? [1.7, 0.33] : [0.85, 1.25], v = stride / time, done = Math.min(1, (mo.t * v) / Math.max(d, 1e-3));
+    mo.ph = (mo.ph + dt / time) % 1; mo.x = x0 + dx * done; mo.y = y0 + dy * done; mo.z = z0 + (s[3] - z0) * done;
+    if (done >= 1) nextStep();
+  }
+  const az = new Float32Array(MAX);
+  function uploadB(u) {
+    if (mo.on) {
+      const [a, n] = MF[mo.n], f = mo.n === 'leap' ? a + Math.min(n - 1, Math.floor(mo.ph * n)) : a + Math.floor(mo.ph * n) % n;
+      data.set([mo.x, mo.y, mo.dir, f], 0); az[0] = mo.z; gl.uniform4fv(u.uA, data); gl.uniform1fv(u.uAz, az);
+    }
+    gl.uniform1i(u.uN, mo.on ? 1 : 0); gl.uniform4fv(u.uPuff, puffs);
+  }
+  /* Керосинка в окне дрожит, изредка почти гаснет. */
+  function oilLight(t) {
+    if (calm.matches) return 1;
+    const dip = clamp((Math.sin(t * 0.31) * Math.sin(t * 0.83 + 2) - 0.7) / 0.2, 0, 1);
+    return (0.9 + 0.06 * Math.sin(t * 9.3) * Math.sin(t * 4.7 + 1) + 0.04 * Math.sin(t * 2.1)) * (1 - dip * 0.55);
+  }
+  const P = PLACE === 'blocks' ? { live: liveB, upload: uploadB, light: oilLight, frag: BFRAG, fog: null } : { live, upload, light: lampLight, frag: FRAG, fog: FOG };
+
   /* ================= Камера ================= */
   let W = 1, Hh = 1, tan = 0.3, yaw0 = 0, scale = 1, tw = 0.6, narrow = 0;
   const want = { x: 0, y: 0 }, look = { x: 0, y: 0 };
@@ -324,18 +527,30 @@
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && nearTo) step(0, true); });
   canvas.addEventListener('click', () => { if (nearTo && !dive) step(0); });
   picks.forEach((el, i) => el.href && el.addEventListener('click', (e) => {   // камера ныряет в снимок, потом открывается статья
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || calm.matches || dead) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const to = el.getAttribute('href');
+    if (to.startsWith('#')) {                                // свой зомби: отходим от доски и листаем к статье
+      e.preventDefault(); step(0); document.querySelector(to)?.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); return;
+    }
+    if (calm.matches || dead) return;
     e.preventDefault(); if (dive) return;
+    try { sessionStorage.setItem('zn-dive', JSON.stringify({ i, t: Date.now() })); } catch { /* без памяти просто откроется статья */ }
     dive = { k: 0, at: PHOTOS[i] }; setTimeout(() => { location.href = el.href; }, 850); kick();
   }));
-  addEventListener('pageshow', (e) => { if (e.persisted) { dive = null; fade = 1; kick(); } });
+  addEventListener('pageshow', (e) => { if (e.persisted) { dive = null; fade = 1; box.classList.remove('is-arriving'); kick(); } });
+  /* Пришли сюда нырком в снимок: выныриваем из того же снимка на доске уже здесь, потом отходим от доски. */
+  let came = null;
+  try { came = JSON.parse(sessionStorage.getItem('zn-dive')); sessionStorage.removeItem('zn-dive'); } catch { came = null; }
+  if (came && PHOTOS[came.i] && Date.now() - came.t < 8000 && !calm.matches && !location.hash) {
+    near = nearTo = 1; dive = { k: 1, at: PHOTOS[came.i], back: true }; fade = 0; box.classList.add('is-arriving');
+  }
   box.addEventListener('pointermove', (e) => {
     const r = box.getBoundingClientRect(); want.x = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1); want.y = clamp(1 - (e.clientY - r.top) / r.height * 2, -1, 1); kick();
   }, { passive: true });
   box.addEventListener('pointerleave', () => { want.x = want.y = 0; kick(); });
 
   /* ================= Цикл ================= */
-  let main, fog, mist = null, tex, fence = null, busy = false, raf = 0, last = 0, clock = 20, visible = true, dead = false, shown = false, slow = 16, frames = 0, hasBoard = 0;
+  let main, fog = null, mist = null, tex, fence = null, busy = false, raf = 0, last = 0, clock = 20, visible = true, dead = false, shown = false, slow = 16, frames = 0, hasBoard = 0;
   let steps = matchMedia('(pointer: coarse)').matches ? 8 : 20;
   async function loadBoard() {
     try { const i = await picture('board'); gl.activeTexture(gl.TEXTURE0); tex.uBoard = texture(i); hasBoard = 1; kick(); } catch { /* останется общий снимок */ }
@@ -344,8 +559,8 @@
     const u = g.u; gl.viewport(0, 0, w, h); gl.useProgram(g.p);
     Object.entries(tex).forEach(([n, t], i) => { if (n === skip) return; gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(u[n], i); });
     gl.uniform2f(u.uRes, w, h); gl.uniform3f(u.uCam, cam.x, cam.y, cam.z); gl.uniform2f(u.uRot, cam.yaw, cam.pitch);
-    for (const [n, v] of [['uTan', tan], ['uT', clock % 900], ['uFl', lampLight(clock)], ['uNear', ease(near)], ['uFade', fade], ['uHasBoard', hasBoard]]) gl.uniform1f(u[n], v);
-    gl.uniform1i(u.uSteps, steps); upload(u); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    for (const [n, v] of [['uTan', tan], ['uT', clock % 900], ['uFl', P.light(clock)], ['uNear', ease(near)], ['uFade', fade], ['uHasBoard', hasBoard]]) gl.uniform1f(u[n], v);
+    gl.uniform1i(u.uSteps, steps); P.upload(u); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function mistSize() {
     const h = 200, w = Math.round(h * W / Hh); if (mist && mist.w === w) return;
@@ -354,8 +569,8 @@
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); mist = { w, h, fb }; tex.uFog = t;
   }
   function draw() {
-    cam = camera(); mistSize();
-    if (near < 1) { gl.activeTexture(gl.TEXTURE0 + Object.keys(tex).indexOf('uFog')); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, mist.fb); pass(fog, mist.w, mist.h, 'uFog'); }
+    cam = camera(); if (fog) mistSize();
+    if (fog && near < 1) { gl.activeTexture(gl.TEXTURE0 + Object.keys(tex).indexOf('uFog')); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, mist.fb); pass(fog, mist.w, mist.h, 'uFog'); }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); pass(main, canvas.width, canvas.height);
     fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); layout();
   }
@@ -368,31 +583,36 @@
     }
     const gap = now - last; if (gap < 1000 / 62 - 1) { raf = requestAnimationFrame(frame); return; }
     last = now; const dt = Math.min(gap / 1000, 0.05), k = 1 - Math.exp(-dt * 3.2);
-    if (!calm.matches) { clock += dt; live(dt); look.x += (want.x - look.x) * k; look.y += (want.y - look.y) * k; }
+    if (!calm.matches) { clock += dt; P.live(dt); look.x += (want.x - look.x) * k; look.y += (want.y - look.y) * k; }
     near += clamp(nearTo - near, -dt / 1.5, dt / 1.5);
-    if (dive) { dive.k = Math.min(1, dive.k + dt / 0.8); fade = 1 - clamp((dive.k - 0.55) / 0.4, 0, 1); }
+    if (dive && dive.back) {                                // выныриваем: сперва из снимка, потом от доски
+      if (shown) dive.k = Math.max(0, dive.k - dt / 0.9);
+      fade = 1 - clamp((dive.k - 0.55) / 0.4, 0, 1);
+      if (!dive.k) { dive = null; box.classList.remove('is-arriving'); step(0); }
+    } else if (dive) { dive.k = Math.min(1, dive.k + dt / 0.8); fade = 1 - clamp((dive.k - 0.55) / 0.4, 0, 1); }
     draw();
-    if (!shown) { shown = true; box.classList.add('is-live'); setTimeout(loadBoard, 600); }
+    if (!shown) { shown = true; box.classList.add('is-live'); if (!hasBoard) setTimeout(loadBoard, 600); }
     if (gap < 3000 && ++frames > 8) {                       // слабая видеокарта: рисуем мельче
       slow = slow * 0.88 + (busy ? Math.min(gap, 160) : 16) * 0.12; busy = false;
       if (slow > 26 && frames > 24 && scale > 0.35) { scale = Math.max(0.35, scale * clamp(Math.sqrt(19 / slow), 0.55, 0.9)); steps = Math.max(8, steps - 4); slow = 16; frames = 0; size(); }
     }
-    if (!calm.matches || near !== nearTo) raf = requestAnimationFrame(frame);
+    if (!calm.matches || near !== nearTo || dive) raf = requestAnimationFrame(frame);
   }
   function kick() { if (!raf && tex && !dead) raf = requestAnimationFrame(frame); }
 
   async function boot() {
-    const big = build(FRAG), low = build(FOG), copy = build(COPY), names = { uInL: 'in-lamp', uInR: 'in-rest', uOutL: 'out-lamp', uOutR: 'out-rest', uMask: 'mask', uGeo: 'geo' };
+    const big = build(P.frag), low = P.fog && build(P.fog), copy = build(COPY), names = { uInL: 'in-lamp', uInR: 'in-rest', uOutL: 'out-lamp', uOutR: 'out-rest', uMask: 'mask', uGeo: 'geo' };
     const pics = Promise.all(Object.values(names).map(picture));
-    const [im] = await Promise.all([pics, finish(big), finish(low), finish(copy)]);
+    const [im] = await Promise.all([pics, finish(big), low && finish(low), finish(copy)]);
     const out = { uZ: await zombieSheet(copy), uNoise: noise() };
     Object.keys(names).forEach((n, i) => { out[n] = texture(im[i], n !== 'uGeo'); });
     out.uBoard = texture(new ImageData(1, 1)); main = big; fog = low; tex = out;
+    if (dive) await loadBoard();                             // выныриваем прямо у доски: нужен её чёткий снимок
     box.prepend(canvas); size();
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); }).observe(box);
     new ResizeObserver(() => { size(); kick(); }).observe(box);
     document.addEventListener('visibilitychange', kick); calm.addEventListener('change', kick); kick();
   }
-  canvas.addEventListener('webglcontextlost', () => { dead = true; box.classList.remove('is-live', 'is-near'); });
-  boot().catch((e) => console.warn('ZombieNotes kiosk:', e));
+  canvas.addEventListener('webglcontextlost', () => { dead = true; box.classList.remove('is-live', 'is-near', 'is-arriving'); });
+  boot().catch((e) => { box.classList.remove('is-arriving', 'is-near'); console.warn('ZombieNotes kiosk:', e); });
 })();
