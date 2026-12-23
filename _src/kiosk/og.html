@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Превью для соцсетей: картинка из portrait.py (og-art.png рядом с этим файлом или ?art=путь) и подпись.
+<!-- Превью для соцсетей: картинка из portrait.py или host_portrait.py (og-art.png рядом с этим файлом или ?art=путь) и подпись (?title=Drain Hosts&no=003).
      chrome --headless=new --window-size=1200,630 --screenshot=og.png file:///.../og.html?art=file:///.../og-art.png
      Потом в JPG 1200x630 (ZombieNotes/images/og-feeding-dead.jpg). -->
 <html lang="en">
@@ -13,8 +13,11 @@
   p { margin: 34px 0 0; color: #9c8f78; font-style: italic; font-size: 30px; }
 </style>
 <div class="art" id="art"></div>
-<div class="text"><h1>Feeding<br>Dead</h1><p>ZombieNotes, entry 002</p></div>
+<div class="text"><h1 id="t">Feeding<br>Dead</h1><p id="n">ZombieNotes, entry 002</p></div>
 <script>
-  document.getElementById('art').style.backgroundImage = `url("${new URLSearchParams(location.search).get('art') || 'og-art.png'}")`;
+  const q = new URLSearchParams(location.search);
+  document.getElementById("art").style.backgroundImage = `url("${q.get("art") || "og-art.png"}")`;
+  if (q.get("title")) document.getElementById("t").innerHTML = q.get("title").split(" ").join("<br>");
+  if (q.get("no")) document.getElementById("n").textContent = `ZombieNotes, entry ${q.get("no")}`;
 </script>
 </html>

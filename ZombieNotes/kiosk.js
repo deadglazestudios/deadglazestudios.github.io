@@ -1,5 +1,5 @@
 /* ZombieNotes: киоск-лаборатория. Комната всегда одна, а за дверью место того зомби, которого выбрали на доске:
-   data-place="port" (ночной порт, Cordyceps Infected) или "blocks" (двор девятиэтажек зимой, Feeding Dead).
+   data-place="port" (ночной порт, Cordyceps Infected), "blocks" (двор девятиэтажек зимой, Feeding Dead) или "sewer" (коллектор, Drain Hosts).
    Комната и улица заранее просчитаны в Blender (_src/kiosk/): отдельно слой «лампы», отдельно всё остальное.
    Здесь каждый кадр: поворот взгляда, зомби, их тени, отражения, туман или снег.
    Клик по доске подводит камеру, камера ныряет в снимок и выныривает из него уже в месте этого зомби.
@@ -8,7 +8,7 @@
   'use strict';
   const box = document.querySelector('[data-kiosk]');
   if (!box) return;
-  const DIR = box.dataset.kiosk, PLACE = box.dataset.place === 'blocks' ? 'blocks' : 'port', canvas = document.createElement('canvas');
+  const DIR = box.dataset.kiosk, PLACE = ['blocks', 'sewer'].includes(box.dataset.place) ? box.dataset.place : 'port', canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
   if (!gl || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 4096) return;
@@ -319,6 +319,165 @@
     outColor = vec4(max(col, vec3(.022, .021, .019)), 1.);
   }`;
 
+  /* ================= Коллектор (sewer.py, host.py) =================
+     Слой «лампы» тут один: рабочая лампа на дальней стене, она иногда моргает. Из люка падает холодный столб света.
+     Носители бредут по каналу, вода скрывает ноги. Рябь от них и от капель качает отражения. */
+  const SHEAD = `#version 300 es
+  precision highp float; precision highp int;
+  uniform sampler2D uInL, uInR, uOutL, uOutR, uBoard, uGeo, uMask, uZ, uNoise;
+  uniform vec2 uRes; uniform vec3 uCam; uniform vec2 uRot; uniform float uTan, uT, uFl, uNear, uFade, uHasBoard;
+  uniform vec4 uA[${MAX}];      // x, y, рост со знаком (минус = смотрит влево), кадр
+  uniform float uAz[${MAX}];    // высота подошв: дно канала -1.2
+  uniform vec4 uDrip[4];        // капли с потолка: x, y, возраст круга
+  uniform int uN;
+  out vec4 outColor;
+  #define sat(x) clamp(x, 0., 1.)
+  const vec3 CAM = vec3(0., -1.4, 1.5), LAMP = vec3(-2.2, 14.97, 2.9), SRC = vec3(0., -1.3, 2.2), HATCH = vec3(-.6, 15., 6.8);
+  const vec2 HALF = vec2(3.7 / 4.6, 3.7 / 4.6 * 1216. / 2560.);
+  const float WATER = -.45, NEARW = 6., FARW = 13.;
+  const vec3 LAMPC = vec3(1., .8, .52), COLD = vec3(.55, .72, .66), MIST = vec3(.016, .021, .019), WARM = vec3(1., .6, .3);
+  vec3 dec(vec3 c){ return pow(c, vec3(2.6)) * 8.; }
+  float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+  vec2 proj(vec3 p){ p -= CAM; return vec2(p.x, p.z) / p.y / HALF * .5 + .5; }
+  float geo(vec2 uv, vec2 cell){ uv = clamp(uv, vec2(.0008, .0017), vec2(.9992, .9983)); return textureLod(uGeo, (uv + cell) * .5, 0.).r; }
+
+  // кадр носителя: свет сверху, спереди, сзади, маска. Ячейка 1.6 x 2.4 м, подошва на 0.1 м выше низа
+  vec4 cell(int i, vec2 q, float lod){
+    vec4 a = uA[i]; float s = abs(a.z); q.x = (q.x - a.x) / (1.6 * a.z) + .5; q.y = (q.y - uAz[i] + .1 * s) / (2.4 * s);
+    if (q.x < .005 || q.x > .995 || q.y < .005 || q.y > .995) return vec4(0.);
+    vec2 c = vec2(mod(a.w, 10.), 4. - floor(a.w / 10.));
+    q = clamp(q, .003 * exp2(lod), 1. - .003 * exp2(lod));
+    return textureLod(uZ, (c + q) / vec2(10., 5.), lod);
+  }
+  float spill(vec3 p){                      // свет киоска, вышедший через дверь и окна
+    vec3 q = SRC + (p - SRC) * ((3.28 - SRC.y) / max(p.y - SRC.y, .01)); float e = .06;
+    float d = smoothstep(-e, e, q.x + .95) * smoothstep(-e, e, .65 - q.x) * smoothstep(-e, e, 2.25 - q.z) * smoothstep(-e, e, q.z);
+    d += (smoothstep(-e, e, q.x + 3.1) * smoothstep(-e, e, -1.4 - q.x) + smoothstep(-e, e, q.x - 2.65) * smoothstep(-e, e, 3.85 - q.x)) * smoothstep(-e, e, 2.2 - q.z) * smoothstep(-e, e, q.z - 1.05) * .3;
+    vec3 v = p - SRC; return d * 9. / (dot(v, v) + 2.);
+  }
+  float beamAt(vec3 o){ vec2 d = o.xy - HATCH.xy; return exp(-dot(d, d) * .7); }
+  float shade(vec3 p){                      // тени носителей от лампы
+    float s = 1.;
+    for (int i = 0; i < uN; i++) {
+      float k = (uA[i].y - LAMP.y) / (p.y - LAMP.y); if (k <= .02 || k >= .995) continue;
+      vec3 q = LAMP + (p - LAMP) * k; s *= 1. - .9 * cell(i, q.xz, sat((1. - k) * 1.4) * 4.).a;
+    }
+    return s;
+  }
+  vec4 actor(int i, vec3 p, float lod){    // цвет, умноженный на прозрачность
+    vec4 z = cell(i, p.xz, lod); if (z.a < .004) return vec4(0.);
+    vec3 b = z.rgb * z.rgb * 2., o = vec3(uA[i].x, uA[i].y, uAz[i] + 1.3), l = LAMP - o; float d2 = dot(l, l); vec3 lit = LAMPC * 16. / (d2 + 3.) * uFl;
+    vec3 c = (uA[i].y < LAMP.y ? b.z * lit : b.y * lit * .1) + b.x * COLD * (.035 + .6 * beamAt(o)) + b.y * (WARM * spill(o) * .4 + COLD * .03);   // за решёткой лампа светит в лицо
+    return vec4(c * vec3(.4, .46, .42), z.a);
+  }
+  float wave(vec2 p){                       // высота ряби: течение, круги от носителей и от капель
+    float h = (texture(uNoise, p * vec2(.22, .7) + vec2(uT * .035, 0.)).r - .5) * .35;
+    for (int i = 0; i < uN; i++) {
+      if (uAz[i] > -.6 || uA[i].y > FARW) continue;
+      float r = length((p - uA[i].xy) * vec2(.75, 1.3)); h += sin(r * 13. - uT * 4.5) * exp(-r * 1.2) * smoothstep(.1, .35, r) * .6;
+    }
+    for (int j = 0; j < 4; j++) {
+      vec4 d = uDrip[j]; if (d.z < 0. || d.z > 2.5) continue;
+      float r = length(p - d.xy), R = d.z * .55; h += sin((r - R) * 26.) * exp(-abs(r - R) * 8.) * (1. - d.z / 2.5) * .7;
+    }
+    return h;
+  }
+  vec3 ray(vec2 v){
+    float cy = cos(uRot.x), sy = sin(uRot.x), cp = cos(uRot.y), sp = sin(uRot.y);
+    vec3 f = vec3(sy * cp, cy * cp, sp), r = vec3(cy, -sy, 0.), u = cross(r, f);
+    return normalize(f + r * v.x + u * v.y);
+  }
+  float toRoom(vec3 rd){
+    float t = (3.2 - uCam.y) / rd.y;
+    for (int i = 0; i < 3; i++) t = (CAM.y + 2.5 / max(geo(proj(uCam + rd * t), vec2(0., 1.)), .05) - uCam.y) / rd.y;
+    return t;
+  }
+  float toOut(vec3 rd){
+    float t = (12. - uCam.y) / rd.y;
+    for (int i = 0; i < 3; i++) t = (CAM.y + 4.5 / max(geo(proj(uCam + rd * t), vec2(1., 1.)), .004) - uCam.y) / rd.y;
+    return t;
+  }`;
+
+  const SFRAG = SHEAD + `
+  void main(){
+    vec2 px = gl_FragCoord.xy; vec3 rd = ray((px * 2. - uRes) / uRes.y * uTan);
+    float jit = hash(px + fract(uT * 3.71) * 57.), lodPx = uTan * 2. / uRes.y;
+
+    // ---- внутри
+    float t = toRoom(rd); vec3 p = uCam + rd * t; vec2 uv = proj(p);
+    if (p.z < .05 && rd.z < 0.) { t = -uCam.z / rd.z; p = uCam + rd * t; }
+    float a = smoothstep(.02, .98, texture(uMask, uv).r);
+    vec3 room = dec(texture(uInL, uv).rgb) * uFl + dec(texture(uInR, uv).rgb);
+    if (uHasBoard > 0. && uNear > 0.) {
+      vec2 b = vec2(p.x - 1.625, p.z - 1.52) / (p.y - 1.66), bu = b / vec2(1., 1944. / 3072.) * .5 + .5;
+      vec2 e = smoothstep(vec2(0.), vec2(.02), bu) * smoothstep(vec2(1.), vec2(.98), bu);
+      float w = smoothstep(.2, .95, uNear) * e.x * e.y * uHasBoard;
+      room = mix(room, dec(texture(uBoard, bu).rgb), w * mix(a, 1., w)); a = mix(a, 1., w * w);
+    }
+
+    // ---- снаружи
+    vec3 col = vec3(0.);
+    if (a < .995) {
+      float to = toOut(rd); vec3 q = uCam + rd * to; vec2 uo = proj(q);
+      float tw = rd.z < 0. ? (WATER - uCam.z) / rd.z : 1e9; vec3 qw = uCam + rd * tw;
+      bool wat = qw.y > NEARW + .05 && qw.y < FARW - .05 && tw < to + .5;
+      vec2 g = vec2(0.);
+      if (wat) {                            // рябь качает отражение в воде
+        to = tw; q = qw; float h0 = wave(q.xy);
+        g = vec2(wave(q.xy + vec2(.03, 0.)) - h0, wave(q.xy + vec2(0., .03)) - h0) / .03;
+        uo = proj(q) + g * vec2(.0035, .009);
+      }
+      col = dec(texture(uOutL, uo).rgb) * uFl * mix(.12, 1., q.y < 14.9 ? shade(q + vec3(0., 0., .01)) : 1.) + dec(texture(uOutR, uo).rgb);
+      if (wat) {
+        vec3 rr = vec3(rd.x, rd.y, -rd.z); rr.xz += g * vec2(.02, .04); float F = .3 + .7 * pow(1. - abs(rd.z), 4.);
+        for (int i = 0; i < uN; i++) { float k = (uA[i].y - q.y) / rr.y; if (k <= 0.) continue; vec4 z = actor(i, q + rr * k, 1.5); col = mix(col, z.rgb * F * .7, z.a * .55); }
+        col += (LAMPC * uFl * .012 + COLD * .004) * smoothstep(.6, 2.5, length(g));          // блики на гребнях
+        vec2 fd = (q.xy - vec2(1.7, 12.55)) * vec2(1., 2.2);                                // пена под трубой
+        col += COLD * .03 * smoothstep(.55, .85, texture(uNoise, q.xy * 2.2 + vec2(0., uT * .25)).r) * exp(-dot(fd, fd) * 1.2);
+      }
+      if (abs(q.x - 1.7) < .45 && abs(q.y - 13.) < .12 && q.z > WATER - .05 && q.z < .05) {   // струя из трубы
+        float n = texture(uNoise, vec2(q.x * 1.7, q.z * .5 + uT * .9)).r; col += (LAMPC * .07 * uFl + COLD * .02) * smoothstep(.45, .85, n);
+      }
+      col = mix(col, MIST, (1. - exp(-max(to - 6., 0.) * .03)) * .6);
+      for (int i = 0; i < uN; i++) {
+        float k = (uA[i].y - uCam.y) / rd.y;
+        if (k > to + .25) {                 // под водой ноги видны едва-едва
+          if (wat && uAz[i] < -.6 && uA[i].y < FARW) { vec4 z = actor(i, uCam + rd * k, 2.); col = mix(col, z.rgb * .12 + MIST, z.a * .22); }
+          continue;
+        }
+        vec4 z = actor(i, uCam + rd * k, max(0., log2(k * lodPx / (2.4 / 384.))));
+        col = mix(col, z.rgb / max(z.a, .25) + MIST * (1. - exp(-k * .03)), z.a); to = mix(to, min(to, k), z.a);
+      }
+      float tout = min(to, 60.);
+      // столб света из люка
+      vec2 o = uCam.xy - HATCH.xy; float L2 = dot(rd.xy, rd.xy), tb = -dot(o, rd.xy) / L2;
+      if (tb > 0. && tb < tout + .5) {
+        vec3 pb = uCam + rd * tb; float d = length(pb.xy - HATCH.xy), r = .4 + .2 * (HATCH.z - pb.z);
+        float n = texture(uNoise, vec2(pb.z * .12 - uT * .015, d * .6 + uT * .01)).r;
+        col += COLD * smoothstep(r, r * .15, d) * step(-.1, pb.z) * (.35 + n) * .05 * r / sqrt(L2) * (1. - uNear * .6);
+      }
+      // низкий туман над водой
+      float tm = (-.1 - uCam.z) / rd.z;
+      if (rd.z < 0. && tm < tout) {
+        vec3 pm = uCam + rd * tm;
+        if (pm.y > NEARW - .5 && pm.y < FARW + 1.) {
+          float n = texture(uNoise, pm.xy * vec2(.09, .25) + vec2(uT * .018, uT * .004)).r; vec3 dl = pm - LAMP;
+          col += (MIST * 2.5 + LAMPC * uFl * .25 / (6. + dot(dl, dl)) + COLD * .03 * beamAt(pm)) * smoothstep(.3, .85, n) * .6;
+        }
+      }
+      float hb = dot(LAMP - uCam, rd), hd = length(cross(rd, LAMP - uCam));                    // ореол лампы
+      col += LAMPC * uFl * (tout > hb - 1. ? .0016 / (hd * hd + .006) + .006 / (hd + .12) : 0.) * (1. - uNear);
+      col *= 1.6;
+    }
+    col = room + col * (1. - a);
+
+    // плёнка
+    col *= 1.55; col = (col * (2.51 * col + .03)) / (col * (2.43 * col + .59) + .14); col = pow(sat(col), vec3(1. / 2.2));
+    vec2 vg = px / uRes - .5; col *= 1. - .62 * pow(dot(vg, vg) * 1.7, 1.2);
+    col *= 1. - .75 * uNear * smoothstep(.42, .95, length((px * 2. - uRes) / uRes.y * uTan / max(uTan, .3) * vec2(.62, .5))); col += (jit - .5) * .035; col *= uFade;
+    outColor = vec4(max(col, vec3(.018, .021, .02)), 1.);
+  }`;
+
   /* ================= WebGL: обвязка ================= */
   const parallel = gl.getExtension('KHR_parallel_shader_compile');
   function build(frag) {
@@ -476,7 +635,49 @@
     const dip = clamp((Math.sin(t * 0.31) * Math.sin(t * 0.83 + 2) - 0.7) / 0.2, 0, 1);
     return (0.9 + 0.06 * Math.sin(t * 9.3) * Math.sin(t * 4.7 + 1) + 0.04 * Math.sin(t * 2.1)) * (1 - dip * 0.55);
   }
-  const P = PLACE === 'blocks' ? { live: liveB, upload: uploadB, light: oilLight, frag: BFRAG, fog: null } : { live, upload, light: lampLight, frag: FRAG, fog: FOG };
+  /* ================= Коллектор: носители =================
+     Двое бредут по каналу и замирают, третий стоит за решёткой тоннеля. На резкий звук (капля рядом, клик по сцене) дёргаются:
+     выпрямляются, и из затылка высовывается червь. Кадры из host.py: бредёт 16, замер 16, рывок 12. */
+  const HF = { wade: [0, 16], listen: [16, 16], react: [32, 12] }, BED = -0.95;          // стоят на иле: вода до колен
+  const hosts = [
+    { x: -3.2, y: 9.2, z: BED, dir: 1, s: 1, n: 'wade', ph: 0, t: 0, idle: rand(6, 9) },
+    { x: 1.1, y: 11.7, z: BED, dir: -1, s: 0.96, n: 'listen', ph: 0.4, t: 0, idle: 4 },
+    { x: -7.1, y: 16.18, z: -0.5, dir: 1, s: 1.03, n: 'listen', ph: 0.7, t: 0, idle: 0, fixed: true },
+  ];
+  const DRIPS = [[-5.2, 8.4, 5.3], [0.9, 10.8, 7.1], [3.6, 7.6, 4.4], [-1.0, 11.9, 9.7]], drips = new Float32Array(16);
+  function startle(x, y, r) {
+    for (const h of hosts) if (h.n !== 'react' && Math.hypot(h.x - x, h.y - y) < r) { h.n = 'react'; h.t = 0; h.ph = 0; }
+  }
+  function liveS(dt) {
+    DRIPS.forEach(([x, y, per], j) => {
+      const was = drips[j * 4 + 2], age = (clock + j * 1.7) % per;
+      if (age < was && Math.random() < 0.6) startle(x, y, 2.4);
+      drips.set([x, y, age, 0], j * 4);
+    });
+    for (const h of hosts) {
+      if (h.n === 'react') { h.t += dt; h.ph = Math.min(1, h.t / 1.15); if (h.t >= 1.15) { h.n = 'listen'; h.idle = rand(1.5, 3); } continue; }
+      if (h.n === 'listen') { h.ph = (h.ph + dt / 3.2) % 1; if (h.fixed || (h.idle -= dt) > 0) continue; h.n = 'wade'; h.idle = rand(5, 10); if (Math.random() < 0.3) h.dir *= -1; continue; }
+      h.ph = (h.ph + dt / 1.7) % 1; h.x += h.dir * 0.5 * h.s * dt;
+      if ((h.idle -= dt) <= 0) { h.n = 'listen'; h.idle = rand(2, 5); }
+      if (h.x * h.dir > 15.5) h.x = -h.dir * 15.5;          // ушёл в боковую арку, вернётся с другой стороны
+    }
+  }
+  function uploadS(u) {
+    [...hosts].sort((a, b) => b.y - a.y).forEach((h, i) => {
+      const [a, n] = HF[h.n], f = h.n === 'react' ? a + Math.min(n - 1, Math.floor(h.ph * n)) : a + Math.floor(h.ph * n) % n;
+      data.set([h.x, h.y, h.s * h.dir, f], i * 4); az[i] = h.z;
+    });
+    gl.uniform4fv(u.uA, data); gl.uniform1fv(u.uAz, az); gl.uniform1i(u.uN, hosts.length); gl.uniform4fv(u.uDrip, drips);
+  }
+  /* Рабочая лампа гудит ровно, изредка моргает. */
+  function workLight(t) {
+    if (calm.matches) return 1;
+    const f = Math.sin(t * 0.43) * Math.sin(t * 1.31 + 1), buzz = f > 0.84 ? (Math.sin(t * 47) > 0.2 ? 0.2 : 1) : 1;
+    return (0.95 + 0.05 * Math.sin(t * 7.3)) * buzz;
+  }
+  const P = PLACE === 'blocks' ? { live: liveB, upload: uploadB, light: oilLight, frag: BFRAG, fog: null }
+    : PLACE === 'sewer' ? { live: liveS, upload: uploadS, light: workLight, frag: SFRAG, fog: null }
+    : { live, upload, light: lampLight, frag: FRAG, fog: FOG };
 
   /* ================= Камера ================= */
   let W = 1, Hh = 1, tan = 0.3, yaw0 = 0, scale = 1, tw = 0.6, narrow = 0;
@@ -525,7 +726,7 @@
   open.addEventListener('click', (e) => step(1, e.detail === 0));
   back.addEventListener('click', (e) => step(0, e.detail === 0));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && nearTo) step(0, true); });
-  canvas.addEventListener('click', () => { if (nearTo && !dive) step(0); });
+  canvas.addEventListener('click', () => { if (nearTo && !dive) step(0); else if (!nearTo && PLACE === 'sewer') startle(0, 10, 99); });   // в коллекторе клик = резкий звук
   picks.forEach((el, i) => el.href && el.addEventListener('click', (e) => {   // камера ныряет в снимок, потом открывается статья
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const to = el.getAttribute('href');

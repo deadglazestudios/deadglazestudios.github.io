@@ -1,6 +1,6 @@
 # Киоск-лаборатория в порту: модель и просчёт света (Blender 4.5, Cycles).
-#   blender -b --factory-startup -P _src/kiosk/scene.py -- ПАПКА papers.png [test|full] [port|blocks]
-# Место: port (порт, Cordyceps Infected) или blocks (двор девятиэтажек, Feeding Dead, снаружи строит blocks.py). Комната везде одна.
+#   blender -b --factory-startup -P _src/kiosk/scene.py -- ПАПКА papers.png [test|full] [port|blocks|sewer]
+# Место: port (порт, Cordyceps Infected), blocks (двор девятиэтажек, Feeding Dead, снаружи строит blocks.py) или sewer (коллектор, Drain Hosts, sewer.py). Комната везде одна.
 # Единицы: метры. Камера внутри киоска смотрит по +Y на стену с дверью. Числа камеры повторены в kiosk.js.
 import bpy, sys, math, random, os
 from mathutils import Vector
@@ -430,7 +430,7 @@ if PLACE == 'port':
     nt.links.new(g.outputs['Generated'], mp.inputs[0]); nt.links.new(mp.outputs[0], cl.inputs['Vector'])
     mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = .75; nt.links.new(rp.outputs[0], mx.inputs[6]); nt.links.new(cl.outputs['Fac'], mx.inputs[7]); nt.links.new(mx.outputs[2], bg.inputs[0])
 else:
-    exec(open(os.path.join(HERE, 'blocks.py'), encoding='utf-8').read())
+    exec(open(os.path.join(HERE, PLACE + '.py'), encoding='utf-8').read())               # blocks.py или sewer.py
 
 # ================= ПРОСЧЁТ =================
 pr = bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type = 'OPTIX'; pr.get_devices()
