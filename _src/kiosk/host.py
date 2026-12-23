@@ -83,7 +83,8 @@ ANIM = [('wade', 16, wade, 0), ('listen', 16, listen, -32), ('react', 12, react,
 # ---------- тело ----------
 def host(J, M_, vox=.009, fine=False, split=False):
     """тело по суставам: кожа с валиком червя вдоль хребта, рабочая роба, сапоги, черви из плеча.
-    split=True: словарь body / head / worm (шея есть и в теле, и в голове) для живой сцены host_lab.py"""
+    split=True: словарь body / head / worm (шея есть и в теле, и в голове) для живых сцен host_lab.py и rad_lab.py.
+    p['plain'] = True: просто человек, без червя: ни валика вдоль хребта, ни червей на плече (Radiation Walkers)"""
     p, pp = J['p'], J['pp']; h, w = pp['h'], pp['w']; Y = V((0, 1, 0)); P, L, Cc, t, tc = J['P'], J['L'], J['C'], J['t'], J['tc']
     fw = V((t.z, 0, -t.x)); B = Matrix((fw, Y, t)).transposed(); fc = V((tc.z, 0, -tc.x)); Bc = Matrix((fc, Y, tc)).transposed()
     sk, rg, cv, th, ey, wm, bt = [], [], [], [], [], [], []
@@ -93,7 +94,7 @@ def host(J, M_, vox=.009, fine=False, split=False):
     for s in (-1, 1): sk += [ell(Cc - fc * .09 * w + tc * .04 + Y * s * .1 * w, (.05, .07 * w, .09), Bc)]
     if pp['hump']: sk += [ell(Cc - fc * .16 * w + tc * .05 + Y * .09 * w, (.16 * w, .15 * w, .2), Bc), ell(L - fw * .12 * w + Y * .1 * w, (.12 * w, .12 * w, .14), B)]
     # валик червя под кожей: от затылка вниз по хребту, по нему бежит волна (bulge = фаза)
-    for k in range(9):
+    for k in range(0 if p.get('plain') else 9):
         a = J['N'].lerp(Cc, k / 4) if k < 5 else Cc.lerp(L, (k - 4) / 4)
         r = .024 * (1 + .7 * max(0., S(2 * PI * (p['bulge'] - k / 9)))) * (1 - k * .05)
         sk += [ell(a - (fc if k < 5 else fw) * (.1 * w + r * .4), (r, r * 1.1, r * 1.5), Bc)]
@@ -131,11 +132,12 @@ def host(J, M_, vox=.009, fine=False, split=False):
     # worm = 0.35 высунулись наполовину и покачиваются, 1 вылезли во всю длину и извиваются; bulge = фаза шевеления
     # fan: пучок разворачивается вбок (для вида спереди), wb: общий наклон пучка (минус назад), twist: черви расходятся из плоскости пучка, thin: толщина,
     # spread: насколько расходятся по наклону, roots: корни разбросаны по плечу, nworm: сколько червей (до 9)
+    if p.get('plain'): p = dict(p, nworm=0)
     sh = J['shR']; up = tc; out_ = V((0, -1, 0)); fan = p.get('fan', 0.); fo = (fc * (1 - fan) + out_ * fan).normalized() if fan else fc; ext = .45 + .55 * p['worm']
     tw, thin = p.get('twist', 0.), p.get('thin', 1.); sd = up.cross(fo).normalized()
     root = sh + up * .02 + out_ * .05 - fo * .02
-    sk += [ell(root - up * .01, (.075 * w, .075 * w, .06), Bc)]                                           # вздутие на плече
-    cv += [ell(root + up * .02 + out_ * .012, (.05, .045, .022), Bc)]                                     # дыра
+    if not p.get('plain'): sk += [ell(root - up * .01, (.075 * w, .075 * w, .06), Bc)]                                           # вздутие на плече
+    if not p.get('plain'): cv += [ell(root + up * .02 + out_ * .012, (.05, .045, .022), Bc)]                                     # дыра
     WORMS = [(-1.25, .38, 1.1, -1), (-.7, .5, 1.35, 1), (-.2, .56, 1.25, 1), (.35, .52, 1.4, 1), (.95, .44, 1.15, 1), (1.4, .3, .95, 1)]   # наклон, длина, толщина, куда загиб
     WORMS += [(-.35, .42, 1.0, -1), (.6, .36, .9, -1), (.1, .48, 1.1, -1)]; spr, rs = p.get('spread', 1.), p.get('roots', 0.)
     for wi, (az, ln, th_, cs) in enumerate(WORMS[:p.get('nworm', 6)]):
@@ -155,7 +157,7 @@ def host(J, M_, vox=.009, fine=False, split=False):
                           build('boot', bt, M_['boot'], vox, 2, .003, 8, org), build('rag', rg, M_['rag'], vox, 3, .01, 9, org, tear)],
                     head=[build('hskin', sk[h0s:h1s], M_['skin'], vox, 3, .006, 22, org), build('hcav', cv[h0c:h1c], M_['cav'], vox * .7, 2, 0, 1, org),
                           build('tooth', th, M_['tooth'], vox * .55, 1, 0, 1, org), build('eye', ey, M_['eye'], vox * .55, 1, 0, 1, org)],
-                    worm=[build('worm', wm, M_['worm'], vox * .6, 2, .002, 40, org)])
+                    worm=[build('worm', wm, M_['worm'], vox * .6, 2, .002, 40, org)] if wm else [])
     obs.append(build('skin', sk, M_['skin'], vox, 3, .006, 22, org)); obs.append(build('cav', cv, M_['cav'], vox * .7, 2, 0, 1, org))
     obs.append(build('tooth', th, M_['tooth'], vox * .55, 1, 0, 1, org)); obs.append(build('eye', ey, M_['eye'], vox * .55, 1, 0, 1, org))
     obs.append(build('worm', wm, M_['worm'], vox * .6, 2, .002, 40, org)); obs.append(build('boot', bt, M_['boot'], vox, 2, .003, 8, org))

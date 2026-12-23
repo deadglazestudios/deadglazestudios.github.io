@@ -170,6 +170,7 @@ a.card:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; te
   .stages { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .stages li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: start; }
   .stages img { margin: 0; }
+  .stages.text li { display: block; }   /* стадии без картинок */
 }
 @media (prefers-reduced-motion: reduce) {
   .hero img { animation: none; }
