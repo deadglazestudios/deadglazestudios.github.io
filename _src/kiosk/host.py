@@ -1,9 +1,9 @@
 # Носитель (Drain Hosts) для киоска в коллекторе: суставы -> тело -> кадры в атлас.
 #   blender -b --factory-startup -P _src/kiosk/host.py -- ПАПКА [test|full]
-# Человек, в котором живёт червь. Червь сидит у основания черепа, как штекер в разъёме, и ведёт тело.
-# Под кожей вдоль хребта идёт его тело: валик, по которому бежит волна. Испугавшись, носитель выпрямляется, и червь высовывается из затылка.
+# Прямоходящий человек: две ноги, две руки. Из ближнего плеча, из прорванной кожи, лезет пучок червей с загнутыми кончиками.
+# Под кожей вдоль хребта валик, по которому бежит волна. Испугавшись, носитель откидывается назад, и черви вылезают во всю длину и извиваются.
 # Три силуэта: Подтёк (низкий, сутулый, длинные предплечья), Сводник (длинный, худой, плечи вверх, голова втянута), Сгусток (тяжёлый, горб на один бок).
-# В киоске ходит Подтёк. На кадр четыре серых слоя, как у morph.py: свет сверху, спереди (из киоска), сзади (лампа) и маска.
+# В киоске ходит Подтёк с руками обычной длины (WALK). На кадр четыре серых слоя, как у morph.py: свет сверху, спереди (из киоска), сзади (лампа) и маска.
 # host_portrait.py берёт отсюда тело (HOST_LIB = True перед exec), ничего не считая.
 import bpy, sys, math, os
 import numpy as np
@@ -23,6 +23,7 @@ def materials():
 SEEP = dict(h=.94, w=1., arm=1.28, shrug=0., neck=1., hump=0., belly=0.)          # Подтёк
 VAULT = dict(h=1.17, w=.72, arm=1.18, shrug=.11, neck=.35, hump=0., belly=0.)     # Сводник
 CLOT = dict(h=1.06, w=1.45, arm=1.05, shrug=.03, neck=.7, hump=1., belly=1.)      # Сгусток
+WALK = dict(SEEP, arm=1.04, neck=1.)                                                # киоск: прямой человек, руки обычной длины
 
 # ---------- поза ----------
 # Носитель смотрит по +X, камера сбоку с -Y, вверх +Z. Углы: от вертикали, плюс вперёд.
@@ -57,23 +58,23 @@ def lerp_pose(keys, u, cyc):
     return dict(keys[-1][1])
 
 def wade(u):
-    """бредёт по воде: колени высоко, руки болтаются, по хребту бежит волна"""
-    p = P_(lean=.62, hunch=.38, neck=.75, hp=-.18, jaw=.22, bulge=u, worm=.3, bob=.02 * C(4 * PI * u)); out = []
+    """бредёт по воде прямо, как человек: колени поднимает, руки висят и качаются, черви на плече покачиваются"""
+    p = P_(lean=.08, hunch=.06, neck=.12, hp=-.06, jaw=.18, bulge=u, worm=.35, bob=.02 * C(4 * PI * u)); out = []
     for o in (0., .5):
         a = 2 * PI * (u + o); lift = max(0., S(a + PI / 2))
-        out.append(dict(th=.05 + .3 * S(a) + .4 * lift, kb=.12 + .62 * lift, ab=.05 + .3 * lift, ua=.22 - .2 * S(a), eb=.18 + .12 * lift))
+        out.append(dict(th=.05 + .28 * S(a) + .32 * lift, kb=.1 + .55 * lift, ab=.05 + .25 * lift, ua=.02 - .22 * S(a), eb=.12 + .1 * lift))
     p['look'] = .06 * S(2 * PI * u); return p, out[0], out[1]
 def listen(u):
-    """замер: стоит, голова дёргается на звук, червь под кожей шевелится"""
-    p = P_(lean=.5, hunch=.3, neck=.95, hp=.05, jaw=.1, bulge=u * 2 % 1, ua=.18, eb=.22, th=.04, kb=.12, ab=0.)
+    """замер: стоит прямо, голова дёргается на звук, черви на плече шевелятся"""
+    p = P_(lean=.05, hunch=.04, neck=.1, hp=0., jaw=.1, bulge=u * 2 % 1, worm=.35, ua=.03, eb=.08, th=.02, kb=.06, ab=0.)
     step = [0, 0, .55, .55, .55, -.35, -.35, -.35, -.35, .15, .15, .15, .15, .15, 0, 0][int(u * 16) % 16]
-    p['look'] = step; p['hp'] = .05 + .18 * (int(u * 16) % 5 == 2); p['bob'] = .006 * S(2 * PI * u)
-    q = dict((k, p[k]) for k in LIMB); r = dict(q, th=-.06, kb=.16, ua=.12); return p, q, r
-REACT = [(0., P_(lean=.55, hunch=.35, neck=.7, hp=-.1, ua=.18, eb=.2, th=.05, kb=.12)),
-         (.12, P_(lean=.18, hunch=.12, neck=.25, hp=.45, jaw=.55, bulge=.6, worm=.7, ua=.55, eb=.55, th=-.05, kb=.05, bob=.03)),
-         (.3, P_(lean=.2, hunch=.1, neck=.2, hp=.4, jaw=.6, bulge=.9, worm=1., look=.35, ua=.7, eb=.75, th=-.05, kb=.06, bob=.03)),
-         (.55, P_(lean=.24, hunch=.14, neck=.3, hp=.3, jaw=.4, bulge=.3, worm=1., look=-.3, ua=.6, eb=.65, th=-.04, kb=.08, bob=.02)),
-         (.8, P_(lean=.45, hunch=.3, neck=.6, hp=0., jaw=.25, bulge=.1, worm=.35, ua=.3, eb=.3, th=.03, kb=.1))]
+    p['look'] = step; p['hp'] = .12 * (int(u * 16) % 5 == 2); p['bob'] = .006 * S(2 * PI * u)
+    q = dict((k, p[k]) for k in LIMB); r = dict(q, th=-.06, kb=.08, ua=-.02); return p, q, r
+REACT = [(0., P_(lean=.06, hunch=.05, neck=.1, hp=0., worm=.35, ua=.03, eb=.08, th=.02, kb=.06)),
+         (.12, P_(lean=-.08, hunch=-.02, neck=-.05, hp=.3, jaw=.55, bulge=.6, worm=.8, ua=.25, eb=.35, th=-.04, kb=.04, bob=.03)),
+         (.3, P_(lean=-.1, hunch=-.03, neck=-.08, hp=.35, jaw=.6, bulge=.9, worm=1., look=.35, ua=.3, eb=.45, th=-.04, kb=.05, bob=.03)),
+         (.55, P_(lean=-.06, hunch=0., neck=0., hp=.25, jaw=.4, bulge=.3, worm=1., look=-.3, ua=.22, eb=.35, th=-.03, kb=.06, bob=.02)),
+         (.8, P_(lean=.03, hunch=.03, neck=.08, hp=.05, jaw=.25, bulge=.1, worm=.5, ua=.08, eb=.12, th=.02, kb=.06))]
 def react(u):
     p = lerp_pose(REACT, u, True); q = dict((k, p[k]) for k in LIMB); r = dict(q, ua=q['ua'] * .8, eb=q['eb'] * 1.1, th=-.07); return p, q, r
 # имя, кадров, поза от фазы, поворот к камере (градусы)
@@ -98,7 +99,6 @@ def host(J, M_, vox=.009, fine=False):
     # шея и голова: человеческая, челюсть отвисла, глаза мутные, на затылке бугор
     H, hd = J['H'], J['hd']; side = hd.cross(V((0, 0, 1))).normalized(); hu = side.cross(hd); Hm = Matrix((hd, side, hu)).transposed(); g = p['jaw']
     sk += [cap(J['N'] - fc * .02, H - hd * .02 - hu * .03, .055 * (.8 + .2 * w), .05), ell(H + hu * .03, (.1, .085, .1), Hm), ell(H + hd * .05 - hu * .01, (.07, .072, .07), Hm)]
-    sk += [ell(H - hd * .085 - hu * .035, (.065 * (1 + .25 * p['bulge']), .07, .07 * (1 + .25 * p['bulge'])), Hm)]                 # бугор: здесь сидит червь
     sk += [cap(H + hd * .088 + hu * .04 - side * .05, H + hd * .088 + hu * .04 + side * .05, .015, .015, 10), cap(H + hd * .105, H + hd * .12 - hu * .03, .012, .016, 10)]
     for s in (-1, 1): sk += [ell(H - hd * .005 + side * s * .088, (.02, .01, .032), Hm), ell(H + hd * .06 - hu * .03 + side * s * .05, (.025, .02, .018), Hm)]
     jd = Matrix.Rotation(-g * .7, 3, side) @ hd; hinge = H - hu * .05
@@ -124,16 +124,23 @@ def host(J, M_, vox=.009, fine=False):
     for n in 'LR': rg += [cap(J['hp' + n] + t * .03, J['hp' + n].lerp(J['ke' + n], .95), .1 * w, .075 * w)]
     rg += [ell(P + t * .02, (.15 * w, .18 * w, .14), B), cap(P + t * .03, L, .135 * w, .125 * w), ell(Cc - tc * .03, (.155 * w, .205 * w, .16), Bc), cap(J['shL'], J['shL'].lerp(J['elL'], .7), .066 * w, .056 * w)]
     for s in (-1, 1): rg += [cap(L + fw * .12 * w + Y * s * .07 * w, J['sh' + ('L' if s > 0 else 'R')] + fc * .03, .022, .022, 8)]
-    # червь: из бугра на затылке. worm = 0 почти спрятан, 1 высунулся и выгнулся над плечом
-    h0 = V((C(p['hp']), 0, S(p['hp']))); s0 = V((0, -1, 0)); u0 = s0.cross(h0)          # червь живёт в шее, поворот головы его не крутит
-    base = H - h0 * .11 - u0 * .07 + s0 * .03; ext = .25 + .75 * p['worm']; k = max(3, int(14 * ext)); dr = (-h0 * .8 + u0 * .45 + s0 * .3).normalized()
-    pts = [base]
-    for i in range(1, k + 1):
-        u = i / 14; d = Matrix.Rotation(-u * 4.6 * ext, 3, s0) @ dr; pts.append(pts[-1] + d * .026 + s0 * .006 * S(u * 9 + p['bulge'] * 6))
-    for i, (a, b) in enumerate(zip(pts, pts[1:])):
-        r = .028 * (1 - i / (k + 3)) + .005; wm += [cap(a, b, r, r * .95, 10)]
-        if i % 2 == 0: wm += [ell(a, (r * 1.15, r * 1.15, r * 1.15))]
-    if p['worm'] > .5: wm += [ell(pts[-1], (.012, .012, .012))]; cv += [ell(pts[-1] + (pts[-1] - pts[-2]).normalized() * .009, (.006, .006, .006))]
+    # черви: пучок из ближнего плеча. Кожа там вздута и прорвана, из дыры лезут 6 червей: вверх, вперёд и назад, кончики загнуты крючком.
+    # worm = 0.35 высунулись наполовину и покачиваются, 1 вылезли во всю длину и извиваются; bulge = фаза шевеления
+    sh = J['shR']; up = tc; fo = fc; out_ = V((0, -1, 0)); ext = .45 + .55 * p['worm']
+    root = sh + up * .02 + out_ * .05 - fo * .02
+    sk += [ell(root - up * .01, (.075 * w, .075 * w, .06), Bc)]                                           # вздутие на плече
+    cv += [ell(root + up * .02 + out_ * .012, (.05, .045, .022), Bc)]                                     # дыра
+    WORMS = [(-1.25, .38, 1.1, -1), (-.7, .5, 1.35, 1), (-.2, .56, 1.25, 1), (.35, .52, 1.4, 1), (.95, .44, 1.15, 1), (1.4, .3, .95, 1)]   # наклон, длина, толщина, куда загиб
+    for wi, (az, ln, th_, cs) in enumerate(WORMS):
+        L_ = ln * ext; n_ = 18; seg = L_ / n_; q = root + fo * az * .025 + out_ * (wi % 3 - 1) * .012; pts = [q]
+        for i in range(1, n_ + 1):
+            u = i / n_; wig = .32 * S(2 * PI * (p['bulge'] * 2 + wi * .37) + u * 4.) * u * (.5 + p['worm'])
+            a = az * (.6 + .4 * u) - .55 + cs * (.5 * u + 2.6 * max(0., u - .6) ** 1.5 * 3) + wig
+            d = (up * C(a) + fo * S(a) + out_ * (.22 - .18 * u)).normalized(); pts.append(pts[-1] + d * seg)
+        for i, (a, b) in enumerate(zip(pts, pts[1:])):
+            r = (.021 * (1 - i / (n_ + 2)) + .004) * th_; wm += [cap(a, b, r, r * .95, 10)]
+            if i % 3 == 0: wm += [ell(a, (r * 1.18, r * 1.18, r * 1.18))]                              # кольца
+        wm += [ell(pts[-1], (.007 * th_, .007 * th_, .007 * th_))]
     org = P.copy(); obs = []
     obs.append(build('skin', sk, M_['skin'], vox, 3, .006, 22, org)); obs.append(build('cav', cv, M_['cav'], vox * .7, 2, 0, 1, org))
     obs.append(build('tooth', th, M_['tooth'], vox * .55, 1, 0, 1, org)); obs.append(build('eye', ey, M_['eye'], vox * .55, 1, 0, 1, org))
@@ -148,7 +155,7 @@ def frames(mode):
         us = [i / n for i in range(n)]
         if mode == 'test': us = us[::max(1, n // 4)]
         for u in us:
-            J = pose(*fn(u)); low = min(min(J['to' + s].z, J['an' + s].z - .06) for s in 'LR'); todo.append((J, low - .035, yaw))
+            J = pose(*fn(u), WALK); low = min(min(J['to' + s].z, J['an' + s].z - .06) for s in 'LR'); todo.append((J, low - .035, yaw))
     return todo
 
 # ---------- съёмка ----------
