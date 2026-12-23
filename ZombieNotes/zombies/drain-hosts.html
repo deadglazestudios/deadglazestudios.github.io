@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../kiosk.css">
   <script src="../kiosk.js" defer></script>
+  <script src="../hostlab.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#entry">Skip to the entry</a>
@@ -57,7 +58,10 @@
 
     <div class="entry">
       <aside class="infobox" aria-label="Quick facts">
-        <img src="../images/drain-hosts.webp" width="900" height="1200" alt="A hunched grey man in torn work clothes in a brick sewer, long arms hanging, a pale worm arching out of the back of his neck">
+        <!-- Живая сцена: ../hostlab.js рисует её поверх картинки. Без видеокарты остаётся картинка. -->
+        <div class="lab lab-low" data-lab>
+          <img src="../images/drain-hosts.webp" width="900" height="1200" alt="A grey man in torn work clothes standing knee-deep in water inside a sewer lock, seen through a raised steel gate, a cluster of hooked worms crawling out of his shoulder">
+        </div>
         <dl>
           <div><dt>Other names</dt><dd>Plugged, waders; the worm itself is called the plug</dd></div>
           <div><dt>Author</dt><dd>Deadglaze Studios</dd></div>

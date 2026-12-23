@@ -81,8 +81,9 @@ def react(u):
 ANIM = [('wade', 16, wade, 0), ('listen', 16, listen, -32), ('react', 12, react, -24)]
 
 # ---------- тело ----------
-def host(J, M_, vox=.009, fine=False):
-    """тело по суставам: кожа с валиком червя вдоль хребта, рабочая роба, сапоги, червь из затылка"""
+def host(J, M_, vox=.009, fine=False, split=False):
+    """тело по суставам: кожа с валиком червя вдоль хребта, рабочая роба, сапоги, черви из плеча.
+    split=True: словарь body / head / worm (шея есть и в теле, и в голове) для живой сцены host_lab.py"""
     p, pp = J['p'], J['pp']; h, w = pp['h'], pp['w']; Y = V((0, 1, 0)); P, L, Cc, t, tc = J['P'], J['L'], J['C'], J['t'], J['tc']
     fw = V((t.z, 0, -t.x)); B = Matrix((fw, Y, t)).transposed(); fc = V((tc.z, 0, -tc.x)); Bc = Matrix((fc, Y, tc)).transposed()
     sk, rg, cv, th, ey, wm, bt = [], [], [], [], [], [], []
@@ -97,6 +98,7 @@ def host(J, M_, vox=.009, fine=False):
         r = .024 * (1 + .7 * max(0., S(2 * PI * (p['bulge'] - k / 9)))) * (1 - k * .05)
         sk += [ell(a - (fc if k < 5 else fw) * (.1 * w + r * .4), (r, r * 1.1, r * 1.5), Bc)]
     # шея и голова: человеческая, челюсть отвисла, глаза мутные, на затылке бугор
+    h0s, h0c = len(sk), len(cv)
     H, hd = J['H'], J['hd']; side = hd.cross(V((0, 0, 1))).normalized(); hu = side.cross(hd); Hm = Matrix((hd, side, hu)).transposed(); g = p['jaw']
     sk += [cap(J['N'] - fc * .02, H - hd * .02 - hu * .03, .055 * (.8 + .2 * w), .05), ell(H + hu * .03, (.1, .085, .1), Hm), ell(H + hd * .05 - hu * .01, (.07, .072, .07), Hm)]
     sk += [cap(H + hd * .088 + hu * .04 - side * .05, H + hd * .088 + hu * .04 + side * .05, .015, .015, 10), cap(H + hd * .105, H + hd * .12 - hu * .03, .012, .016, 10)]
@@ -107,6 +109,7 @@ def host(J, M_, vox=.009, fine=False):
     for i in range(5):
         a = (i - 2) / 2.4; p0 = H + hd * (.1 - .02 * a * a) - hu * .056 + side * a * .03; th += [cap(p0, p0 - hu * .018, .0065, .005, 6)]
     for s in (-1, 1): cv += [ell(H + hd * .08 + hu * .025 + side * s * .034, (.017, .022, .016), Hm)]; ey += [ell(H + hd * .089 + hu * .023 + side * s * .034, (.01, .013, .01), Hm)]
+    h1s, h1c = len(sk), len(cv)
     # руки: длинные предплечья, кисти до колен, пальцы длинные
     for n, s in (('L', 1), ('R', -1)):
         sh, el, wr, tp = J['sh' + n], J['el' + n], J['wr' + n], J['tp' + n]
@@ -126,26 +129,36 @@ def host(J, M_, vox=.009, fine=False):
     for s in (-1, 1): rg += [cap(L + fw * .12 * w + Y * s * .07 * w, J['sh' + ('L' if s > 0 else 'R')] + fc * .03, .022, .022, 8)]
     # черви: пучок из ближнего плеча. Кожа там вздута и прорвана, из дыры лезут 6 червей: вверх, вперёд и назад, кончики загнуты крючком.
     # worm = 0.35 высунулись наполовину и покачиваются, 1 вылезли во всю длину и извиваются; bulge = фаза шевеления
-    sh = J['shR']; up = tc; fo = fc; out_ = V((0, -1, 0)); ext = .45 + .55 * p['worm']
+    # fan: пучок разворачивается вбок (для вида спереди), wb: общий наклон пучка (минус назад), twist: черви расходятся из плоскости пучка, thin: толщина,
+    # spread: насколько расходятся по наклону, roots: корни разбросаны по плечу, nworm: сколько червей (до 9)
+    sh = J['shR']; up = tc; out_ = V((0, -1, 0)); fan = p.get('fan', 0.); fo = (fc * (1 - fan) + out_ * fan).normalized() if fan else fc; ext = .45 + .55 * p['worm']
+    tw, thin = p.get('twist', 0.), p.get('thin', 1.); sd = up.cross(fo).normalized()
     root = sh + up * .02 + out_ * .05 - fo * .02
     sk += [ell(root - up * .01, (.075 * w, .075 * w, .06), Bc)]                                           # вздутие на плече
     cv += [ell(root + up * .02 + out_ * .012, (.05, .045, .022), Bc)]                                     # дыра
     WORMS = [(-1.25, .38, 1.1, -1), (-.7, .5, 1.35, 1), (-.2, .56, 1.25, 1), (.35, .52, 1.4, 1), (.95, .44, 1.15, 1), (1.4, .3, .95, 1)]   # наклон, длина, толщина, куда загиб
-    for wi, (az, ln, th_, cs) in enumerate(WORMS):
-        L_ = ln * ext; n_ = 18; seg = L_ / n_; q = root + fo * az * .025 + out_ * (wi % 3 - 1) * .012; pts = [q]
+    WORMS += [(-.35, .42, 1.0, -1), (.6, .36, .9, -1), (.1, .48, 1.1, -1)]; spr, rs = p.get('spread', 1.), p.get('roots', 0.)
+    for wi, (az, ln, th_, cs) in enumerate(WORMS[:p.get('nworm', 6)]):
+        L_ = ln * ext; n_ = 18; seg = L_ / n_; q = root + fo * az * .025 + out_ * (wi % 3 - 1) * .012 + (fo * ((wi * 3 % 5) / 2 - 1) * .045 + sd * ((wi * 2 % 5) / 2 - 1) * .04) * rs; pts = [q]
         for i in range(1, n_ + 1):
-            u = i / n_; wig = .32 * S(2 * PI * (p['bulge'] * 2 + wi * .37) + u * 4.) * u * (.5 + p['worm'])
-            a = az * (.6 + .4 * u) - .55 + cs * (.5 * u + 2.6 * max(0., u - .6) ** 1.5 * 3) + wig
-            d = (up * C(a) + fo * S(a) + out_ * (.22 - .18 * u)).normalized(); pts.append(pts[-1] + d * seg)
+            u = i / n_; wig = .32 * p.get('wig', 1.) * S(2 * PI * (p['bulge'] * 2 + wi * .37) + u * 4.) * u * (.5 + p['worm'])
+            a = az * spr * (.6 + .4 * u) + p.get('wb', -.55) + cs * (.5 * u + 2.6 * max(0., u - .6) ** 1.5 * 3) + wig
+            d = (up * C(a) + fo * S(a) + out_ * (.22 - .18 * u) + sd * tw * ((wi * 5 % 7) / 3 - 1) * (.3 + u)).normalized(); pts.append(pts[-1] + d * seg)
         for i, (a, b) in enumerate(zip(pts, pts[1:])):
-            r = (.021 * (1 - i / (n_ + 2)) + .004) * th_; wm += [cap(a, b, r, r * .95, 10)]
+            r = (.021 * (1 - i / (n_ + 2)) + .004) * th_ * thin; wm += [cap(a, b, r, r * .95, 10)]
             if i % 3 == 0: wm += [ell(a, (r * 1.18, r * 1.18, r * 1.18))]                              # кольца
         wm += [ell(pts[-1], (.007 * th_, .007 * th_, .007 * th_))]
     org = P.copy(); obs = []
+    def tear(q): return noise.noise(V((q.x * 6, q.y * 6, q.z * 6))) + .6 * noise.noise(q * 17) > .32 or (q.z > (Cc - P).z - .05 and noise.noise(q * 5) > .05)
+    if split:
+        return dict(body=[build('skin', sk[:h0s + 1] + sk[h1s:], M_['skin'], vox, 3, .006, 22, org), build('cav', cv[:h0c] + cv[h1c:], M_['cav'], vox * .7, 2, 0, 1, org),
+                          build('boot', bt, M_['boot'], vox, 2, .003, 8, org), build('rag', rg, M_['rag'], vox, 3, .01, 9, org, tear)],
+                    head=[build('hskin', sk[h0s:h1s], M_['skin'], vox, 3, .006, 22, org), build('hcav', cv[h0c:h1c], M_['cav'], vox * .7, 2, 0, 1, org),
+                          build('tooth', th, M_['tooth'], vox * .55, 1, 0, 1, org), build('eye', ey, M_['eye'], vox * .55, 1, 0, 1, org)],
+                    worm=[build('worm', wm, M_['worm'], vox * .6, 2, .002, 40, org)])
     obs.append(build('skin', sk, M_['skin'], vox, 3, .006, 22, org)); obs.append(build('cav', cv, M_['cav'], vox * .7, 2, 0, 1, org))
     obs.append(build('tooth', th, M_['tooth'], vox * .55, 1, 0, 1, org)); obs.append(build('eye', ey, M_['eye'], vox * .55, 1, 0, 1, org))
     obs.append(build('worm', wm, M_['worm'], vox * .6, 2, .002, 40, org)); obs.append(build('boot', bt, M_['boot'], vox, 2, .003, 8, org))
-    def tear(q): return noise.noise(V((q.x * 6, q.y * 6, q.z * 6))) + .6 * noise.noise(q * 17) > .32 or (q.z > (Cc - P).z - .05 and noise.noise(q * 5) > .05)
     obs.append(build('rag', rg, M_['rag'], vox, 3, .01, 9, org, tear))
     return obs
 
