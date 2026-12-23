@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "site", "runtimeExecutable": "node", "runtimeArgs": ["C:/Users/artem/AppData/Local/Temp/claude/s/077171908500/scratchpad/serve.mjs", "C:/Users/artem/OneDrive/Desktop/Максим/zombiedrift.github.io", "8137"], "port": 8137 }
+  ]
+}
