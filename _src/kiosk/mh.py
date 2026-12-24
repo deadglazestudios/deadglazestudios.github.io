@@ -12,7 +12,7 @@ from bl_ext.blender_org.mpfb.services.targetservice import TargetService
 HEIGHT = 1.773                                                                                  # рост манекена Ch36
 ASSETS = os.path.join(bpy.utils.user_resource('EXTENSIONS'), '.user', 'blender_org', 'mpfb', 'data')
 UNITS = os.path.join(os.path.dirname(TargetService.target_full_path('neck-scale-vert-incr')), '..', 'expression', 'units', 'caucasian')
-PARTS = dict(eyes=('Eyes', 'eyes/high-poly/high-poly.mhclo'), teeth=('Teeth', 'teeth/teeth_base/teeth_base.mhclo'),
+PARTS = dict(eyes=('Eyes', 'eyes/high-poly/high-poly.mhclo'), eyes_low=('Eyes', 'eyes/low-poly/low-poly.mhclo'), teeth=('Teeth', 'teeth/teeth_base/teeth_base.mhclo'),
              tongue=('Tongue', 'tongue/tongue01/tongue01.mhclo'), eyebrows=('Eyebrows', 'eyebrows/eyebrow001/eyebrow001.mhclo'),
              lashes=('Eyelashes', 'eyelashes/eyelashes01/eyelashes01.mhclo'), worksuit=('Clothes', 'clothes/male_worksuit01/male_worksuit01.mhclo'))
 
@@ -63,5 +63,11 @@ def set_coords(o, a): o.data.vertices.foreach_set('co', np.asarray(a, np.float64
 def normals(o): o.data.update(); a = np.empty(len(o.data.vertices) * 3); o.data.vertices.foreach_get('normal', a); return a.reshape(-1, 3)
 def attr(o, name, vals):
     a = o.data.attributes.get(name) or o.data.attributes.new(name, 'FLOAT', 'POINT'); a.data.foreach_set('value', np.asarray(vals, np.float32))
+def mindist(P, pts):
+    """расстояние от каждой точки P до ближайшей из pts (kd-дерево: без огромных матриц на плотной сетке)"""
+    from mathutils.kdtree import KDTree
+    kd = KDTree(len(pts))
+    for i, q in enumerate(pts): kd.insert(q, i)
+    kd.balance(); return np.array([kd.find(q)[2] for q in P])
 def smooth(x, a, b):
     t = np.clip((np.asarray(x) - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
