@@ -1,7 +1,7 @@
 /* ZombieNotes: живая картинка в карточке статьи, просчитанная в Blender. Зомби стоит в своём месте и смотрит на курсор.
    Сцены: images/lab/sewer/ (Drain Hosts, _src/kiosk/host_lab.py) и images/lab/airfield/ (Radiation Walkers, _src/kiosk/rad_lab.py).
    В папке сцены: room (место и тело без головы), head (голова в 9 x 5 поворотах), depth (её глубина), по желанию worms
-   (кадры шевеления на теле) и wet (где вода), и lab.json: ячейки, шея, свечения, туман, пыль, капли.
+   (кадры шевеления на теле) и wet (где вода), и lab.json: ячейки, шея, свечения, туман, пыль, капли, tv (экран телевизора).
    Папку задаёт data-lab="sewer" у блока <div class="lab" data-lab="...">. Нет WebGL2 или видеокарты? Остаётся <img>. */
 (() => {
   'use strict';
@@ -27,7 +27,7 @@
       col += ${vec([r, g, b])} * k * ${f(s)} * (.05 * exp(-r * 9.) + .35 * exp(-r * 45.)) * (.6 + .4 * dust); }`;
     }).join('\n    ');
     const rings = (L.rings || []).map(([x, y, ppm, per, seed]) => `ring(uv, vec3(${f(x / 900)}, ${f(y / 1200)}, ${f(ppm)}), ${f(per)}, ${f(seed)}, a)`).join(' + ') || '0.';
-    const d = L.drips;
+    const d = L.drips, tv = L.tv && [L.tv[0] / 900, L.tv[1] / 1200, L.tv[2] / 900, L.tv[3] / 1200];   // экран телевизора: левый нижний и правый верхний угол
     return `#version 300 es
   precision highp float;
   uniform sampler2D uRoom, uWet, uHeadT, uDepth, uWorms, uNoise;
@@ -105,7 +105,13 @@
       off = (n * vec2(.0035, .0016) * ${f(L.ripple ?? 1)} + vec2(0., rg * .004)) * wet;
       if (textureLod(uWet, vec2(uv.x + off.x, 1. - uv.y - off.y), 0.).r < .5) off = vec2(0.);
     }` : ''}
-    vec3 col = room(uv + off, max(uLod - 1., 0.));
+    vec2 ruv = uv + off;
+    ${tv ? `// телевизор: раз в полсекунды отражаем кадр, и танцоры меняют позу
+    const vec4 TV = ${vec(tv)}; vec2 tq = (uv - TV.xy) / (TV.zw - TV.xy);
+    bool onTv = all(greaterThan(tq, vec2(0.))) && all(lessThan(tq, vec2(1.)));
+    if (onTv && fract(uT * .95) > .5) ruv.x = TV.x + TV.z - uv.x;` : ''}
+    vec3 col = room(ruv, max(uLod - 1., 0.));
+    ${tv ? 'if (onTv) col *= .94 + .06 * sin(uT * 31.) + .22 * exp(-pow((fract(tq.y + uT * .13) - .5) * 9., 2.));   // мерцание и полоса, ползущая по экрану' : ''}
     vec2 px = uv * FULL;
     vec4 w = mix(worm(px, uWorm.x), worm(px, uWorm.y), uWorm.z);
     col = w.rgb + col * (1. - w.a);

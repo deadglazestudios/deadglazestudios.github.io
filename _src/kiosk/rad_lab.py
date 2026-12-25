@@ -1,7 +1,8 @@
 # Живая сцена статьи Radiation Walkers: облучённый стоит ночью на лётном поле, мы смотрим на него из тёмного ангара
-# через щель между створками ворот. За ним военный транспортник с открытой дверью и трапом (Blender 4.5, Cycles).
+# через щель между створками ворот. За ним военный транспортник с открытой дверью, по трапу сходят другие пассажиры, а в ангаре
+# старый телевизор показывает танцевальную передачу: дань уважения Nightmare City, 1980 (Blender 4.5, Cycles).
 #   blender -b --factory-startup -P _src/kiosk/rad_lab.py -- [look|test|full]
-# Тело берётся из host.py (plain: просто человек, без червя; split: тело и голова отдельно). Пишет в ZombieNotes/images/lab/airfield/
+# Тело берётся из rad_body.py (утверждённая модель). Пишет в ZombieNotes/images/lab/airfield/
 # файлы для ZombieNotes/livescene.js:
 #   room.webp    поле, самолёт и тело без головы (голова есть только в тенях и отражениях)
 #   wet.webp     где лужи: там рябь и круги от мороси
@@ -16,9 +17,10 @@ HERE = os.path.dirname(os.path.abspath(sys.argv[sys.argv.index('-P') + 1]))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 OUT = os.path.join(ROOT, 'ZombieNotes', 'images', 'lab', 'airfield'); os.makedirs(OUT, exist_ok=True)
 MODE = (sys.argv[sys.argv.index('--') + 1:] + ['test'])[0] if '--' in sys.argv else 'test'
-Hh = {'__name__': 'host', 'HOST_LIB': True}; exec(open(os.path.join(HERE, 'host.py'), encoding='utf-8').read(), Hh)
-bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; PI = math.pi
 import tempfile; TMP = os.path.join(tempfile.gettempdir(), 'zn-radlab'); os.makedirs(TMP, exist_ok=True)
+ARGV = sys.argv; sys.argv = ARGV[:ARGV.index('-P') + 2] + ['--', TMP, 'test']
+RB = {'__name__': 'rad_body'}; exec(open(os.path.join(HERE, 'rad_body.py'), encoding='utf-8').read().split('# ---------- съёмка ----------')[0], RB); sys.argv = ARGV   # сам очищает сцену и строит модель
+sc = bpy.context.scene; PI = math.pi
 FULL = (900, 1200); CAM = np.array((0., 1.1, 3.1)); TAN, SHIFT = .385, -.04        # как в livescene.js
 GRID, STEP = (9, 5), (.21, .2)
 UP = 2                                                                                                   # голова в двойном разрешении: при приближении лицо не мылится
@@ -105,30 +107,10 @@ INNER = plain('inner', (.02, .02, .02), .9, emit=(.78, 1., .82), es=1.5)        
 TREE = plain('trees', (.004, .004, .004), 1.)
 EDGE = plain('edge', (0, 0, 0), .5, emit=(.25, .45, 1.), es=10.); SODIUM = plain('sodium', (0, 0, 0), .5, emit=(1., .55, .2), es=60.)
 
-# облучённый: кожа обожжена и в пузырях, местами слезает, местами чёрная корка; роба армейская
-def burn(name='burn'):
-    m, t, p = nodes(name); at = t.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'rest'; o = at.outputs['Vector']
-    blot = noise(t, o, 7., 8, dist=.6); crust = noise(t, o, 18., 6, dist=1.); peel = noise(t, o, 11., 5); fine = noise(t, o, 60., 4)
-    c = ramp(t, blot, .45, .7, (.2, .175, .16), (.26, .05, .035))                                      # серая кожа, пятнами мокрая красная
-    c = mix(t, mrange(t, peel, .58, .66, 0, 1), c, (.46, .4, .33))                                     # слезающие бледные лоскуты
-    cr = mrange(t, crust, .64, .7, 0, 1); c = mix(t, cr, c, (.035, .018, .012))                       # чёрная корка
-    t.links.new(c, p.inputs['Base Color'])
-    rr = t.nodes.new('ShaderNodeMath'); rr.operation = 'MULTIPLY_ADD'; t.links.new(cr, rr.inputs[0]); rr.inputs[1].default_value = .55; rr.inputs[2].default_value = .28; t.links.new(rr.outputs[0], p.inputs['Roughness'])
-    p.inputs['Subsurface Weight'].default_value = .15; p.inputs['Subsurface Radius'].default_value = (.4, .08, .05); p.inputs['Subsurface Scale'].default_value = .02
-    hb = t.nodes.new('ShaderNodeMath'); hb.operation = 'ADD'; t.links.new(crust, hb.inputs[0]); t.links.new(fine, hb.inputs[1])
-    bump(t, p, hb.outputs[0], .55, .01); return m
-def tint(m, c, rough=None):
-    for n in m.node_tree.nodes:
-        if n.type == 'VALTORGB':
-            for e in n.color_ramp.elements: e.color = tuple(e.color[i] * c[i] for i in range(3)) + (1,)
-    if rough is not None: m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = rough
-MM = Hh['materials'](); MM['skin'] = burn()
-tint(MM['rag'], (.62, .68, .38)); tint(MM['cav'], (1.6, .45, .35)); tint(MM['tooth'], (.85, .75, .55)); tint(MM['eye'], (1.25, 1.25, 1.18), .2); tint(MM['boot'], (.9, .9, .9))
-
 # ---------- лётное поле ----------
 # Камера стоит в тёмном ангаре. В 2.1 м перед ней створки ворот, между ними щель 0.85 м. Снаружи мокрый бетон, лужи,
 # в 15 м военный транспортник: открытая дверь светится, к ней трап. Над ним мачта прожектора бьёт в туман, по краю
-# рулёжки синие огни. Облучённый стоит на бетоне сразу за воротами, в 2.75 м от камеры, лицом к нам.
+# рулёжки синие огни. Облучённый выходит к нам на бетон сразу за воротами. Справа внизу, в ангаре, телевизор на ящике.
 ROOM = []
 def link(o, m):
     o.data.materials.clear(); o.data.materials.append(m)
@@ -201,6 +183,37 @@ box((-80, 95, 0), (80, 100, 7), TREE)                                           
 bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 40.4, 12)); o = bpy.context.object; o.scale = (120, 79, 24); bpy.ops.object.transform_apply(scale=True)
 o.data.materials.append(FOG); FOGO = o                                                                     # туман снаружи: начинается за спиной облучённого
 
+# телевизор на ящике: он всё ещё показывает танцы
+def dance():
+    """кадр передачи: студия, трое танцуют; каждую секунду livescene.js отражает его по горизонтали, и поза меняется"""
+    w, h = 240, 180; y, x = np.mgrid[0:h, 0:w].astype(np.float64); x = (x - w / 2) / h; y = y / h                                 # y снизу вверх, экран 4:3
+    im = np.empty((h, w, 3)); im[:] = (.5, .42, .34); im *= (.55 + .6 * np.exp(-((x * 1.3) ** 2 + (y - .75) ** 2) * 3))[..., None]
+    im[y < .26] = (.3, .22, .17); im[(y < .26) & (np.abs(y - .2) < .012)] *= 1.5
+    for i in range(7): im += np.exp(-((x + .57 - i * .19) ** 2 + (y - .92) ** 2) * 1800)[..., None] * np.array((1., .85, .6))        # ряд ламп
+    def limb(a, b, r, c):
+        a, b = np.array(a), np.array(b); d = b - a; u = np.clip(((x - a[0]) * d[0] + (y - a[1]) * d[1]) / (d @ d), 0, 1); im[np.hypot(x - a[0] - u * d[0], y - a[1] - u * d[1]) < r] = c
+    for cx, k, suit in ((-.4, .9, (.5, .16, .12)), (.4, .9, (.2, .27, .36)), (0, 1.1, (.75, .66, .5))):
+        P = lambda a, b: (cx + a * k, .13 + b * k); sk_ = (.5, .33, .24)
+        limb(P(.0, .33), P(-.05, .18), .028 * k, suit); limb(P(-.05, .18), P(-.04, .02), .02 * k, suit)                            # опорная нога
+        limb(P(.0, .33), P(.12, .25), .028 * k, suit); limb(P(.12, .25), P(.17, .1), .02 * k, suit)                               # нога в сторону
+        limb(P(.0, .34), P(-.03, .52), .043 * k, suit); limb(P(-.05, .54), P(-.16, .6), .016 * k, sk_); limb(P(-.16, .6), P(-.14, .73), .014 * k, sk_)
+        limb(P(.01, .54), P(.12, .49), .016 * k, sk_); limb(P(.12, .49), P(.2, .56), .014 * k, sk_); limb(P(-.035, .62), P(-.035, .635), .04 * k, (.12, .07, .05)); limb(P(-.03, .612), P(-.03, .62), .03 * k, sk_)
+    for _ in range(3): im = (im + np.roll(im, 1, 0) + np.roll(im, -1, 0) + np.roll(im, 1, 1) + np.roll(im, -1, 1)) / 5             # мыльная картинка старого эфира
+    im[:, :, 0] = np.roll(im[:, :, 0], 2, 1); im[:, :, 2] = np.roll(im[:, :, 2], -2, 1)                                             # цвета разъехались
+    g_ = im.mean(-1, keepdims=True); im = (g_ + (im - g_) * .6) * (1 - .75 * np.clip(np.hypot(x / .67, (y - .5) / .5) - .55, 0, 1) ** 1.5)[..., None]
+    im += np.random.default_rng(4).normal(0, .035, (h, w, 1)); im *= (.8 + .2 * np.cos(y * h * PI * .5))[..., None]; a = np.ones((h, w, 4), np.float32); a[..., :3] = np.clip(im, 0, 1)
+    i = bpy.data.images.new('dance', w, h); i.pixels.foreach_set(a.ravel()); i.pack(); return i
+TX, TY, TZ = .375, -1.32, .5; SW, SH = .188, .141; SC = (TX - .034, TZ + .1)                              # центр низа корпуса; экран и его центр
+WOOD, PLAST, CHROME = plain('wood', (.09, .045, .022), .4), plain('plastic', (.03, .028, .025), .45), plain('chrome', (.5, .48, .44), .25, 1.)
+box((TX - .22, TY - .02, 0), (TX + .24, TY + .36, TZ), plain('crate', (.06, .045, .03), .8))
+box((TX - .15, TY, TZ), (TX + .15, TY + .24, TZ + .2), WOOD); box((TX - .142, TY - .006, TZ + .01), (TX + .142, TY, TZ + .19), PLAST)
+SCR, t, p = nodes('screen'); tx = t.nodes.new('ShaderNodeTexImage'); tx.image = dance(); t.links.new(tx.outputs[0], p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value = 1.6; p.inputs['Base Color'].default_value = (.01, .01, .01, 1); p.inputs['Roughness'].default_value = .15
+o = mesh('screen', [(SC[0] + a * SW / 2, TY - .008, SC[1] + b * SH / 2) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(0, 1, 2, 3)], SCR)
+uv = o.data.uv_layers.new(); uv.data.foreach_set('uv', (0, 0, 1, 0, 1, 1, 0, 1))
+for z in (.155, .11): cyl((TX + .098, TY - .014, TZ + z), .016, .018, (PI / 2, 0, 0), CHROME, 20)         # ручки каналов и громкости
+for z in np.arange(.03, .08, .011): box((TX + .078, TY - .009, TZ + z), (TX + .13, TY - .005, TZ + z + .004), BLK)   # динамик
+for a in (-.5, .42): cyl((TX - .02 + math.sin(a) * .07, TY + .12, TZ + .2 + math.cos(a) * .07), .0022, .14, (0, a, 0), CHROME, 8)   # усы антенны
+
 def light(kind, loc, aim, e, col, **k):
     d = bpy.data.lights.new('l', kind); d.energy = e; d.color = col
     for a, v in k.items(): setattr(d, a, v)
@@ -208,24 +221,32 @@ def light(kind, loc, aim, e, col, **k):
 light('SPOT', MAST + V((0, -.4, 0)), (-3, 22, 0), 3e4, (1., .58, .26), spot_size=math.radians(55), spot_blend=.4, shadow_soft_size=.6)   # прожектор на мачте
 light('AREA', (DX, dy + 1.2, (DZ0 + DZ1) / 2), (DX, dy - 3, 1.), 300, (.75, 1., .8), size=1.)                                      # свет из двери самолёта
 light('SPOT', (2.2, -.4, 2.8), (0, -.35, 1.5), 260, (.95, .62, .32), spot_size=math.radians(25), spot_blend=.7, shadow_soft_size=.25)   # фонарь на углу ангара: контровой справа
-light('SPOT', (-.35, -2.5, 1.5), (0, -.35, 1.45), 130, (.95, .78, .6), spot_size=math.radians(18), spot_blend=.8, shadow_soft_size=.2)   # лицо: дежурная лампа в ангаре за нами
+light('SPOT', (-.35, -2.5, 1.5), (.1, -.35, 1.5), 190, (.95, .78, .6), spot_size=math.radians(18), spot_blend=.8, shadow_soft_size=.2)   # лицо: дежурная лампа в ангаре за нами
 light("AREA", (0, -5, 3.2), (0, -1, 0), 22, (1., .7, .45), size=3)                                                                    # ангар еле освещён изнутри
+light('AREA', (-.25, -2.4, .5), (.1, -.2, .5), 5, (1., .72, .48), size=.6)                                                              # ноги: отсвет с пола ангара
+light('AREA', (SC[0], TY - .03, SC[1]), (SC[0], TY - 1, SC[1] + .1), .6, (1., .85, .68), size=.16)                                                    # отсвет экрана
 sc.world = bpy.data.worlds.new('w'); sc.world.use_nodes = True; sc.world.node_tree.nodes['Background'].inputs[0].default_value = (.006, .0045, .004, 1)
 
-# ---------- облучённый ----------
-P_, pose, WALK = Hh['P_'], Hh['pose'], Hh['WALK']
-def stand():
-    p = P_(lean=.07, hunch=.1, neck=.14, hp=-.02, jaw=.38, ua=.14, eb=.4, th=.02, kb=.08, ab=0.); p.update(plain=True)
-    q = {n: p[n] for n in Hh['LIMB']}; r = dict(q, ua=.2, eb=.55, th=-.04, kb=.1); return pose(p, q, r, WALK)
-VOX = .006 if MODE == 'full' else .008
-J = stand(); low = min(min(J['to' + s].z, J['an' + s].z - .06) for s in 'LR') - .035
-MW = Matrix.Translation((0, -.35, -low)) @ Matrix.Rotation(-PI / 2, 4, 'Z')                                 # лицом к камере (-Y) в 2.75 м от неё, на бетоне, сразу за воротами
-def placed(parts):
-    for o in parts: o.data.transform(MW); o.data.update()
-    return parts
-PARTS = Hh['host'](J, MM, VOX, fine=True, split=True); BODY, HEAD = placed(PARTS['body']), placed(PARTS['head'])
-Nw, Hw = MW @ J['N'], MW @ J['H']
-C = to_s(Nw); Y0, Y1 = Nw.z - .03, Nw.z + .03                                                         # шея: ниже Y0 не вращается, выше Y1 вращается целиком
+# ---------- облучённый: модель из rad_body.py, голова отдельно ----------
+AT = V((.1, -.2, 0)); body = RB['body']; Gm, JH = RB['Gm'], RB['H']; joint = lambda n: V(RB['app'](Gm[n], JH[n])) + AT
+def place(o, M, flip=False):
+    q = o.copy(); q.data = o.data.copy(); q.data.transform(M); sc.collection.objects.link(q)
+    if flip: q.data.flip_normals()
+    q.data.update(); return q
+def crowd(x, y, z, yaw, k=1., flip=False, axe=True):
+    M = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(yaw), 4, 'Z') @ Matrix.Diagonal((-k if flip else k, k, k, 1))
+    for o in RB['OBJ'] + (RB['AXE'] if axe else []): ROOM.append(place(o, M, flip))
+step = lambda i: (dy - .2 - i * .3, DZ0 - (i + 1) * DZ0 / 9)                                              # ступень трапа: где и на какой высоте
+crowd(DX + .05, *step(0), 10, .97, True, False); crowd(DX - .12, *step(5), -14, 1.03)                   # один в дверях, один на трапе
+crowd(-2.35, 20., 0, 14, 1., True); crowd(4.35, 22., 0, -16, 1.02, True)   # двое уже на поле
+skull = body.copy(); skull.data = body.data.copy(); sc.collection.objects.link(skull); q_ = RB['coords'](body); up = (q_[:, 2] > 1.25) & (np.abs(q_[:, 0]) < .14)   # голова и кисти: разные куски одной сетки
+RB['edit'](body, up); RB['edit'](skull, ~up)
+HEAD = [skull] + [RB['P'][n] for n in ('eyes', 'teeth', 'tongue')]; BODY = [body, RB['SUIT'], RB['SHOES']] + RB['AXE']
+for o in HEAD + BODY: o.data.transform(Matrix.Translation(AT)); o.data.update()
+Nw, Hw = joint('Neck').lerp(joint('Head'), .5), V(RB['HC_']) + AT
+sk = RB['coords'](skull); face = sk[(np.abs(sk[:, 0] - Hw.x) < .03) & (sk[:, 1] < Hw.y + .03)]; chin = face[:, 2].min()
+C = to_s(Nw); Y1 = chin + .012; Y0 = Y1 - .06                                                         # шея: ниже Y0 не вращается, выше Y1 вращается целиком
+print('ШЕЯ', 'сустав шеи', joint('Neck')[:], 'головы', joint('Head')[:], 'подбородок', chin, 'низ сетки', sk[:, 2].min(), 'глаза', Hw[:], flush=True)
 HEAD0 = [np.array([v.co[:] for v in o.data.vertices]) for o in HEAD]
 
 def rmat(yaw, pitch, roll=0.):
@@ -284,6 +305,12 @@ def shot(name, samples, border=None, exr=False, denoise=True, transparent=True):
         bw, bh = border[2] * k, border[3] * k; o = np.zeros((bh, bw, 4), np.float32); hh, ww = min(h, bh), min(w, bw); o[:hh, :ww] = a[:hh, :ww]; a = o
         if (h, w) != (bh, bw): print('CROP', name, w, h, bw, bh)
     print('SHOT', name, flush=True); return a                                                           # сверху вниз, прозрачность не умножена
+def fill(d, m):
+    """фон вокруг головы получает глубину её ближайшего края: иначе при повороте вокруг головы виден полупрозрачный ореол"""
+    if m.all() or min(d.shape) < 2: return np.where(m, d, (d * m).sum() / max(m.sum(), 1))
+    h, w = d.shape; H2, W2 = (h + 1) // 2, (w + 1) // 2; a, b = np.zeros((H2 * 2, W2 * 2)), np.zeros((H2 * 2, W2 * 2)); a[:h, :w] = d * m; b[:h, :w] = m
+    a, b = a.reshape(H2, 2, W2, 2).sum((1, 3)), b.reshape(H2, 2, W2, 2).sum((1, 3)); lo = fill(a / np.maximum(b, 1), b > 0)
+    return np.where(m, d, lo.repeat(2, 0).repeat(2, 1)[:h, :w])
 def save(a, name, q=88, path=None):
     h, w = a.shape[:2]; o = np.ones((h, w, 4), np.float32)
     if a.ndim == 2: o[..., :3] = a[..., None]
@@ -308,7 +335,7 @@ for j in range(GRID[1]):
         head[j * ch:(j + 1) * ch, i * cw:(i + 1) * cw] = shot(f'h{i}{j}', SAMP['head'], CELL)
         bpy.context.view_layer.material_override = DEPTH; f = cy.filter_width; cy.filter_width = .01
         d = shot(f'd{i}{j}', 1, CELL, exr=True, denoise=False); bpy.context.view_layer.material_override = None; cy.filter_width = f
-        dep[j * ch:(j + 1) * ch, i * cw:(i + 1) * cw] = np.where(d[..., 3] > .5, d[..., 0], .5)
+        dep[j * ch:(j + 1) * ch, i * cw:(i + 1) * cw] = fill(d[..., 0], d[..., 3] > .5)
 head_at(0, 0)
 save(room[..., :3], 'room', 90); save(wet, 'wet', 70); save(head, 'head', 88); save(dep, 'depth', 95)
 # обычная картинка: поле и голова прямо
@@ -320,8 +347,9 @@ c0 = (GRID[0] // 2, GRID[1] // 2); over(CELL, head[c0[1] * ch:(c0[1] + 1) * ch, 
 save(post, 'poster', 90, os.path.join(ROOT, 'ZombieNotes', 'images', 'radiation-walkers.webp'))
 ppm = lambda q: round(FULL[1] / (2 * TAN * (q[1] - to_b(CAM)[1])), 1)
 door, mast = pj((DX, dy - .1, (DZ0 + DZ1) / 2)), pj(MAST)
+tv = [pj((SC[0] + a * SW / 2, TY - .008, SC[1] + a * SH / 2)) for a in (-1, 1)]
 LAB = dict(CELL=CELL, GRID=GRID, STEP=STEP, C=[round(float(v), 4) for v in C], Y0=round(Y0, 4), Y1=round(Y1, 4), WCELL=[0, 0, 2, 2], WGRID=[1, 1], WN=0,
-           HEAD=pj(Hw), wet=1, ripple=.6, zoom=1.8, spring=[26, 8.], twitch=1.3,
+           HEAD=pj(Hw), tv=tv[0] + tv[1], wet=1, ripple=.6, zoom=1.8, spring=[26, 8.], twitch=1.3,
            # свечения: [x, y, спад, r, g, b, сила, вид]: 1 мигает (люминесцентная лампа), 2 вспыхивает (маяк), 0 ровно; огни за телом не светят поверх него
            glows=[door + [5., .75, 1., .8, 1.4, 1], pj(BEACON) + [16., 1., .12, .06, 1.6, 2]] + [pj(q) + [14., .25, .45, 1., .9, 0] for q in LAMPS if 150 < pj(q)[0] < 310 or 590 < pj(q)[0] < 750],
            rings=[pj(q) + [ppm(q), per, sd] for q, per, sd in (((-.3, -.35, 0), 1.7, 0.), ((.5, .7, 0), 2.3, .4), ((-.4, 2.2, 0), 1.9, .7), ((-.9, 2.3, 0), 2.6, .2), ((.7, 5.4, 0), 2.1, .55))],
