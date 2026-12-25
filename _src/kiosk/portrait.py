@@ -2,6 +2,7 @@
 #   blender -b --factory-startup -P _src/kiosk/portrait.py -- ПАПКА [test|full]
 # Тела берутся из zombies.py (мертвец, ветеран) и morph.py (морф). Ночь, снег, тёплый свет из двери слева, холодный контровой сзади.
 # Пишет в ПАПКУ: feeding-dead.webp 900x1200, feeding-dead-stage-1..3.webp 600x800, og-art.png 1200x630 (подпись кладёт og.html).
+# На сайте из этого скрипта теперь только стадии 1 и 2. Карточка, стадия 3 и фон превью идут из fd_portrait.py (утверждённый морф Охотник).
 import bpy, sys, math, os, random
 from mathutils import Vector as V
 HERE = os.path.dirname(os.path.abspath(sys.argv[sys.argv.index('-P') + 1]))
