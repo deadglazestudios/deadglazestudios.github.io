@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0b09">
+  <meta name="color-scheme" content="dark light">
+  <script>(function(){var d=document.documentElement,s=null;d.classList.add('js');try{s=localStorage.getItem('dg_theme')}catch(e){}if(s!=='light'&&s!=='dark')s=null;var m=s||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');d.dataset.theme=m;d.dataset.themePref=s||'auto';var c=document.querySelector('meta[name="theme-color"]');if(c)c.content=m==='light'?'#f3efe7':'#0c0b09';})();</script>
+  <title>Hockey Zombie Multiplayer — Hóquei com zumbis 1 contra 1 no PC</title>
+  <meta name="description" content="Hóquei no apocalipse zumbi: duelos online 1 contra 1 em que o disco é um zumbi saltador e uma horda toma conta do gelo. Em desenvolvimento para PC.">
+  <meta name="author" content="MAKSSMART">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://deadglazestudios.github.io/pt-br/games/hockey-zombie/">
+  <link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/games/hockey-zombie/">
+  <link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/games/hockey-zombie/">
+  <link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/games/hockey-zombie/">
+  <link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/games/hockey-zombie/">
+  <link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/games/hockey-zombie/">
+  <link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/games/hockey-zombie/">
+  <link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/games/hockey-zombie/">
+  <link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/games/hockey-zombie/">
+  <link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/games/hockey-zombie/">
+  <link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/games/hockey-zombie/">
+  <link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/games/hockey-zombie/">
+  <meta name="application-name" content="Deadglaze Studios">
+  <meta name="apple-mobile-web-app-title" content="Deadglaze">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="author" href="/humans.txt">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/hockey-zombie-keyart-640.webp 640w, /assets/img/hockey-zombie-keyart-1024.webp 1024w" imagesizes="(min-width: 1100px) 540px, 92vw" fetchpriority="high">
+  <link rel="stylesheet" href="/assets/css/main.css?v=4d80b45a27">
+  <script src="/assets/js/main.js?v=aa7f4cd980" defer></script>
+
+  <meta property="og:site_name" content="Deadglaze Studios">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hockey Zombie Multiplayer — Hóquei com zumbis 1 contra 1 no PC">
+  <meta property="og:description" content="Hóquei no apocalipse zumbi: duelos online 1 contra 1 em que o disco é um zumbi saltador e uma horda toma conta do gelo. Em desenvolvimento para PC.">
+  <meta property="og:url" content="https://deadglazestudios.github.io/pt-br/games/hockey-zombie/">
+  <meta property="og:image" content="https://deadglazestudios.github.io/assets/og/og-hockey-zombie.jpg">
+  <meta property="og:image:secure_url" content="https://deadglazestudios.github.io/assets/og/og-hockey-zombie.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hockey Zombie Multiplayer by Deadglaze Studios — undead hockey player on a zombie-filled rink">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hockey Zombie Multiplayer — Hóquei com zumbis 1 contra 1 no PC">
+  <meta name="twitter:description" content="Hóquei no apocalipse zumbi: duelos online 1 contra 1 em que o disco é um zumbi saltador e uma horda toma conta do gelo. Em desenvolvimento para PC.">
+  <meta name="twitter:image" content="https://deadglazestudios.github.io/assets/og/og-hockey-zombie.jpg">
+  <meta name="twitter:image:alt" content="Hockey Zombie Multiplayer by Deadglaze Studios — undead hockey player on a zombie-filled rink">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://deadglazestudios.github.io/#organization","name":"Deadglaze Studios","alternateName":"Deadglaze","url":"https://deadglazestudios.github.io/","logo":{"@type":"ImageObject","@id":"https://deadglazestudios.github.io/#logo","url":"https://deadglazestudios.github.io/assets/brand/icon-512.png","width":512,"height":512,"caption":"Deadglaze Studios"},"image":{"@id":"https://deadglazestudios.github.io/#logo"},"description":"Deadglaze Studios is an independent game studio crafting brutal, physics-driven multiplayer action. Now developing Hockey Zombie Multiplayer for PC.","foundingDate":"2025","founder":{"@id":"https://deadglazestudios.github.io/#founder"},"knowsAbout":["Video game development","Multiplayer games","Unity","Game networking","Physics-based gameplay"]},{"@type":"Person","@id":"https://deadglazestudios.github.io/#founder","name":"MAKSSMART","url":"https://github.com/MAKSSMART","sameAs":["https://github.com/MAKSSMART"],"jobTitle":"Founder & lead developer","worksFor":{"@id":"https://deadglazestudios.github.io/#organization"}},{"@type":"WebSite","@id":"https://deadglazestudios.github.io/#website","url":"https://deadglazestudios.github.io/","name":"Deadglaze Studios","alternateName":"Deadglaze","publisher":{"@id":"https://deadglazestudios.github.io/#organization"},"inLanguage":["en","es","pt-BR","de","fr","it","pl","tr","uk","ru"]},{"@type":"VideoGame","@id":"https://deadglazestudios.github.io/games/hockey-zombie/#game","name":"Hockey Zombie Multiplayer","url":"https://deadglazestudios.github.io/pt-br/games/hockey-zombie/","description":"Hóquei no apocalipse zumbi: duelos online 1 contra 1 em que o disco é um zumbi saltador e uma horda toma conta do gelo. Em desenvolvimento para PC.","image":["https://deadglazestudios.github.io/assets/img/hockey-zombie-keyart-1024.jpg","https://deadglazestudios.github.io/assets/og/og-hockey-zombie.jpg"],"genre":["Sports","Action","Survival"],"gamePlatform":["PC"],"operatingSystem":"Windows","applicationCategory":"Game","playMode":"MultiPlayer","numberOfPlayers":{"@type":"QuantitativeValue","minValue":2,"maxValue":2},"author":{"@id":"https://deadglazestudios.github.io/#organization"},"publisher":{"@id":"https://deadglazestudios.github.io/#organization"},"creator":{"@id":"https://deadglazestudios.github.io/#founder"},"keywords":"zombie hockey, 1v1 PvP, multiplayer, sports action, survival, Unity"},{"@type":"WebPage","@id":"https://deadglazestudios.github.io/pt-br/games/hockey-zombie/#webpage","url":"https://deadglazestudios.github.io/pt-br/games/hockey-zombie/","name":"Hockey Zombie Multiplayer — Hóquei com zumbis 1 contra 1 no PC","description":"Hóquei no apocalipse zumbi: duelos online 1 contra 1 em que o disco é um zumbi saltador e uma horda toma conta do gelo. Em desenvolvimento para PC.","inLanguage":"pt-BR","isPartOf":{"@id":"https://deadglazestudios.github.io/#website"},"publisher":{"@id":"https://deadglazestudios.github.io/#organization"},"author":{"@id":"https://deadglazestudios.github.io/#founder"},"dateModified":"2026-12-26","primaryImageOfPage":{"@type":"ImageObject","url":"https://deadglazestudios.github.io/assets/og/og-hockey-zombie.jpg","width":1200,"height":630},"about":{"@id":"https://deadglazestudios.github.io/games/hockey-zombie/#game"},"mainEntity":{"@id":"https://deadglazestudios.github.io/games/hockey-zombie/#game"},"breadcrumb":{"@id":"https://deadglazestudios.github.io/pt-br/games/hockey-zombie/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://deadglazestudios.github.io/pt-br/games/hockey-zombie/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Deadglaze Studios","item":"https://deadglazestudios.github.io/pt-br/"},{"@type":"ListItem","position":2,"name":"Jogos","item":"https://deadglazestudios.github.io/pt-br/#games"},{"@type":"ListItem","position":3,"name":"Hockey Zombie Multiplayer","item":"https://deadglazestudios.github.io/pt-br/games/hockey-zombie/"}]}]}</script>
+</head>
+<body class="page-game theme-game">
+  <a class="skip-link" href="#main">Ir para o conteúdo</a>
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="/pt-br/" aria-label="Deadglaze Studios — Início">
+        <img class="brand-emblem" src="/assets/brand/deadglaze-emblem.svg" width="30" height="30" alt="">
+        <svg class="brand-word" viewBox="0 0 298 40" width="298" height="40" role="img" aria-label="Deadglaze" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M0 0H20L30 10V30L20 40H0ZM7.5 7.5V32.5H17L22.5 27V13L17 7.5Z M36 0H60V7.5H43.5V16.25H56V23.75H43.5V32.5H60V40H36Z M66 40L77 0H87L98 40H90.2L88.3 33H75.7L73.8 40ZM77.6 26H86.4L82 9.8Z M104 0H124L134 10V30L124 40H104ZM111.5 7.5V32.5H121L126.5 27V13L121 7.5Z M150 0H170V7.5H153L147.5 13V27L153 32.5H162.5V25H156V17.5H170V30L160 40H150L140 30V10Z M176 0H183.5V32.5H198V40H176Z M204 40L215 0H225L236 40H228.2L226.3 33H213.7L211.8 40ZM215.6 26H224.4L220 9.8Z M242 0H268V7.5L251.5 32.5H268V40H242V32.5L258.5 7.5H242Z M274 0H298V7.5H281.5V16.25H294V23.75H281.5V32.5H298V40H274Z"/></svg>
+        <span class="brand-sub">Studios</span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="/pt-br/#studio">Estúdio</a></li>
+          <li><a href="/pt-br/#games" aria-current="page">Jogos</a></li>
+          <li><a href="/pt-br/#technology">Tecnologia</a></li>
+          <li><a href="/pt-br/#contact">Contato</a></li>
+          <li><a href="/ZombieNotes/pt-br/">ZombieNotes</a></li>
+        </ul>
+      </nav>
+      <details class="lang-switch" data-lang-switch>
+        <summary aria-label="Idioma: Português (Brasil)">PT</summary>
+        <ul>
+          <li><a href="/games/hockey-zombie/" hreflang="en" lang="en" data-lang="en">English</a></li>
+          <li><a href="/es/games/hockey-zombie/" hreflang="es" lang="es" data-lang="es">Español</a></li>
+          <li><a href="/pt-br/games/hockey-zombie/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br" aria-current="true">Português (Brasil)</a></li>
+          <li><a href="/de/games/hockey-zombie/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li>
+          <li><a href="/fr/games/hockey-zombie/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li>
+          <li><a href="/it/games/hockey-zombie/" hreflang="it" lang="it" data-lang="it">Italiano</a></li>
+          <li><a href="/pl/games/hockey-zombie/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li>
+          <li><a href="/tr/games/hockey-zombie/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li>
+          <li><a href="/uk/games/hockey-zombie/" hreflang="uk" lang="uk" data-lang="uk">Українська</a></li>
+          <li><a href="/ru/games/hockey-zombie/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li>
+        </ul>
+      </details>
+      <div class="theme-switch" data-theme-switch>
+        <button class="theme-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu" title="Aparência">
+          <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="visually-hidden">Aparência</span>
+        </button>
+        <div class="theme-menu" id="theme-menu" role="menu" aria-label="Aparência" hidden>
+          <button type="button" role="menuitemradio" aria-checked="false" data-theme-set="auto"><svg class="theme-opt-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path fill="currentColor" stroke="none" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg><span>Automática</span><svg class="theme-opt-check" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-theme-set="light"><svg class="theme-opt-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span>Clara</span><svg class="theme-opt-check" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-theme-set="dark"><svg class="theme-opt-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Escura</span><svg class="theme-opt-check" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        </div>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-label-open="Menu" data-label-close="Fechar">
+        <span class="nav-toggle-bars" aria-hidden="true"></span><span class="visually-hidden">Menu</span>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+
+    <nav class="breadcrumb container" aria-label="Trilha de navegação">
+      <ol>
+        <li><a href="/pt-br/">Deadglaze Studios</a></li>
+        <li><a href="/pt-br/#games">Jogos</a></li>
+        <li><span aria-current="page">Hockey Zombie Multiplayer</span></li>
+      </ol>
+    </nav>
+
+    <section class="game-hero" aria-labelledby="game-title">
+      <div class="game-hero-bg" aria-hidden="true" style="background-image:url('/assets/img/hockey-zombie-keyart-640.webp')"></div>
+      <div class="container game-hero-grid">
+        <div class="game-hero-copy">
+          <p class="kicker">Um jogo da Deadglaze Studios</p>
+          <h1 id="game-title" class="h-display game-h1">Hockey Zombie Multiplayer</h1>
+          <p class="game-tagline">Hóquei. Zumbis. Sem regras.</p>
+          <ul class="tags">
+            <li class="tag tag-live">Em desenvolvimento</li>
+            <li class="tag">PC (Windows)</li>
+            <li class="tag">1 contra 1 online</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" href="#gameplay">Ver a jogabilidade<svg class="btn-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-ghost" href="/pt-br/#contact">Acompanhar o desenvolvimento</a>
+          </div>
+        </div>
+        <figure class="game-hero-art">
+          <picture>
+            <source type="image/webp" srcset="/assets/img/hockey-zombie-keyart-640.webp 640w, /assets/img/hockey-zombie-keyart-1024.webp 1024w" sizes="(min-width: 1100px) 540px, 92vw">
+            <img class="game-img" src="/assets/img/hockey-zombie-keyart-1024.jpg" width="1024" height="1024" alt="Arte principal de Hockey Zombie Multiplayer: um jogador de hóquei morto-vivo com armadura brilhante patina por uma arena cheia de zumbis" fetchpriority="high" decoding="async">
+          </picture>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section pitch" aria-labelledby="pitch-title">
+      <div class="container pitch-grid">
+        <div class="reveal">
+          <p class="kicker">A ideia</p>
+          <h2 id="pitch-title" class="h-display h-md">E se o hóquei sobrevivesse ao apocalipse?</h2>
+          <p class="manifesto">Hockey Zombie Multiplayer é um jogo competitivo de ação esportiva em que dois jogadores se enfrentam em uma arena congelada tomada pelos mortos. O disco são os zumbis saltadores: pegue-os com o taco, atravesse a horda com eles e mande para o gol enquanto seus companheiros controlados por IA limpam o gelo.</p>
+        </div>
+        <dl class="facts facts-stack reveal">
+          <div><dt>Gênero</dt><dd>Ação esportiva · Sobrevivência</dd></div>
+          <div><dt>Modo</dt><dd>1 contra 1 online</dd></div>
+          <div><dt>Partida</dt><dd>3 períodos</dd></div>
+          <div><dt>Plataforma</dt><dd>PC (Windows)</dd></div>
+          <div><dt>Status</dt><dd>Em desenvolvimento</dd></div>
+          <div><dt>Desenvolvedora</dt><dd>Deadglaze Studios</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section gameplay" id="gameplay" aria-labelledby="gameplay-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">Jogabilidade</p>
+          <h2 id="gameplay-title" class="h-display h-md">Seis motivos por que isto não é hóquei comum</h2>
+        </header>
+        <ul class="feature-grid">
+          <li class="feature reveal" style="--i:0">
+            <svg class="feature-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3l9 14h5M19 3l-9 14H5"/><circle cx="12" cy="20.5" r="1.2"/></svg>
+            <h3>Duelos 1 contra 1 em tempo real</h3>
+            <p>Enfrente online um adversário de verdade por três períodos. O servidor autoritativo mantém cada pancada e cada gol honestos.</p>
+          </li>
+          <li class="feature reveal" style="--i:1">
+            <svg class="feature-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="14.5" cy="12" r="6.5"/><path d="M12.5 11h.01M16.5 11h.01M12.5 14.5h4M1.5 9h4M1 12h4.5M1.5 15h4"/></svg>
+            <h3>O disco é o zumbi</h3>
+            <p>Esqueça a borracha. Pegue zumbis saltadores com o taco e mande-os aos berros para o gol adversário.</p>
+          </li>
+          <li class="feature reveal" style="--i:2">
+            <svg class="feature-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="8.5" r="2.5"/><circle cx="12" cy="6.5" r="2.5"/><circle cx="18" cy="8.5" r="2.5"/><path d="M1.5 20c0-3 2-5.5 4.5-5.5S10.5 17 10.5 20M7.5 20c0-4.2 2-7 4.5-7s4.5 2.8 4.5 7M13.5 20c0-3 2-5.5 4.5-5.5s4.5 2.5 4.5 5.5"/></svg>
+            <h3>Uma horda no gelo</h3>
+            <p>Até cinquenta mortos fecham as linhas de passe e cercam o gol. Abra caminho a golpes de taco.</p>
+          </li>
+          <li class="feature reveal" style="--i:0">
+            <svg class="feature-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="8" width="15" height="11.5" rx="2"/><path d="M12 4.5V8M9 13h.01M15 13h.01M9 16.2h6M2 12.5v3M22 12.5v3"/><circle cx="12" cy="3.5" r="1"/></svg>
+            <h3>Bots e companheiros</h3>
+            <p>Jogadores de hóquei com IA lutam ao seu lado. A partir do segundo período, chame um companheiro e mande proteger, atacar ou resgatar.</p>
+          </li>
+          <li class="feature reveal" style="--i:1">
+            <svg class="feature-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3l2.8 2.8M15.9 15.9l2.8 2.8M5.3 18.7l2.8-2.8M15.9 8.1l2.8-2.8"/><circle cx="12" cy="12" r="2.2"/></svg>
+            <h3>Pancadas de verdade</h3>
+            <p>Atordoe o rival e ele sai voando como um ragdoll. Sem fôlego, você desliza pelo gelo sem controle.</p>
+          </li>
+          <li class="feature reveal" style="--i:2">
+            <svg class="feature-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7"/></svg>
+            <h3>Provocação ao vivo</h3>
+            <p>Chat de voz com botão para falar. O adversário vai ouvir exatamente o que você achou do último gol dele.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section flow" aria-labelledby="flow-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">Como é a partida</p>
+          <h2 id="flow-title" class="h-display h-md">Do lobby à vitória</h2>
+        </header>
+        <ol class="flow-steps">
+          <li class="reveal" style="--i:0">
+            <span class="flow-num" aria-hidden="true">1</span>
+            <h3>Encontre uma partida</h3>
+            <p>Um clique: entre em um lobby aberto ou crie o seu pelo Unity Relay.</p>
+          </li>
+          <li class="reveal" style="--i:1">
+            <span class="flow-num" aria-hidden="true">2</span>
+            <h3>Sobreviva a três períodos</h3>
+            <p>Faça gols com discos zumbis, supere o rival e aguente a horda. O gelo é limpo entre os períodos.</p>
+          </li>
+          <li class="reveal" style="--i:2">
+            <span class="flow-num" aria-hidden="true">3</span>
+            <h3>Conquiste a arena</h3>
+            <p>Quem tiver mais gols depois do terceiro período vence e ganha o direito de se gabar.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section roadmap" id="devlog" aria-labelledby="roadmap-title">
+      <div class="container split-grid">
+        <header class="section-head reveal">
+          <p class="kicker">Diário de desenvolvimento</p>
+          <h2 id="roadmap-title" class="h-display h-md">Caminho até o lançamento</h2>
+        </header>
+        <ol class="timeline">
+          <li class="tl-item tl-done reveal">
+            <span class="tl-marker" aria-hidden="true"></span>
+            <div class="tl-meta"><span class="tl-date">Ago–dez 2025</span><span class="tl-state">Pronto</span></div>
+            <h3>Primeira versão jogável</h3>
+            <p>O hóquei no gelo encontra os mortos: movimento, combate com taco e IA dos zumbis na Unity.</p>
+          </li>
+          <li class="tl-item tl-done reveal">
+            <span class="tl-marker" aria-hidden="true"></span>
+            <div class="tl-meta"><span class="tl-date">Abr 2026</span><span class="tl-state">Pronto</span></div>
+            <h3>Partida completa</h3>
+            <p>Partidas de três períodos, placar e bots de hóquei que enfrentam zumbis e buscam o gol.</p>
+          </li>
+          <li class="tl-item tl-done reveal">
+            <span class="tl-marker" aria-hidden="true"></span>
+            <div class="tl-meta"><span class="tl-date">Jun 2026</span><span class="tl-state">Pronto</span></div>
+            <h3>Personalização</h3>
+            <p>Visuais, tacos e uma moeda do jogo salvos no seu perfil.</p>
+          </li>
+          <li class="tl-item tl-done reveal">
+            <span class="tl-marker" aria-hidden="true"></span>
+            <div class="tl-meta"><span class="tl-date">Ago–set 2026</span><span class="tl-state">Pronto</span></div>
+            <h3>Disco vivo</h3>
+            <p>Zumbis-disco refeitos com novas animações, medidor de força do chute e sons.</p>
+          </li>
+          <li class="tl-item tl-done reveal">
+            <span class="tl-marker" aria-hidden="true"></span>
+            <div class="tl-meta"><span class="tl-date">Out 2026</span><span class="tl-state">Pronto</span></div>
+            <h3>Novo código de rede</h3>
+            <p>Unity Lobby e Relay com transporte próprio para o PurrNet, verificados em partidas online completas.</p>
+          </li>
+          <li class="tl-item tl-done reveal">
+            <span class="tl-marker" aria-hidden="true"></span>
+            <div class="tl-meta"><span class="tl-date">Nov 2026</span><span class="tl-state">Pronto</span></div>
+            <h3>Atualização de impacto</h3>
+            <p>Atordoamento com ragdolls, deslize por cansaço, chat de voz e a base dos companheiros.</p>
+          </li>
+          <li class="tl-item tl-current reveal">
+            <span class="tl-marker" aria-hidden="true"></span>
+            <div class="tl-meta"><span class="tl-date">Dez 2026 — agora</span><span class="tl-state">Em andamento</span></div>
+            <h3>Zumbis remasterizados</h3>
+            <p>Um novo processo de animação de zumbis do Blender para a Unity e um minijogo com a máquina de alisar gelo entre os períodos.</p>
+          </li>
+          <li class="tl-item tl-next reveal">
+            <span class="tl-marker" aria-hidden="true"></span>
+            <div class="tl-meta"><span class="tl-date">Depois</span><span class="tl-state">Planejado</span></div>
+            <h3>Polimento e proteção</h3>
+            <p>Comemorações de gol, som completo, antitrapaça no servidor e compensação de lag.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section specs" aria-labelledby="specs-title">
+      <div class="container split-grid">
+        <header class="section-head reveal">
+          <p class="kicker">Ficha técnica</p>
+          <h2 id="specs-title" class="h-display h-md">Por baixo do capô</h2>
+        </header>
+        <table class="spec-table reveal">
+          <tbody>
+            <tr><th scope="row">Motor</th><td>Unity 6 (URP)</td></tr>
+            <tr><th scope="row">Código de rede</th><td>PurrNet, servidor autoritativo</td></tr>
+            <tr><th scope="row">Serviços online</th><td>Unity Lobby, Relay e Authentication</td></tr>
+            <tr><th scope="row">Física</th><td>Ragdolls e colisões PhysX</td></tr>
+            <tr><th scope="row">Jogadores</th><td>2 (1 contra 1) + bots com IA</td></tr>
+            <tr><th scope="row">Zumbis</th><td>Até 50 no gelo</td></tr>
+            <tr><th scope="row">Plataforma</th><td>PC (Windows)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section questions" id="questions" aria-labelledby="questions-title">
+      <div class="container split-grid">
+        <header class="section-head reveal">
+          <p class="kicker">Perguntas</p>
+          <h2 id="questions-title" class="h-display h-md">Perguntas e respostas</h2>
+        </header>
+        <div class="qa-list">
+          <div class="qa reveal">
+            <h3>O que é Hockey Zombie Multiplayer?</h3>
+            <p>É um jogo online de ação esportiva 1 contra 1 da Deadglaze Studios. Dois jogadores se enfrentam em uma arena congelada cheia de mortos e marcam mandando zumbis saltadores para o gol no lugar do disco.</p>
+          </div>
+          <div class="qa reveal">
+            <h3>Quando o jogo sai?</h3>
+            <p>Ainda não há data de lançamento. O jogo está em desenvolvimento, e o diário desta página mostra o que já está pronto e o que vem depois.</p>
+          </div>
+          <div class="qa reveal">
+            <h3>Já dá para jogar?</h3>
+            <p>Ainda não. As novidades sobre os testes vão aparecer aqui. Para pedir uma vaga, escreva para o fundador no GitHub.</p>
+          </div>
+          <div class="qa reveal">
+            <h3>Em que plataformas vai rodar?</h3>
+            <p>No PC com Windows. Não anunciamos nenhuma outra plataforma.</p>
+          </div>
+          <div class="qa reveal">
+            <h3>Quantas pessoas jogam em uma partida?</h3>
+            <p>Duas, uma contra a outra. Elas patinam com companheiros controlados por IA, e o gelo pode ter até cinquenta zumbis.</p>
+          </div>
+          <div class="qa reveal">
+            <h3>Preciso de um servidor próprio ou de abrir portas?</h3>
+            <p>Não. Você entra em um lobby aberto ou cria o seu, e o Unity Relay conecta os dois jogadores sem abrir portas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-band" aria-labelledby="cta-title">
+      <div class="container cta-inner reveal">
+        <h2 id="cta-title" class="h-display h-md">Quer jogar antes?</h2>
+        <p class="section-intro">Vamos divulgar testes e novidades conforme o jogo toma forma. Acompanhe a Deadglaze Studios para saber primeiro.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/pt-br/#contact">Falar com o estúdio<svg class="btn-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="/pt-br/">Voltar ao estúdio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-lg" href="/pt-br/" aria-label="Deadglaze Studios — Início">
+          <img class="brand-emblem" src="/assets/brand/deadglaze-emblem.svg" width="44" height="44" alt="" loading="lazy">
+          <svg class="brand-word" viewBox="0 0 298 40" width="298" height="40" role="img" aria-label="Deadglaze" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M0 0H20L30 10V30L20 40H0ZM7.5 7.5V32.5H17L22.5 27V13L17 7.5Z M36 0H60V7.5H43.5V16.25H56V23.75H43.5V32.5H60V40H36Z M66 40L77 0H87L98 40H90.2L88.3 33H75.7L73.8 40ZM77.6 26H86.4L82 9.8Z M104 0H124L134 10V30L124 40H104ZM111.5 7.5V32.5H121L126.5 27V13L121 7.5Z M150 0H170V7.5H153L147.5 13V27L153 32.5H162.5V25H156V17.5H170V30L160 40H150L140 30V10Z M176 0H183.5V32.5H198V40H176Z M204 40L215 0H225L236 40H228.2L226.3 33H213.7L211.8 40ZM215.6 26H224.4L220 9.8Z M242 0H268V7.5L251.5 32.5H268V40H242V32.5L258.5 7.5H242Z M274 0H298V7.5H281.5V16.25H294V23.75H281.5V32.5H298V40H274Z"/></svg>
+          <span class="brand-sub">Studios</span>
+        </a>
+        <p>Estúdio independente que faz ação multiplayer brutal baseada em física.</p>
+      </div>
+      <nav class="footer-col" aria-label="Estúdio">
+        <h2>Estúdio</h2>
+        <ul>
+          <li><a href="/pt-br/#studio">Estúdio</a></li>
+          <li><a href="/pt-br/#technology">Tecnologia</a></li>
+          <li><a href="/pt-br/#contact">Contato</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Jogos">
+        <h2>Jogos</h2>
+        <ul>
+          <li><a href="/pt-br/games/hockey-zombie/">Hockey Zombie Multiplayer</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="ZombieNotes">
+        <h2>ZombieNotes</h2>
+        <ul>
+          <li><a href="/ZombieNotes/pt-br/">Abrir a biblioteca</a></li>
+          <li><a href="/ZombieNotes/pt-br/guides/types-of-zombies.html">Tipos de zumbis</a></li>
+          <li><a href="/ZombieNotes/pt-br/guides/are-zombies-real.html">Zumbis existem?</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Legal">
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/pt-br/privacy.html">Privacidade e aviso legal</a></li>
+          <li><a href="/humans.txt">humans.txt</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Deadglaze Studios. Todos os direitos reservados. <span class="footer-note">Todas as marcas pertencem aos seus respectivos donos.</span></p>
+      <nav class="lang-list" aria-label="Idioma">
+        <ul>
+          <li><a href="/games/hockey-zombie/" hreflang="en" lang="en" data-lang="en">English</a></li>
+          <li><a href="/es/games/hockey-zombie/" hreflang="es" lang="es" data-lang="es">Español</a></li>
+          <li><a href="/pt-br/games/hockey-zombie/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br" aria-current="true">Português (Brasil)</a></li>
+          <li><a href="/de/games/hockey-zombie/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li>
+          <li><a href="/fr/games/hockey-zombie/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li>
+          <li><a href="/it/games/hockey-zombie/" hreflang="it" lang="it" data-lang="it">Italiano</a></li>
+          <li><a href="/pl/games/hockey-zombie/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li>
+          <li><a href="/tr/games/hockey-zombie/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li>
+          <li><a href="/uk/games/hockey-zombie/" hreflang="uk" lang="uk" data-lang="uk">Українська</a></li>
+          <li><a href="/ru/games/hockey-zombie/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

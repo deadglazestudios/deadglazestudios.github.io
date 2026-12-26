@@ -53,6 +53,13 @@ export default {
   zombieNotes: {
     nav: 'ZombieNotes',
     cta: 'ZombieNotes: Zombie Library',
+    kicker: '04 — ZombieNotes',
+    title: 'Know your<br>zombie',
+    text:
+      'ZombieNotes is our free encyclopedia of zombie types. Each entry explains where a zombie comes from, how it spreads, where it is weak and how people survive it.',
+    all: 'Open the library',
+    types: 'Types of zombies',
+    real: 'Are zombies real?',
   },
   studio: {
     kicker: '01 — The studio',
@@ -104,7 +111,7 @@ export default {
     ],
   },
   contact: {
-    kicker: '04 — Contact',
+    kicker: '05 — Contact',
     title: 'Talk to the studio',
     text:
       'Press, partnerships and playtest requests are welcome. Our official channels are opening soon — until then, reach the founder directly on GitHub.',
@@ -175,20 +182,30 @@ export default {
       ['Zombies', 'Up to 50 on the ice'],
       ['Platform', 'PC (Windows)'],
     ],
+    faqKicker: 'Questions',
+    faqTitle: 'Questions and answers',
+    faq: [
+      ['What is Hockey Zombie Multiplayer?', 'It is a 1v1 online sports action game by Deadglaze Studios. Two players meet on a frozen arena full of the undead and score by putting jumper zombies in the net instead of a puck.'],
+      ['When does it come out?', 'There is no release date yet. The game is in development, and the devlog on this page shows what is done and what comes next.'],
+      ['Can I play it now?', 'Not yet. We will share news about playtests here. To ask about one, message the founder on GitHub.'],
+      ['What can I play it on?', 'A PC with Windows. We have not announced any other platforms.'],
+      ['How many people play in a match?', 'Two, one against one. AI teammates skate with them, and up to fifty zombies share the ice.'],
+      ['Do I need my own server or open ports?', 'No. You join an open lobby or host your own, and Unity Relay connects both players without port forwarding.'],
+    ],
     ctaTitle: 'Want in early?',
     ctaText: 'We will share playtests and news as the game takes shape. Follow Deadglaze Studios to hear first.',
     ctaButton: 'Contact the studio',
   },
   privacy: {
     title: 'Privacy & legal',
-    updated: 'Last updated: 5 December 2026',
+    updated: 'Last updated: 26 December 2026',
     sections: [
       ['Who we are', ['This website is operated by Deadglaze Studios, an independent game developer, and is hosted on GitHub Pages.']],
       [
         'This website',
         [
           'No accounts, no forms, no ads. We do not use analytics, advertising or tracking cookies.',
-          'Your browser’s local storage remembers only your language choice and dismissed notices. You can clear it at any time in your browser settings.',
+          'Your browser’s local storage remembers only your language, your light or dark theme, and dismissed notices. You can clear it at any time in your browser settings.',
           'Fonts and images are served from this site. Our host, GitHub, may process technical data such as IP addresses to deliver and protect the site — see the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">GitHub Privacy Statement</a>.',
         ],
       ],

@@ -95,27 +95,42 @@
   }
 
   /* ---------- Remember language choice, suggest the visitor's language ---------- */
-  const pageLang = (doc.getAttribute('lang') || 'en').slice(0, 2);
-  document.querySelectorAll('.lang-switch a[data-lang]').forEach((a) => {
+  const langBox = document.querySelector('[data-lang-switch]');
+  if (langBox) {
+    document.addEventListener('click', (e) => { if (langBox.open && !langBox.contains(e.target)) langBox.open = false; });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && langBox.open) { langBox.open = false; langBox.querySelector('summary').focus(); }
+    });
+  }
+  const pageLang = (doc.getAttribute('lang') || 'en').toLowerCase();
+  document.querySelectorAll('a[data-lang]').forEach((a) => {
     a.addEventListener('click', () => store.set('dg_lang', a.dataset.lang));
   });
   const HINT = {
     en: { text: 'This page is available in English.', go: 'Switch', close: 'Close' },
+    es: { text: 'Esta página está en español.', go: 'Cambiar', close: 'Cerrar' },
+    'pt-br': { text: 'Esta página está em português.', go: 'Mudar', close: 'Fechar' },
+    de: { text: 'Diese Seite gibt es auf Deutsch.', go: 'Wechseln', close: 'Schließen' },
+    fr: { text: 'Cette page existe en français.', go: 'Changer', close: 'Fermer' },
+    it: { text: 'Questa pagina è in italiano.', go: 'Cambia', close: 'Chiudi' },
+    pl: { text: 'Ta strona jest po polsku.', go: 'Przejdź', close: 'Zamknij' },
+    tr: { text: 'Bu sayfanın Türkçesi var.', go: 'Geç', close: 'Kapat' },
     ru: { text: 'Эта страница есть на русском.', go: 'Перейти', close: 'Закрыть' },
     uk: { text: 'Ця сторінка є українською.', go: 'Перейти', close: 'Закрити' },
   };
   const preferred = (() => {
     const chosen = store.get('dg_lang');
-    if (chosen) return chosen;
+    if (HINT[chosen]) return chosen;
     for (const l of navigator.languages || [navigator.language || 'en']) {
       const c = String(l).slice(0, 2).toLowerCase();
-      if (c === 'ru' || c === 'uk' || c === 'en') return c;
+      if (c === 'pt') return 'pt-br';
+      if (HINT[c]) return c;
       if (c === 'be' || c === 'kk') return 'ru';
     }
     return 'en';
   })();
   if (preferred !== pageLang && !store.get('dg_lang') && !store.get('dg_hint_closed')) {
-    const target = document.querySelector(`.lang-switch a[data-lang="${preferred}"]`);
+    const target = document.querySelector(`a[data-lang="${preferred}"]`);
     const h = HINT[preferred];
     if (target && h) {
       const box = document.createElement('div');

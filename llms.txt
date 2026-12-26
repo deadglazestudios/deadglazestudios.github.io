@@ -1,0 +1,68 @@
+# Deadglaze Studios
+
+> Deadglaze Studios is an independent game studio crafting brutal, physics-driven multiplayer action. Now developing Hockey Zombie Multiplayer for PC.
+
+Deadglaze Studios is an independent game studio founded in 2025 by MAKSSMART. It is making one game, Hockey Zombie Multiplayer, and runs ZombieNotes, a free encyclopedia of zombie types.
+
+## Game
+
+- [Hockey Zombie Multiplayer](https://deadglazestudios.github.io/games/hockey-zombie/): Hockey meets the zombie apocalypse: 1v1 online duels where jumper zombies are the puck and a horde floods the ice. In development for PC by Deadglaze Studios.
+
+- Genre: Sports action · Survival
+- Mode: 1v1 online PvP
+- Match: 3 periods
+- Platform: PC (Windows)
+- Status: In development
+- Developer: Deadglaze Studios
+
+### What is Hockey Zombie Multiplayer?
+
+It is a 1v1 online sports action game by Deadglaze Studios. Two players meet on a frozen arena full of the undead and score by putting jumper zombies in the net instead of a puck.
+
+### When does it come out?
+
+There is no release date yet. The game is in development, and the devlog on the game page shows what is done and what comes next.
+
+### Can I play it now?
+
+Not yet. We will share news about playtests on the game page. To ask about one, message the founder on GitHub.
+
+### What can I play it on?
+
+A PC with Windows. We have not announced any other platforms.
+
+### How many people play in a match?
+
+Two, one against one. AI teammates skate with them, and up to fifty zombies share the ice.
+
+### Do I need my own server or open ports?
+
+No. You join an open lobby or host your own, and Unity Relay connects both players without port forwarding.
+
+## ZombieNotes
+
+- [ZombieNotes](https://deadglazestudios.github.io/ZombieNotes/): ZombieNotes is our free encyclopedia of zombie types. Each entry explains where a zombie comes from, how it spreads, where it is weak and how people survive it.
+- [Cordyceps Infected](https://deadglazestudios.github.io/ZombieNotes/zombies/cordyceps-infected.html): People steered by a parasitic fungus. Infection, three stages, weaknesses and how to survive.
+- [Feeding Dead](https://deadglazestudios.github.io/ZombieNotes/zombies/feeding-dead.html): The dead that grow by eating their own kind. Three stages, feeding rules, the morph and how to survive.
+- [Drain Hosts](https://deadglazestudios.github.io/ZombieNotes/zombies/drain-hosts.html): A worm plugs into the base of the skull and walks the body through the sewers. Three forms, how it hunts, and how to survive.
+- [Radiation Walkers](https://deadglazestudios.github.io/ZombieNotes/zombies/radiation-walkers.html): A lethal dose burns out the blood and then the mind. Stages, how it passes on, and how to survive.
+- [Types of zombies](https://deadglazestudios.github.io/ZombieNotes/guides/types-of-zombies.html): Vodou, undead, infected, fungal, parasite, radiation, magic and mutated zombies compared.
+- [Are zombies real?](https://deadglazestudios.github.io/ZombieNotes/guides/are-zombies-real.html): The dead don’t walk, but some real parasites do steer their hosts. What science says.
+
+## Languages
+
+- English: [studio](https://deadglazestudios.github.io/), [ZombieNotes](https://deadglazestudios.github.io/ZombieNotes/)
+- Español: [studio](https://deadglazestudios.github.io/es/), [ZombieNotes](https://deadglazestudios.github.io/ZombieNotes/es/)
+- Português (Brasil): [studio](https://deadglazestudios.github.io/pt-br/), [ZombieNotes](https://deadglazestudios.github.io/ZombieNotes/pt-br/)
+- Deutsch: [studio](https://deadglazestudios.github.io/de/), [ZombieNotes](https://deadglazestudios.github.io/ZombieNotes/de/)
+- Français: [studio](https://deadglazestudios.github.io/fr/), [ZombieNotes](https://deadglazestudios.github.io/ZombieNotes/fr/)
+- Italiano: [studio](https://deadglazestudios.github.io/it/), [ZombieNotes](https://deadglazestudios.github.io/ZombieNotes/it/)
+- Polski: [studio](https://deadglazestudios.github.io/pl/), [ZombieNotes](https://deadglazestudios.github.io/ZombieNotes/pl/)
+- Türkçe: [studio](https://deadglazestudios.github.io/tr/), [ZombieNotes](https://deadglazestudios.github.io/ZombieNotes/tr/)
+- Українська: [studio](https://deadglazestudios.github.io/uk/), [ZombieNotes](https://deadglazestudios.github.io/ZombieNotes/uk/)
+- Русский: [studio](https://deadglazestudios.github.io/ru/), [ZombieNotes](https://deadglazestudios.github.io/ZombieNotes/ru/)
+
+## More
+
+- [Privacy and legal](https://deadglazestudios.github.io/privacy.html)
+- [All pages](https://deadglazestudios.github.io/sitemap.txt)

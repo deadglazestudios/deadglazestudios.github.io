@@ -4,104 +4,552 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://deadglazestudios.github.io/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/"/>
     <image:image><image:loc>https://deadglazestudios.github.io/assets/og/og-studio.jpg</image:loc></image:image>
     <image:image><image:loc>https://deadglazestudios.github.io/assets/img/hockey-zombie-keyart-1024.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://deadglazestudios.github.io/ru/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://deadglazestudios.github.io/es/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/"/>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/og/og-studio.jpg</image:loc></image:image>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/img/hockey-zombie-keyart-1024.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://deadglazestudios.github.io/pt-br/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/"/>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/og/og-studio.jpg</image:loc></image:image>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/img/hockey-zombie-keyart-1024.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://deadglazestudios.github.io/de/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/"/>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/og/og-studio.jpg</image:loc></image:image>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/img/hockey-zombie-keyart-1024.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://deadglazestudios.github.io/fr/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/"/>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/og/og-studio.jpg</image:loc></image:image>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/img/hockey-zombie-keyart-1024.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://deadglazestudios.github.io/it/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/"/>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/og/og-studio.jpg</image:loc></image:image>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/img/hockey-zombie-keyart-1024.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://deadglazestudios.github.io/pl/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/"/>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/og/og-studio.jpg</image:loc></image:image>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/img/hockey-zombie-keyart-1024.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://deadglazestudios.github.io/tr/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/"/>
     <image:image><image:loc>https://deadglazestudios.github.io/assets/og/og-studio.jpg</image:loc></image:image>
     <image:image><image:loc>https://deadglazestudios.github.io/assets/img/hockey-zombie-keyart-1024.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://deadglazestudios.github.io/uk/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/"/>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/og/og-studio.jpg</image:loc></image:image>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/img/hockey-zombie-keyart-1024.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://deadglazestudios.github.io/ru/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/"/>
     <image:image><image:loc>https://deadglazestudios.github.io/assets/og/og-studio.jpg</image:loc></image:image>
     <image:image><image:loc>https://deadglazestudios.github.io/assets/img/hockey-zombie-keyart-1024.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://deadglazestudios.github.io/games/hockey-zombie/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/games/hockey-zombie/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/games/hockey-zombie/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/games/hockey-zombie/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/games/hockey-zombie/"/>
     <image:image><image:loc>https://deadglazestudios.github.io/assets/img/hockey-zombie-keyart-1024.jpg</image:loc></image:image>
     <image:image><image:loc>https://deadglazestudios.github.io/assets/og/og-hockey-zombie.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://deadglazestudios.github.io/ru/games/hockey-zombie/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://deadglazestudios.github.io/es/games/hockey-zombie/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/games/hockey-zombie/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/games/hockey-zombie/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/games/hockey-zombie/"/>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/img/hockey-zombie-keyart-1024.jpg</image:loc></image:image>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/og/og-hockey-zombie.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://deadglazestudios.github.io/pt-br/games/hockey-zombie/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/games/hockey-zombie/"/>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/img/hockey-zombie-keyart-1024.jpg</image:loc></image:image>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/og/og-hockey-zombie.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://deadglazestudios.github.io/de/games/hockey-zombie/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/games/hockey-zombie/"/>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/img/hockey-zombie-keyart-1024.jpg</image:loc></image:image>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/og/og-hockey-zombie.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://deadglazestudios.github.io/fr/games/hockey-zombie/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/games/hockey-zombie/"/>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/img/hockey-zombie-keyart-1024.jpg</image:loc></image:image>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/og/og-hockey-zombie.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://deadglazestudios.github.io/it/games/hockey-zombie/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/games/hockey-zombie/"/>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/img/hockey-zombie-keyart-1024.jpg</image:loc></image:image>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/og/og-hockey-zombie.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://deadglazestudios.github.io/pl/games/hockey-zombie/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/games/hockey-zombie/"/>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/img/hockey-zombie-keyart-1024.jpg</image:loc></image:image>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/og/og-hockey-zombie.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://deadglazestudios.github.io/tr/games/hockey-zombie/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/games/hockey-zombie/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/games/hockey-zombie/"/>
     <image:image><image:loc>https://deadglazestudios.github.io/assets/img/hockey-zombie-keyart-1024.jpg</image:loc></image:image>
     <image:image><image:loc>https://deadglazestudios.github.io/assets/og/og-hockey-zombie.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://deadglazestudios.github.io/uk/games/hockey-zombie/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/games/hockey-zombie/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/games/hockey-zombie/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/games/hockey-zombie/"/>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/img/hockey-zombie-keyart-1024.jpg</image:loc></image:image>
+    <image:image><image:loc>https://deadglazestudios.github.io/assets/og/og-hockey-zombie.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://deadglazestudios.github.io/ru/games/hockey-zombie/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/games/hockey-zombie/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/games/hockey-zombie/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/games/hockey-zombie/"/>
     <image:image><image:loc>https://deadglazestudios.github.io/assets/img/hockey-zombie-keyart-1024.jpg</image:loc></image:image>
     <image:image><image:loc>https://deadglazestudios.github.io/assets/og/og-hockey-zombie.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://deadglazestudios.github.io/privacy.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/privacy.html"/>
   </url>
   <url>
-    <loc>https://deadglazestudios.github.io/ru/privacy.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://deadglazestudios.github.io/es/privacy.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://deadglazestudios.github.io/pt-br/privacy.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://deadglazestudios.github.io/de/privacy.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://deadglazestudios.github.io/fr/privacy.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://deadglazestudios.github.io/it/privacy.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://deadglazestudios.github.io/pl/privacy.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://deadglazestudios.github.io/tr/privacy.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/privacy.html"/>
   </url>
   <url>
     <loc>https://deadglazestudios.github.io/uk/privacy.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/privacy.html"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://deadglazestudios.github.io/ru/privacy.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/pt-br/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/fr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/it/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/pl/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/tr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/uk/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ru/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/privacy.html"/>
   </url>
 </urlset>

@@ -7,7 +7,7 @@
   Hockey Zombie Multiplayer — https://deadglazestudios.github.io/games/hockey-zombie/
 
 /* SITE */
-  Last update: 2026-12-05
-  Languages: English, Русский, Українська
+  Last update: 2026-12-26
+  Languages: English, Español, Português (Brasil), Deutsch, Français, Italiano, Polski, Türkçe, Українська, Русский
   Standards: HTML5, CSS3, schema.org JSON-LD
   Software: hand-written static site, Node.js build script

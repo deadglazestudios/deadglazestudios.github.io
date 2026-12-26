@@ -1,26 +1,25 @@
 // Static site generator for deadglaze studios (served by GitHub Pages).
 // Usage: node _src/build.mjs
 // Edit texts in _src/content/*.mjs, then rebuild. Generated HTML is committed.
+// Run _src/build-notes.mjs first when ZombieNotes changed: this script links to its pages.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import en from './content/en.mjs';
-import ru from './content/ru.mjs';
-import uk from './content/uk.mjs';
+import { LANGS as LANG_LIST, BASE } from './langs.mjs';
 import { wordmarkSvg, emblemFile, faviconFile, lockupFile } from './brand.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 // ---------------------------------------------------------------------------
-// Site configuration. To move to a custom domain, change BASE, add a CNAME
-// file with the domain, rebuild and update the Search Console property.
+// Site configuration. To move to a custom domain, change BASE in _src/langs.mjs, add
+// a CNAME file with the domain, rebuild and update the Search Console property.
 // ---------------------------------------------------------------------------
 const SITE = {
   name: 'Deadglaze Studios',
   shortName: 'Deadglaze',
-  base: 'https://deadglazestudios.github.io',
-  updated: '2026-12-05',
+  base: BASE,
+  updated: '2026-12-26',
   foundingDate: '2025',
   founder: { name: 'MAKSSMART', url: 'https://github.com/MAKSSMART' },
   contactUrl: 'https://github.com/MAKSSMART',
@@ -41,12 +40,12 @@ const GAME = {
   },
 };
 
-const LANGS = [
-  { code: 'en', hreflang: 'en', prefix: '', t: en },
-  { code: 'ru', hreflang: 'ru', prefix: '/ru', t: ru },
-  { code: 'uk', hreflang: 'uk', prefix: '/uk', t: uk },
-];
+// One content file per language: _src/content/<code>.mjs. The list itself is in _src/langs.mjs.
+const LANGS = await Promise.all(
+  LANG_LIST.map(async (l) => ({ ...l, prefix: l.dir ? '/' + l.dir : '', t: (await import(`./content/${l.code}.mjs`)).default }))
+);
 const DEFAULT_LANG = LANGS[0];
+const en = DEFAULT_LANG.t;
 
 const PAGES = {
   home: { path: '/', priority: '1.0', changefreq: 'weekly', og: '/assets/og/og-studio.jpg' },
@@ -54,9 +53,25 @@ const PAGES = {
   privacy: { path: '/privacy.html', priority: '0.3', changefreq: 'yearly', og: '/assets/og/og-studio.jpg' },
 };
 
-// ZombieNotes is a separate hand-written site in /ZombieNotes/ (not generated here).
-// Languages without a `zombieNotes` block in their content file don't link to it.
+// ZombieNotes is a separate site in /ZombieNotes/ (built by _src/build-notes.mjs, not here).
+// Names and descriptions in the links come from its pages, so new entries appear by themselves.
 const ZOMBIE_NOTES = '/ZombieNotes/';
+const GUIDES = ['guides/types-of-zombies.html', 'guides/are-zombies-real.html'];
+const ENTRIES = ['cordyceps-infected', 'feeding-dead', 'drain-hosts', 'radiation-walkers'];
+const notesUrl = (lang, page = '') => `${ZOMBIE_NOTES}${lang.dir ? lang.dir + '/' : ''}${page}`;
+async function notesPages(lang) {
+  const dir = path.join(ROOT, 'ZombieNotes', lang.dir, 'zombies');
+  const rank = (n) => { const i = ENTRIES.indexOf(n); return i < 0 ? 99 : i; };
+  const names = (await fs.readdir(dir)).filter((n) => n.endsWith('.html') && !n.startsWith('_')).map((n) => n.slice(0, -5));
+  names.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+  return Promise.all(
+    [...names.map((n) => `zombies/${n}.html`), ...GUIDES].map(async (page) => {
+      const html = await fs.readFile(path.join(ROOT, 'ZombieNotes', lang.dir, page), 'utf8');
+      const name = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)[1].replace(/<[^>]+>/g, '').trim();
+      return { url: notesUrl(lang, page), name, text: /property="og:description" content="([^"]*)"/.exec(html)[1] };
+    })
+  );
+}
 
 const OG_ALT = {
   '/assets/og/og-studio.jpg': 'Deadglaze Studios — fractured ice skull emblem and logo on black ice',
@@ -254,16 +269,24 @@ function head(lang, page, { title, description, ogImage, ogType = 'website', gra
 </head>`;
 }
 
-function langSwitch(lang, page) {
-  const t = lang.t;
-  return `<nav class="lang-switch" aria-label="${t.ui.language}">
-        ${LANGS.map((l) => {
-          const href = page ? urlFor(l, page) : l.prefix + '/';
-          const cur = l === lang ? ' aria-current="true"' : '';
-          return `<a href="${href}" hreflang="${l.hreflang}" lang="${l.hreflang}" title="${l.t.langName}" data-lang="${l.code}"${cur}>${l.t.langShort}</a>`;
-        }).join('\n        ')}
+const langLinks = (lang, page) =>
+  LANGS.map((l) => {
+    const href = page ? urlFor(l, page) : l.prefix + '/';
+    return `<li><a href="${href}" hreflang="${l.hreflang}" lang="${l.hreflang}" data-lang="${l.code}"${l === lang ? ' aria-current="true"' : ''}>${l.name}</a></li>`;
+  }).join('\n          ');
+
+// Header: a dropdown that works without JavaScript. Footer: the full list.
+const langSwitch = (lang, page) => `<details class="lang-switch" data-lang-switch>
+        <summary aria-label="${lang.t.ui.language}: ${lang.name}">${lang.short}</summary>
+        <ul>
+          ${langLinks(lang, page)}
+        </ul>
+      </details>`;
+const langList = (lang, page) => `<nav class="lang-list" aria-label="${lang.t.ui.language}">
+        <ul>
+          ${langLinks(lang, page)}
+        </ul>
       </nav>`;
-}
 
 function themeSwitch(lang) {
   const t = lang.t;
@@ -297,8 +320,8 @@ function header(lang, page) {
           <li><a href="${home}#studio">${t.ui.studio}</a></li>
           <li><a href="${home}#games"${page === 'game' ? ' aria-current="page"' : ''}>${t.ui.games}</a></li>
           <li><a href="${home}#technology">${t.ui.technology}</a></li>
-          <li><a href="${home}#contact">${t.ui.contact}</a></li>${t.zombieNotes ? `
-          <li><a href="${ZOMBIE_NOTES}">${t.zombieNotes.nav}</a></li>` : ''}
+          <li><a href="${home}#contact">${t.ui.contact}</a></li>
+          <li><a href="${notesUrl(lang)}">${t.zombieNotes.nav}</a></li>
         </ul>
       </nav>
       ${langSwitch(lang, page)}
@@ -337,6 +360,14 @@ function footer(lang, page) {
           <li><a href="${urlFor(lang, 'game')}">${GAME.name}</a></li>
         </ul>
       </nav>
+      <nav class="footer-col" aria-label="${t.zombieNotes.nav}">
+        <h2>${t.zombieNotes.nav}</h2>
+        <ul>
+          <li><a href="${notesUrl(lang)}">${t.zombieNotes.all}</a></li>
+          <li><a href="${notesUrl(lang, GUIDES[0])}">${t.zombieNotes.types}</a></li>
+          <li><a href="${notesUrl(lang, GUIDES[1])}">${t.zombieNotes.real}</a></li>
+        </ul>
+      </nav>
       <nav class="footer-col" aria-label="${t.footer.legal}">
         <h2>${t.footer.legal}</h2>
         <ul>
@@ -347,19 +378,29 @@ function footer(lang, page) {
     </div>
     <div class="container footer-bottom">
       <p>${t.footer.rights} <span class="footer-note">${t.footer.note}</span></p>
-      ${langSwitch(lang, page)}
+      ${langList(lang, page)}
     </div>
   </footer>`;
 }
 
+// Turkish capitals turn "i" into "İ". English names keep their own rules.
+const BRANDS = /Deadglaze Studios|Hockey Zombie Multiplayer|ZombieNotes|GitHub|Studios|Unity/g;
+const keepBrands = (lang, html) =>
+  lang.code === 'tr' ? html.replace(/>([^<]+)/g, (m, text) => {
+    const marked = text.replace(BRANDS, (b) => `<span lang="en">${b}</span>`);
+    // One wrapper around mixed text, so buttons and labels keep it as a single flex item.
+    return marked === text ? m : `><span>${marked}</span>`;
+  }) : html;
+
 function layout(lang, page, opts, body, bodyClass) {
-  return `${head(lang, page, opts)}
-<body class="${bodyClass}">
-  ${header(lang, page)}
+  const inner = `  ${header(lang, page)}
   <main id="main">
 ${body}
   </main>
-  ${footer(lang, page)}
+  ${footer(lang, page)}`;
+  return `${head(lang, page, opts)}
+<body class="${bodyClass}">
+${keepBrands(lang, inner)}
 </body>
 </html>
 `;
@@ -402,10 +443,10 @@ function homePage(lang) {
         <div class="actions">
           <a class="btn btn-primary" href="#games">${t.hero.ctaPrimary}${icon('arrow', 'btn-icon')}</a>
           <a class="btn btn-ghost" href="#studio">${t.hero.ctaSecondary}</a>
-        </div>${t.zombieNotes ? `
+        </div>
         <div class="actions actions-next">
-          <a class="btn btn-ghost" href="${ZOMBIE_NOTES}">${t.zombieNotes.cta}${icon('arrow', 'btn-icon')}</a>
-        </div>` : ''}
+          <a class="btn btn-ghost" href="${notesUrl(lang)}">${t.zombieNotes.cta}${icon('arrow', 'btn-icon')}</a>
+        </div>
       </div>
       <a class="hero-now" href="${gameUrl}">
         <span class="hero-now-label">${t.hero.now}</span>
@@ -487,6 +528,30 @@ function homePage(lang) {
             <span class="tech-index" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
             <h3>${h}</h3>
             <p>${p}</p>
+          </li>`
+            )
+            .join('\n          ')}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section library" id="zombienotes" aria-labelledby="library-title">
+      <div class="container split-grid">
+        <header class="section-head reveal">
+          ${kicker(t.zombieNotes.kicker)}
+          <h2 id="library-title" class="h-display">${t.zombieNotes.title}</h2>
+          <p class="section-intro">${t.zombieNotes.text}</p>
+          <div class="actions">
+            <a class="btn btn-ghost" href="${notesUrl(lang)}">${t.zombieNotes.all}${icon('arrow', 'btn-icon')}</a>
+          </div>
+        </header>
+        <ul class="tech-list link-list">
+          ${lang.notes
+            .map(
+              (n, i) => `<li class="reveal" style="--i:${i}">
+            <span class="tech-index" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+            <h3><a href="${n.url}">${n.name}</a></h3>
+            <p>${n.text}</p>
           </li>`
             )
             .join('\n          ')}
@@ -644,6 +709,25 @@ function gamePage(lang) {
       </div>
     </section>
 
+    <section class="section questions" id="questions" aria-labelledby="questions-title">
+      <div class="container split-grid">
+        <header class="section-head reveal">
+          ${kicker(g.faqKicker)}
+          <h2 id="questions-title" class="h-display h-md">${g.faqTitle}</h2>
+        </header>
+        <div class="qa-list">
+          ${g.faq
+            .map(
+              ([q, a]) => `<div class="qa reveal">
+            <h3>${q}</h3>
+            <p>${a}</p>
+          </div>`
+            )
+            .join('\n          ')}
+        </div>
+      </div>
+    </section>
+
     <section class="section cta-band" aria-labelledby="cta-title">
       <div class="container cta-inner reveal">
         <h2 id="cta-title" class="h-display h-md">${g.ctaTitle}</h2>
@@ -724,7 +808,8 @@ function notFoundPage() {
         <h1 class="h-display h-md">${t.notFound.title}</h1>
         <p class="section-intro">${t.notFound.text}</p>
         <div class="actions">
-          ${LANGS.map((l, i) => `<a class="btn ${i === 0 ? 'btn-primary' : 'btn-ghost'}" href="${l.prefix}/" hreflang="${l.hreflang}" lang="${l.hreflang}">${l.t.ui.backHome}</a>`).join('\n          ')}
+          <a class="btn btn-primary" href="/">${t.ui.backHome}</a>
+          <a class="btn btn-ghost" href="${ZOMBIE_NOTES}">${t.zombieNotes.cta}${icon('arrow', 'btn-icon')}</a>
         </div>
       </div>
     </section>`;
@@ -771,9 +856,51 @@ function robots() {
 User-agent: *
 Allow: /
 Disallow: /404.html
+Disallow: /assets/brand/concepts/
 
 Sitemap: ${SITE.base}/sitemap.xml
 Sitemap: ${SITE.base}${ZOMBIE_NOTES}sitemap.xml
+Sitemap: ${SITE.base}/sitemap.txt
+`;
+}
+
+// Every address of both sites, one per line: the simplest sitemap format there is.
+async function sitemapTxt() {
+  const notes = await fs.readFile(path.join(ROOT, 'ZombieNotes/sitemap.xml'), 'utf8');
+  return [...(sitemap() + notes).matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]).join('\n') + '\n';
+}
+
+// Short plain-text guide to the site for AI assistants (llmstxt.org).
+function llms() {
+  const plain = (x) => strip(x).replace(/&rsquo;/g, '’').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+  const g = en.game;
+  return `# ${SITE.name}
+
+> ${en.meta.home.description}
+
+${SITE.name} is an independent game studio founded in ${SITE.foundingDate} by ${SITE.founder.name}. It is making one game, ${GAME.name}, and runs ZombieNotes, a free encyclopedia of zombie types.
+
+## Game
+
+- [${GAME.name}](${abs(urlFor(DEFAULT_LANG, 'game'))}): ${en.meta.game.description}
+
+${g.facts.map(([k, v]) => `- ${k}: ${v}`).join('\n')}
+
+${g.faq.map(([q, a]) => `### ${q}\n\n${a.replace('on this page', 'on the game page').replace('playtests here', 'playtests on the game page')}`).join('\n\n')}
+
+## ZombieNotes
+
+- [ZombieNotes](${abs(ZOMBIE_NOTES)}): ${plain(en.zombieNotes.text)}
+${DEFAULT_LANG.notes.map((n) => `- [${plain(n.name)}](${abs(n.url)}): ${plain(n.text)}`).join('\n')}
+
+## Languages
+
+${LANGS.map((l) => `- ${l.name}: [studio](${abs(urlFor(l, 'home'))}), [ZombieNotes](${abs(notesUrl(l))})`).join('\n')}
+
+## More
+
+- [Privacy and legal](${abs(urlFor(DEFAULT_LANG, 'privacy'))})
+- [All pages](${abs('/sitemap.txt')})
 `;
 }
 
@@ -812,7 +939,7 @@ function humans() {
 
 /* SITE */
   Last update: ${SITE.updated}
-  Languages: English, Русский, Українська
+  Languages: ${LANGS.map((l) => l.name).join(', ')}
   Standards: HTML5, CSS3, schema.org JSON-LD
   Software: hand-written static site, Node.js build script
 `;
@@ -840,6 +967,7 @@ async function main() {
     js: hash(await fs.readFile(path.join(ROOT, 'assets/js/main.js'))),
   };
   const written = [];
+  for (const lang of LANGS) lang.notes = await notesPages(lang);
   for (const lang of LANGS) {
     written.push(await write(pageFile(lang, 'home'), homePage(lang)));
     written.push(await write(pageFile(lang, 'game'), gamePage(lang)));
@@ -847,6 +975,8 @@ async function main() {
   }
   written.push(await write('404.html', notFoundPage()));
   written.push(await write('sitemap.xml', sitemap()));
+  written.push(await write('sitemap.txt', await sitemapTxt()));
+  written.push(await write('llms.txt', llms()));
   written.push(await write('robots.txt', robots()));
   written.push(await write('site.webmanifest', manifest()));
   written.push(await write('humans.txt', humans()));

@@ -2,6 +2,8 @@
 User-agent: *
 Allow: /
 Disallow: /404.html
+Disallow: /assets/brand/concepts/
 
 Sitemap: https://deadglazestudios.github.io/sitemap.xml
 Sitemap: https://deadglazestudios.github.io/ZombieNotes/sitemap.xml
+Sitemap: https://deadglazestudios.github.io/sitemap.txt
