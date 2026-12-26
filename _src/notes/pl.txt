@@ -1,0 +1,491 @@
+## index.html
+ZombieNotes: rodzaje zombie i wszystko o nich | Deadglaze Studios
+Darmowa encyklopedia rodzajów zombie: nieumarli, zombie grzybowe, pasożytnicze i radioaktywne. Skąd się biorą, jak zarażają, stadia, słabe punkty i jak przeżyć.
+ZombieNotes: encyklopedia rodzajów zombie
+Różne zombie. Różni autorzy. Jedna biblioteka.
+Zniszczony szyld ZombieNotes na tle ostatniego światła zachodu słońca
+Przejdź do biblioteki
+Biblioteka
+Poradniki
+O projekcie
+ZombieNotes, encyklopedia rodzajów zombie
+Wybierz zombie
+Zarażeni kordycepsem
+Żarłoczni umarli
+Nosiciele z kanałów
+Napromieniowani wędrowcy
+← Odejdź
+Rodzaje zombie
+ZombieNotes to darmowa encyklopedia rodzajów zombie. Każdy wpis opisuje jeden z nich: skąd się bierze, jak się rozprzestrzenia, jak się zmienia, gdzie ma słaby punkt i jak przeżyć spotkanie z nim.
+Zarażony grzybem mężczyzna w podartym fartuchu stoi w opuszczonym laboratorium
+Grzyb · Deadglaze Studios
+Wychudzony morf kuca nocą na śniegu, ma psi pysk, zakrwawione kły i długie ręce z pazurami
+Nieumarły · Deadglaze Studios
+Szary mężczyzna w śluzie kanałowej za podniesioną stalową zasuwą, z ramienia wypełzają mu robaki z haczykami
+Pasożyt · Deadglaze Studios
+Mężczyzna w zakrwawionym garniturze, z twarzą pokrytą czarną skorupą, trzyma czerwony topór awaryjny na mokrym nocnym lotnisku, za nim samolot transportowy z oświetlonymi drzwiami
+Promieniowanie · Deadglaze Studios
+<1><2>Rodzaje zombie</2></1><3>Osiem rodzajów z folkloru, filmów i gier oraz jak je odróżnić.</3>
+<1><2>Czy zombie istnieją?</2></1><3>Co mówi nauka, od mrówek zombie po wściekliznę.</3>
+Porównanie zombie
+Zombie
+Przyczyna
+Żywy czy martwy
+Jak się rozprzestrzenia
+Słaby punkt
+Zagrożenie
+Grzyb
+Żywy
+Ugryzienia i zarodniki
+Ogień, suche powietrze
+Nieznana, jest w powietrzu
+Martwy
+Każda śmierć, ugryzienie ją przyspiesza
+Głowa
+Robak pasożytniczy
+Larwy w stojącej wodzie
+Robak w karku
+Śmiertelna dawka promieniowania
+Żywy, ale umierający
+Radioaktywny pył w ugryzieniu
+Głowa, czas
+Pytania i odpowiedzi
+Które zombie są najgroźniejsze?
+W tej bibliotece <1>Żarłoczni umarli</1>. Prawie każdy już nosi w sobie zakażenie, a trup, który dość się naje, zmienia się w morfa szybszego od każdego człowieka.
+Czy każde zombie ginie od strzału w głowę?
+Nie. To działa na nieumarłych i na Napromieniowanych wędrowców. Grzyb trzeba spalić, a pasożyta wyciąć z karku.
+Czy zombie są żywe, czy martwe?
+Zależy od rodzaju. Klasyczne zombie to trupy. Zarażeni oraz zombie grzybowe, pasożytnicze i radioaktywne to żywi ludzie, którzy stracili kontrolę nad swoim ciałem.
+Napisz następny wpis
+Wybierz rodzaj zombie, którego tu jeszcze nie ma, i opisz go własnymi słowami. Wpis będzie podpisany Twoim nazwiskiem lub pseudonimem. <1>Jak zostać autorem</1>
+ZombieNotes to fanowska encyklopedia od Deadglaze Studios. Tytuły gier, filmów i książek należą do ich właścicieli i służą tylko do wskazania, gdzie pojawiają się podobne zombie.
+## about.html
+O projekcie, autorzy i prawa autorskie | ZombieNotes
+Czym jest ZombieNotes, kto to robi, jak napisać własny wpis o zombie i jak mogą się z nami skontaktować właściciele praw.
+O projekcie ZombieNotes
+Czym jest ta biblioteka, kto ją tworzy i jak napisać własny wpis.
+Przejdź do treści
+ZombieNotes to darmowa, fanowska encyklopedia zombie. Każdy wpis opisuje jeden rodzaj: skąd pochodzi, jak się rozprzestrzenia, co robi i jak można by przeżyć spotkanie z nim. Wpisy piszą różni ludzie, więc różnią się też głosy.
+Kto to robi
+Bibliotekę prowadzi <1>Deadglaze Studios</1>, niezależne studio gier. Każdy wpis podaje swojego autora. ZombieNotes nie jest powiązane z twórcami wymienionych tu gier, książek i filmów ani przez nich zatwierdzone.
+Jak zostać autorem
+Wybierz rodzaj zombie, którego nie ma w bibliotece, i napisz o nim własnymi słowami, po angielsku albo w swoim języku. Możesz go wysłać na dwa sposoby:
+<1>GitHub.</1> Skopiuj szablon, wypełnij go i otwórz pull request w <2>folderze ZombieNotes</2>. Kroki opisuje README.
+<1>E-mail.</1> Przyślij tekst i swój obrazek, a my złożymy stronę. Adres: <2>pojawi się wkrótce</2>.
+Odpowiadasz za swój wpis i pozostaje on Twój. Inni mogą poprawiać literówki. Większe zmiany wymagają Twojej zgody i są oznaczane jako „Redakcja”.
+Co przyjmujemy
+Tylko oryginalny tekst. Nic skopiowanego ani przetłumaczonego z gier, książek, wiki czy fanowskich wiki.
+Własne obrazki albo obrazki na wolnej licencji z podanym autorem i licencją.
+Żadnych zrzutów ekranu, oficjalnych grafik, logotypów ani cudzych fanartów.
+Jeśli podobne zombie jest w grze, książce lub filmie, podaj tytuł w polu „Gdzie się pojawia”. Nie streszczaj fabuły i nie zapożyczaj terminów.
+Dla właścicieli praw
+Jeśli uważasz, że coś tutaj wykorzystuje Twoje dzieło bez zgody, napisz, na której stronie, o jakie dzieło chodzi i jak się z Tobą skontaktować. Sprawdzimy to i usuniemy lub zmienimy materiał tam, gdzie trzeba.
+E-mail: <1>pojawi się wkrótce</1>. Możesz też <2>otworzyć zgłoszenie na GitHubie</2>, które jest publiczne.
+← Wróć do biblioteki
+## zombies/cordyceps-infected.html
+Zombie z kordycepsem: zakażenie, stadia i słabe punkty | ZombieNotes
+Zarażeni kordycepsem to żywi ludzie, którymi steruje pasożytniczy grzyb, wzorowany na prawdziwym grzybie mrówek zombie. Zakażenie, trzy stadia i jak przeżyć.
+Zarażeni kordycepsem: zombie grzybowe
+Ludzie, którymi steruje pasożytniczy grzyb. Zakażenie, trzy stadia, słabe punkty i jak przeżyć.
+Postać pod światło, z głowy wyrastają trzonki grzyba, obok tytuł Cordyceps Infected
+Przejdź do wpisu
+Kiosk ZombieNotes nocą. Za otwartymi drzwiami port we mgle, kontenery i postacie pod jedyną latarnią
+Mgła nad nabrzeżem. Idą za dźwiękiem.
+Zarażeni kordycepsem, ten wpis
+<1>Autor: Deadglaze Studios</1> · <2/>
+W skrócie
+Zarażony grzybem mężczyzna w podartym fartuchu stoi w opuszczonym laboratorium, z głowy wyrastają mu trzonki grzyba
+Inne nazwy
+Cordyceps Infected, zarodnikowcy, Zakorzenieni
+Autor
+Rodzina
+Grzyb
+Pochodzenie
+Pasożytniczy grzyb, który przeszedł z owadów na ludzi
+Żywy, ale bez kontroli
+Szybkość
+Na początku szybki, z każdym stadium wolniejszy
+Inteligencja
+Tylko instynkt
+Słabe punkty
+Ogień, suche powietrze, szczelne maski
+Gdzie się pojawia
+Podobne zombie grzybowe są w <1>The Last of Us</1> i <2>The Girl with All the Gifts</2>
+Kim są
+Zarażeni kordycepsem nie są martwi. Oddychają, pocą się, a serce bije im jeszcze przez miesiące. Stracili coś innego: władzę nad własnym ciałem. Grzyb przerósł mięśnie i teraz to on decyduje, dokąd idą nogi.
+Chce jednego: dotrzeć tam, gdzie jego zarodniki znajdą następnego człowieka. Służy temu wszystko, co robi zarażone ciało, od pierwszego ugryzienia do ostatniego kroku.
+Grzyb, od którego wziął się ten pomysł, istnieje naprawdę. <1>Ophiocordyceps unilateralis</1> żyje w lasach tropikalnych i atakuje mrówki gmachówki. Chora mrówka opuszcza gniazdo, wspina się około 25 centymetrów nad ziemię, zaciska żuwaczki na nerwie liścia i tam umiera. Kilka dni później z jej grzbietu wyrasta trzonek i zrzuca zarodniki na mrówki przechodzące poniżej.
+Badacze, którzy zajrzeli do wnętrza zarażonych mrówek, zobaczyli, że grzyb oplata włókna mięśniowe, a mózg zostawia w spokoju. Może więc mrówka jest nie tyle umysłem pod kontrolą, ile pasażerem.
+Prawdziwy grzyb nie zaraża ludzi. W tym wpisie wyobraziliśmy sobie szczep, który się tego nauczył.
+Zakażenie
+Są dwie drogi. Ugryzienie wciska strzępki grzyba prosto do rany. Zarodniki działają wolniej: osiadają w płucach każdego, kto oddycha bez maski obok starego ciała.
+Pierwszy dzień przypomina grypę, z gorączką, sztywnymi dłońmi i pragnieniem, na które woda nie pomaga. Drugiego dnia palce zaczynają ruszać się same. Większość ludzi jest wtedy jeszcze sobą i wie, co to znaczy.
+Stadia
+Postać, której z głowy zaczynają wyrastać dwa cienkie trzonki
+Roznosiciel
+Pierwsze dwa tygodnie
+Od tyłu łatwo go pomylić z człowiekiem. Biega, wspina się i gryzie. Najbardziej aktywne stadium.
+Postać z kilkoma trzonkami i płatami huby
+Błędny
+Od tygodni do miesięcy
+Grzyb twardnieje na twarzy i ramionach. Powolny, na wpół ślepy i bardzo trudny do przewrócenia.
+Postać pokryta wysokimi trzonkami i rzędami hub
+Zakorzeniony
+Koniec
+Ciało wspina się w jakieś wilgotne miejsce, zaciska chwyt i nieruchomieje. Trzonki się otwierają, a powietrze wypełniają zarodniki.
+Wygląd
+Pierwsze oznaki są drobne: szare nitki pod paznokciami, mętna obwódka wokół tęczówki, skóra pachnąca mokrymi liśćmi. Potem skórę głowy przebijają cienkie ciemne trzonki, każdy zakończony zgrubieniem. Później po jednej stronie ciała wyrastają półki huby, zwykle po tej, do której dociera mniej światła.
+Ubranie zostaje na ciele, dopóki nie zgnije. Obok Zakorzenionego w starym płaszczu przeciwdeszczowym łatwo przejść i właśnie dlatego jest groźny.
+Zachowanie
+Roznosiciele idą za dźwiękiem i zbierają się w luźne grupy. Niczego nie planują i nie urządzają zasadzek. Gdy stracą dźwięk, stoją w miejscu do następnego.
+Błędni przestają polować i szukają miejsca, w którym osiądą. Unikają słońca i idą za wodą, dlatego gromadzą się w piwnicach, tunelach i zalanych parterach.
+Zakorzenieni nie robią zupełnie nic. Pokój z jednym z nich może zabijać jeszcze długo po tym, jak ciało wyschło.
+<1>Ogień</1> niszczy i grzyb, i zarodniki. Zakorzenionego pal z zewnątrz pokoju, nigdy od środka.
+<1>Suche powietrze</1> spowalnia każde stadium. Na pustyni i na silnym mrozie Błędni robią się krusi i rzadko dożywają zakorzenienia.
+<1>Szczelne maski</1> całkowicie zatrzymują zarodniki. Szalik albo maska przeciwpyłowa nie.
+Jak przeżyć
+Trzymaj się wysoko i sucho. Strych jest lepszy niż piwnica.
+Zanim wejdziesz do pokoju, spójrz na sufit i górną część ścian. Tam są Zakorzenieni.
+Jeśli kurz wisi w świetle i nie opada, wyjdź. To może nie być kurz.
+Załóż maskę, zanim otworzysz drzwi.
+Przy Roznosicielach zachowaj ciszę. Rzuć coś daleko od siebie i idź w drugą stronę.
+Po ugryzieniu poproś tę osobę, żeby wyciągnęła ręce. Patrz na palce.
+Czy kordyceps może zarazić człowieka?
+Nie. Prawdziwy grzyb jest przystosowany do owadów, a większość grzybów nie rośnie w temperaturze ludzkiego ciała. Zarażeni z tego wpisu to fikcja oparta na prawdziwym pomyśle.
+Czy zombie z kordycepsem są żywe, czy martwe?
+Żywe. Serce bije i płuca pracują przez cały czas. Grzyb porusza mięśniami żywego człowieka, nie trupa.
+Jak powstrzymać zombie z kordycepsem?
+Ogniem, bo niszczy naraz i grzyb, i zarodniki. Suche powietrze spowalnia zakażenie, a szczelna maska nie wpuszcza zarodników do płuc.
+Czy to jest to samo co <1>The Last of Us</1>?
+Nie. Gra rozsławiła ten pomysł, ale stadia, nazwy i zasady są tu nasze. Jedno i drugie wychodzi od tego samego prawdziwego grzyba, który atakuje mrówki.
+Podobne zombie
+<1>Żarłoczni umarli</1> to prawdziwe trupy, które rosną, zjadając swoich. Grzybowi to do niczego niepotrzebne. <2>Nosiciele z kanałów</2> też żyją, steruje nimi robak wpięty w podstawę czaszki, a polują na słuch w zalanych kanałach. <3>Napromieniowani wędrowcy</3> też żyją, ale nic nimi nie steruje: śmiertelna dawka wypala krew, a potem umysł.
+Czytaj dalej: <1>rodzaje zombie</1> i <2>czy zombie istnieją?</2>
+Więcej o prawdziwym grzybie: S. B. Andersen i in., „The Life of a Dead Ant”, <1>The American Naturalist</1>, 2009. M. A. Fredericksen i in., o sieciach grzyba w mięśniach mrówki, <2>PNAS</2>, 2017.
+Tekst i obrazy: Deadglaze Studios.
+## zombies/feeding-dead.html
+Żarłoczni umarli: zombie, które ewoluują | ZombieNotes
+Żarłoczni umarli to chodzące trupy, które rosną, zjadając swoich: najpierw weterani, potem skaczące morfy. Zakażenie, stadia, zasady żerowania i jak przeżyć.
+Żarłoczni umarli: nieumarłe zombie
+Umarli, którzy rosną, zjadając swoich. Trzy stadia, zasady żerowania, morf i jak przeżyć.
+Wychudzony morf kuca nocą na śniegu, długie ręce z pazurami zwisają do ziemi, za nim jedno oświetlone okno, obok tytuł Feeding Dead
+Kiosk ZombieNotes nocą. Za otwartymi drzwiami zaśnieżone podwórko między ciemnymi dziewięciopiętrowymi blokami, jedno okno się świeci
+Jedno okno się świeci. Na daszku coś siedzi.
+Żarłoczni umarli, ten wpis
+Wychudzony morf kuca nocą na śniegu: psi pysk z długimi zakrwawionymi kłami, uszy odstające na boki, ręce do ziemi z ogromnymi pazurami, podarta koszulka w paski i szorty, zegarek na nadgarstku, nogi wygięte do tyłu na łapach z pazurami
+Feeding Dead, głodni umarli; w późniejszych stadiach weterani i morfy
+Nieumarły
+Nieznane. Pierwszego dnia było już w powietrzu
+Prawie każdy już je nosi. Uruchamia je śmierć albo ugryzienie
+Na początku powolny. Morf jest szybszy od każdego człowieka
+Na początku żadna. Weterani się uczą, morfy polują
+Głowa i nic więcej
+Podobne zombie są w cyklu powieści Andrieja Kruza <1>Epokha Myortvykh</1> (<2>The Age of the Dead</2>)
+Na początku Żarłoczni umarli to zwykłe chodzące trupy. Są powolni, nie myślą i z jednym łatwo sobie poradzić. Groźna jest ich liczba i to, że prawie każdy, kto jeszcze żyje, nosi już w sobie to samo.
+Różnicę widać później. Część umarłych zaczyna zjadać swoich i każdy posiłek ich zmienia. Trup, który zjadł dość, staje się weteranem: silniejszym, szybszym i ostrożnym. Weteran, który je dalej, zmienia się w morfa, a to już nie powolny trup, tylko drapieżnik poruszający się skokami.
+Nikt nie widział, jak to przyszło. Pierwszego dnia po prostu było w powietrzu i każdy, kto oddychał w pobliżu ogniska, wciągnął to, nic nie zauważając. W ciele śpi i nic nie robi, dopóki człowiek żyje.
+Budzi się w chwili śmierci. Każdy, kto to nosi i umiera z całą głową, wstanie znowu, bez względu na przyczynę: ugryzienie, zawał, upadek z balkonu. Ugryzienie tylko przyspiesza sprawę. Gorączka przychodzi po paru godzinach, człowiek umiera i niedługo potem wstaje.
+Dlatego każda śmierć to nowy trup na nogach, chyba że ktoś najpierw zniszczy głowę. Ocaleni nazywają to strzałem kontrolnym i oddają go do każdego ciała, także do swoich.
+Szary trup w zimowym płaszczu stoi z opuszczonymi rękami
+Od dnia, w którym wstał
+Powolny, niezdarny i ślepy na wszystko oprócz ludzi. Groźne jest jego ugryzienie, nie siła.
+Trup pochylony do przodu, z jedną wyciągniętą ręką
+Weteran
+Po zjedzeniu swoich
+Każdy posiłek czyni go silniejszym i szybszym. Przestaje się błąkać, zaczyna czekać i uczy się rozbijać głowę, zanim zacznie jeść.
+Morf z profilu, zgarbiony na nogach wygiętych do tyłu jak u psa, płaska głowa z długim pyskiem, garb na karku
+Morf
+Po wystarczającej liczbie posiłków
+Zmienia się w kilka dni. W nogach wyrasta trzeci staw, a on porusza się na czworakach długimi skokami. Zatrzyma go tylko strzał w głowę.
+Od czego rosną
+Nie każdy posiłek się liczy. Umarli rosną tylko od własnego gatunku i tylko od ciała, które nigdy nie wstało: od kogoś zabitego za życia albo świeżo zmarłego ze zniszczoną głową, który nie mógł wstać. Trup, który już chodził i został zabity później, to zwykłe mięso. Zjedzenie go niczego nie zmienia.
+Tak samo jest ze zwierzętami. Martwa świnia, która je ludzi, zostaje zwykłą martwą świnią. Martwy pies, który je psy, już nie.
+Na początku głowę rozbija przypadek: samochód, upadek, kula ocalałego. Weteran nie potrzebuje już przypadku. Celowo uderza w głowę i od tej chwili jest naprawdę groźny.
+Kłopot ze strzałem kontrolnym
+Strzał kontrolny nie pozwala ciału wstać. Zmienia je jednak dokładnie w to jedzenie, którego szuka weteran. Ulica po walce, na której każde ciało ma porządnie przestrzeloną głowę, to nakryty stół.
+Dlatego ostrożni ocaleni palą swoich zmarłych albo ich wywożą i dlatego ciało, które zniknęło do rana, to gorsza wiadomość niż trup, który chodzi.
+Morf
+Morf wciąż przypomina człowieka, którym był, i to jest w nim najgorsze. Twarz jest prawie ludzka, dopóki nie otworzy ust, a potem otwiera je coraz szerzej, prawie po uszy. Chodzi na kłykciach z wysoko uniesionymi barkami, jak pawian. Jego nogi zginają się w trzech miejscach, jak u kota albo żaby, a każdy skok ma kilka metrów. Siedzi na daszkach, dachach garaży i huśtawkach i patrzy, zanim się ruszy.
+Wciąż ma na sobie to, co nosił człowiek: strzępy koszuli, pasek, czasem zegarek albo łańcuszek na szyi. Zegarek, który nadal tyka na nadgarstku czegoś, co biega na kłykciach, zapada w pamięć.
+Kule w ciało go spowalniają, ale nie zatrzymują. Zatrzymuje tylko głowa.
+Morf i jego miejsce
+Morfa kształtuje miejsce, w którym pierwszy raz znalazł stałe jedzenie, i dzieje się to tylko raz. Morf, który wyrósł między blokami, jest stworzony do podwórek i dachów: mocne nogi, długi skok, oczy dobrze widzące w ciemności.
+Jeśli potem się przeniesie i zacznie żerować gdzie indziej, na przykład w kanałach, znów zacznie się zmieniać, ale powoli. Skóra blednie, uszy rosną, a on uczy się krzyczeć w ciemność i słuchać echa jak nietoperz. Nigdy jednak nie traci do końca pierwszej postaci i ktoś, kto wie, na co patrzeć, nadal pozna, skąd przyszedł.
+Zwierzęta i koty
+Zwierzęta też noszą zakażenie. Psy, szczury i świnie wstają po śmierci, a te, które jedzą swój gatunek, rosną tak samo jak ludzie. Pies, który stał się morfem, jest tak szybki, że większość ocalałych słyszy go tylko raz.
+Koty nigdy nie wstają. Nikt nie widział chodzącego martwego kota i nikt nie wie dlaczego.
+<1>Głowa</1> to jedyny sposób, żeby ich zatrzymać, w każdym stadium. Wszystko inne tylko spowalnia.
+<1>Głód</1> to ich siła i zarazem słaby punkt. Weteran, który nie ma co jeść, zostaje weteranem. Zabierz ciała, a umarli przestaną rosnąć.
+<1>Między skokami morf się zatrzymuje.</1> Przerwa jest krótka, ale tylko wtedy da się wycelować.
+Niszcz głowę każdego ciała. Potem je spal albo wywieź.
+Nigdy nie zostawiaj swoich zmarłych tam, gdzie umarli mogą do nich dotrzeć.
+Wieczorem policz ciała, a rano policz je jeszcze raz.
+Zanim przejdziesz przez podwórko, spójrz w górę. Morfy czekają na daszkach, garażach i balkonach.
+Nocą jedno oświetlone okno widać z każdego kąta podwórka. Przygaś światło i niech ktoś przy nim czuwa.
+Kiedy morf skacze, nie strzelaj w trakcie skoku. Poczekaj, aż wyląduje.
+Czy te zombie zjadają się nawzajem?
+Jedzą ciała własnego gatunku, ale silniejsze robią się tylko od ciała, które nigdy nie wstało. Trup, który już chodził, to zwykłe mięso.
+Kim jest morf?
+To ostatnie stadium Żarłocznych umarłych. Po wystarczającej liczbie posiłków weteran zmienia się w kilka dni: w nogach wyrasta trzeci staw, porusza się na czworakach i atakuje długimi skokami.
+Czy każdy po śmierci zmienia się w zombie?
+Prawie każdy, kto był blisko ogniska. Nosi zakażenie od pierwszego dnia, więc kto umiera z całą głową, ten wstaje, ugryziony czy nie.
+Jak na dobre zabić Żarłocznego umarłego?
+Zniszcz głowę, a potem spal ciało albo je wywieź. Ciało zostawione na ulicy będzie jedzeniem dla weterana.
+<1>Zarażeni kordycepsem</1> żyją i steruje nimi grzyb, więc strzał kontrolny nic dla nich nie znaczy. <2>Nosiciele z kanałów</2> żyją, steruje nimi robak wpięty w podstawę czaszki, i kula gdziekolwiek poza karkiem też niewiele im robi. <3>Napromieniowani wędrowcy</3> też żyją, ale nic nimi nie steruje: śmiertelna dawka wypala krew, a potem umysł.
+Ten wpis to nasze własne spojrzenie na zombie, które rosną, zjadając swoich. To nie streszczenie ani tłumaczenie książek Andrieja Kruza.
+## zombies/drain-hosts.html
+Nosiciele z kanałów: zombie z pasożytem | ZombieNotes
+Nosiciele z kanałów to ludzie, którymi steruje robak wpięty w podstawę czaszki. Żyją w zalanych kanałach i polują na słuch. Zakażenie, formy, zachowanie i jak przeżyć.
+Nosiciele z kanałów: zombie pasożytnicze
+Robak wpina się w podstawę czaszki i prowadzi ciało kanałami. Trzy formy, sposób polowania i jak przeżyć.
+Zgarbiona szara postać w zalanym ceglanym kanale, z karku wygina się blady robak, obok tytuł Drain Hosts
+Kiosk ZombieNotes w zalanym ceglanym kanale. Za otwartymi drzwiami czarna woda, lampa robocza na dalekiej ścianie i brodząca szara postać
+Coś tam brodzi. Ani dźwięku.
+Nosiciele z kanałów, ten wpis
+Szary mężczyzna w podartym ubraniu roboczym stoi po kolana w wodzie w śluzie kanałowej, widziany przez podniesioną stalową zasuwę, z ramienia wypełza mu kłąb robaków z haczykami
+Drain Hosts, podłączeni, brodzący; samego robaka nazywa się wtyczką
+Pasożyt
+Robak, który rozmnaża się w stojącej wodzie kanałowej
+Larwy z wody dostają się przez usta, nos albo otwartą ranę
+Żywy, ale już nie rządzi
+W wodzie powolny. Szybki w krótkich zrywach
+Z człowieka nic nie zostało. Robak słucha
+Wtyczka u podstawy czaszki. Suchy, otwarty teren
+Pasożyty przejmujące żywiciela są w wielu historiach, na przykład w <1>Resident Evil 4</1>
+Nosiciel to człowiek z robakiem w karku. Robak siedzi u podstawy czaszki i wchodzi w rdzeń kręgowy jak wtyczka w gniazdko. Od tej chwili ciało należy do niego. Człowiek wciąż żyje, oddycha, jest ciepły. Tylko że to już nie on idzie.
+Robak potrzebuje wody, ciemności i ciszy, więc zabiera nosiciela tam, gdzie jest wszystko naraz: do zalanych kanałów, kolektorów i tuneli pod miastem. Tam sylwetka na pierwszy rzut oka jest jeszcze ludzka, ale ruchy zdradzają ją z każdym tygodniem bardziej.
+Robak rozmnaża się w stojącej wodzie. Larw nie widać gołym okiem, a złapać je może każdy, kto połknie tę wodę, wciągnie jej rozbryzgi albo wejdzie do niej z otwartą raną. Większość niczego nie zauważa. Kilka dni bólu głowy, sztywny kark, gorączka, która niby mija.
+Potem larwa dociera do karku i rośnie. Po tygodniu ma długość palca, po miesiącu przedramienia. Wtedy pierwsze oznaki widzą już wszyscy oprócz nosiciela: długie milczenie, głowa przechylona w stronę dźwięków, których nikt inny nie słyszy, i pociąg do wody, na który człowiek zawsze ma wytłumaczenie.
+Ugryzienie tego nie przenosi. Woda tak. To jedyna pociecha, jaką dają Nosiciele, i powód, dla którego ocaleni wszystko gotują.
+Wtyczka
+Pod skórą od tyłu głowy w dół kręgosłupa biegnie wał. To ciało robaka, a przy dobrym świetle widać, jak przechodzi po nim powolna fala. Na górze, gdzie wchodzi w czaszkę, skóra unosi się w miękki guz.
+Gdy nosiciel się wystraszy, robak wychodzi się rozejrzeć. Ciało gwałtownie się prostuje, ręce się unoszą, szczęka opada, a z karku wygina się coś bladego i mokrego i obraca się w stronę hałasu. Potem wsuwa się z powrotem i ciało znów wiotczeje.
+Formy
+Robak przebudowuje nosiciela pod miejsce, w którym poluje. Trzy postacie są na tyle częste, że mają nazwy.
+Niska, zgarbiona szara postać z bardzo długimi przedramionami brodzi w czarnej wodzie
+Zaciek
+Zalane korytarze i płycizny
+Niski i zgarbiony, z szarą mokrą skórą i przedramionami tak długimi, że dłonie wloką się w wodzie. Słychać go, zanim go widać: nierówny plusk, potem nic. Zastyga przy każdym ostrym dźwięku i czeka. Większość ludzi spotyka go jako pierwszego.
+Wysoka, chuda szara postać z mocno uniesionymi barkami i głową wciśniętą między nie
+Sklepiennik
+Wysokie hale, sklepienia i pomosty techniczne
+Długi i chudy, barki uniesione, głowa wciśnięta między nie. Trzyma się góry, pod sklepieniami i na metalowych pomostach, porusza się krótkimi szarpnięciami, a potem patrzy zupełnie nieruchomo. Zwykle pierwszym ostrzeżeniem jest jego cień na cegłach.
+Duża, ciężka szara postać z krzywym garbem na plecach stoi w wodzie
+Skrzep
+Szerokie komory techniczne
+Duży i ciężki, z krzywymi plecami i grubymi fałdami materiału i skóry. Porusza się powoli, rozpycha śmieci i pcha przed sobą falę. Pomost buczy, a woda drży na długo, zanim go widać.
+Jak polują
+Robak poluje na słuch. Światło niewiele mu mówi, zapach jeszcze mniej. Nosiciel całymi minutami stoi w wodzie bez ruchu, obracając głowę małymi, ostrymi ruchami, i rusza, gdy tylko usłyszy coś blisko: krok, kaszel, kroplę wody spadającą obok.
+Tunele mu w tym pomagają i przeszkadzają. Echo niesie każdy dźwięk daleko, ale też sprawia, że dobiega on zewsząd. Nosiciel, który usłyszał cię raz, może jeszcze pójść w złą stronę. Ten, który usłyszał dwa razy, już nie.
+Woda pomaga mu się ukryć. Poniżej kolan go nie widać, a w czarnej wodzie kolektora może stać kilka metrów dalej i wyglądać jak sterta szmat pod ścianą.
+<1>Wtyczka.</1> Przetnij albo zmiażdż robaka tam, gdzie wchodzi w czaszkę, a ciało od razu padnie. Człowiek się nie obudzi.
+<1>Suchy teren.</1> Z dala od wody robak słabnie w ciągu dnia. Nosiciele prawie nigdy nie opuszczają tuneli, a ci, którzy to robią, są powolni.
+<1>Hałas gdzie indziej.</1> Rzucony kamień, cieknący kran albo radio w bocznym tunelu ściągną każdego nosiciela.
+Gotuj każdą wodę. Nie wchodź do niej z otwartymi ranami, a gdy brodzisz, miej zamknięte usta.
+Ruszaj się, gdy woda hałasuje, na przykład przy rurze odpływowej, i stój, gdy jest cicho.
+Jeśli słyszysz plusk, który ustaje, też się zatrzymaj. On słucha.
+W wysokich halach patrz w górę. Sklepiennicy siedzą pod łukami i na pomostach.
+Sprawdzajcie sobie nawzajem karki. Guz u podstawy czaszki znaczy, że przyjacielowi zostały dni, nie tygodnie.
+Nigdy nie idź za nosicielem, żeby zobaczyć, dokąd idzie. Idzie głębiej, tam gdzie reszta.
+Czy ugryzienie Nosiciela przenosi pasożyta?
+Nie. Larwy żyją w stojącej wodzie i dostają się przez usta, nos albo otwartą ranę. Dlatego ocaleni gotują wodę.
+Czy nosiciela można uratować?
+Nie. Gdy robaka się wytnie albo zmiażdży, ciało od razu pada, a człowiek się nie budzi.
+Czy takie pasożyty istnieją?
+U ludzi nie. W przyrodzie nitnikowce każą świerszczom skakać do wody, a maleńka motyliczka sprawia, że mrówki wspinają się na źdźbła trawy. Więcej: <1>Czy zombie istnieją?</1>
+<1>Zarażeni kordycepsem</1> też żyją i też steruje nimi coś od środka, ale grzyb przejmuje całe ciało, a robak siedzi w jednym miejscu i można go wyciąć. <2>Żarłoczni umarli</2> to prawdziwe trupy, a morf, który przeniósł się do kanałów, zmienia się po swojemu. <3>Napromieniowani wędrowcy</3> też żyją, ale nic nimi nie steruje: śmiertelna dawka wypala krew, a potem umysł.
+Ten wpis to nasze własne spojrzenie na zombie sterowane przez pasożyta. Nazwy, formy i szczegóły wymyślono na potrzeby ZombieNotes.
+## zombies/radiation-walkers.html
+Radioaktywne zombie: rodzaj z Nightmare City | ZombieNotes
+Napromieniowani wędrowcy umierają od śmiertelnej dawki, tracą kontrolę i polują na krew. Hołd dla filmu Nightmare City (1980). Stadia, zasady i jak przeżyć.
+Napromieniowani wędrowcy: radioaktywne zombie
+Śmiertelna dawka wypala krew, a potem umysł. Stadia, jak to się przenosi i jak przeżyć.
+Pasażer w zakrwawionym garniturze, z twarzą w czarnej skorupie i toporem awaryjnym na nocnym lotnisku, obok tytuł Radiation Walkers
+Sami zeszli z samolotu. Po nich nie zszedł już nikt.
+Napromieniowani wędrowcy, ten wpis
+Łysy mężczyzna w zakrwawionym garniturze i krawacie, z twarzą i dłońmi w popękanej czarnej skorupie, idzie nocą po mokrym lotnisku z czerwonym toporem awaryjnym. Za nim z oświetlonego samolotu transportowego schodzą kolejni pasażerowie; stary telewizor w hangarze pokazuje program taneczny
+Radiation Walkers, spaleni, gorący wędrowcy
+Promieniowanie
+Śmiertelna dawka promieniowania po awarii reaktora i radioaktywny pył w ciele
+Nie jak wirus. Ugryzienie wciska skażoną krew i pył do rany
+Żywy i umierający
+Szybki w pierwszych dniach. Z każdym tygodniem wolniejszy
+Większa, niż byśmy chcieli. Biega, otwiera drzwi i łapie wszystko, co ma ostrze
+Głowa zatrzymuje od razu. Resztę zatrzymuje czas: żaden nie żyje dłużej niż kilka tygodni
+Ten wpis to hołd dla <1>Nightmare City</1> (1980) Umberta Lenziego, znanego też jako <2>City of the Walking Dead</2>. Promieniowanie obwinia się także w <3>Nocy żywych trupów</3> (1968)
+Napromieniowany wędrowiec to człowiek, który dostał dawkę promieniowania, jakiej nikt nie przeżywa, i nie umarł po cichu. Dawka niszczy zdolność ciała do wytwarzania nowej krwi. Pył po awarii siedzi w kościach i pali dalej od środka. Gdzieś w ostatnich tygodniach mózg porzuca człowieka i zostawia tylko głód.
+Ze wszystkich zombie w tej bibliotece to wymagało najmniej wymyślania. Prawie każdy krok poniżej przebiega jak prawdziwa choroba popromienna. Zmieniliśmy jedno: to, co umierające ciało robi z czasem, który mu został.
+Jak działa ta choroba
+Promieniowanie najpierw uderza w komórki, które dzielą się najszybciej. Pierwszy pada szpik kostny, fabryka całej krwi. Po dostatecznie dużej dawce fabryka staje. Krew, która już jest w ciele, na jakiś czas wystarcza, a potem się kończy: nie ma nowych białych krwinek do walki z zakażeniem, nie ma płytek, które zatrzymałyby krwawienie, coraz mniej czerwonych krwinek niesie tlen.
+Wędrowiec dostał więcej. Awaria zostawiła wszędzie drobny radioaktywny pył, a ten, który człowiek wciągnął albo połknął, osiadł w kościach. Napromieniowuje ciało dzień i noc, więc nic nie może odrosnąć, nawet przypadkiem.
+Przy największych dawkach obrywa też układ nerwowy. Mózg puchnie, a najpierw zawodzą te części, które hamują gniew i odruchy. Zostaje głodne, krwawiące ciało, które czuje, że czegoś mu brakuje, i rzuca się na najbliższą rzecz, która zdaje się to mieć: ciepłą krew.
+Picie krwi nie pomaga. Ciało nie umie jej użyć, to żadne lekarstwo. Głód to tylko kolejny objaw.
+Choroba popromienna ma znany przebieg. Wędrowiec przechodzi te same trzy kroki, tylko z gorszym końcem.
+Pierwsze godziny
+Od kilku minut do dwóch dni po dawce
+Nudności i wymioty, ból głowy, gorączka. Odsłonięta skóra czerwienieje jak po opalaniu. Im szybciej się to zaczyna, tym większa była dawka. Kto wymiotuje w pierwszej godzinie, tego nie da się już uratować.
+Ciche dni
+Od kilku dni do tygodnia
+Chorzy jakby zdrowieją. Jedzą, rozmawiają i chcą do domu. Dla otoczenia to najgroźniejszy czas, bo nikt nie chce zamykać kogoś, kto dobrze wygląda. Włosy zaczynają wychodzić garściami.
+Wędrowiec
+Ostatnie tygodnie
+Krew się kończy. Dziąsła krwawią, skóra pokrywa się pęcherzami i schodzi płatami, siniaki biorą się znikąd. Człowiek milknie, potem przestaje reagować na swoje imię. A potem wstaje i rusza w stronę ludzi.
+Jak go rozpoznać
+Spójrz na twarz, potem na mankiety. Pył spalił tylko odsłoniętą skórę, więc twarz i dłonie pokrywa gruba czarna skorupa, która kończy się równą linią przy kołnierzyku i rękawach. Pod koszulą skóra jest blada i prawie cała. Z daleka wygląda to jak tania maska, której ktoś zapomniał domalować niżej. To nie maska.
+Cała reszta jest w nich zwyczajna i to jest najgorsze. Garnitur, krawat, wypastowane buty. Są ubrani na lot, którym lecieli.
+I nie zapomnieli, do czego służą ręce. Wędrowiec nie człapie z wyciągniętymi ramionami. Biegnie, zamachuje się i używa tego, co było najbliżej, kiedy wstał: noża kuchennego, rury, topora awaryjnego ze ściany samolotu.
+Jak to się przenosi
+Chorobą popromienną nie można się zarazić. Nie ma zarazka do przekazania. Wędrowiec przekazuje pył.
+Jego krew, ślina i skóra niosą te same radioaktywne cząstki, które go zabijają. Ugryzienie wpycha je głęboko w ranę, gdzie utykają i zaczynają napromieniowywać ofiarę od środka. Kilka ugryzień albo jedno głębokie i ofiara idzie tą samą drogą, tylko wolniej. Krew w oczach lub ustach może zrobić to samo.
+Wędrowcy noszą też pył na ubraniu i zostawiają go wszędzie, gdzie byli. Pokój, w którym spał wędrowiec, nie jest bezpieczny, a jego ciało po śmierci też nie.
+Lotnisko
+Pierwsi wędrowcy, których większość ludzi zobaczyła, wyszli z lotów ewakuacyjnych. Chorych z okolic reaktora wywożono nocą do odległych szpitali, a przy samolotach czekali ludzie bez ochrony, którzy nie wiedzieli, co jest na pokładzie. Klasyczny pierwszy znak to wojskowy transportowiec bez oznaczeń, który nie odpowiada wieży. I tak ląduje, dotacza się do końca i stoi. Żołnierze otaczają go kręgiem. Potem otwierają się drzwi.
+Nadal zbierają się na lotniskach: jest tam szeroko, otwarcie, nocą jasno i ciągle kręcą się tłumy. Wędrowiec idzie w stronę światła i hałasu.
+<1>Głowa.</1> Mózg to ostatnie, co jeszcze wydaje rozkazy. Wszystko inne w wędrowcu już zawodzi, a on i tak biegnie.
+<1>Czas.</1> Każdy wędrowiec umiera. Najwyżej kilka tygodni, często krócej. Przeczekaj za zamkniętymi drzwiami, a problem sam się skończy.
+<1>Nic się nie goi.</1> Bez komórek krwi skaleczenie krwawi bez końca, a każde zadrapanie się zakaża. Ranny wędrowiec szybko słabnie.
+<1>Słyszy go dozymetr.</1> Są radioaktywni. Licznik zaczyna trzaskać, zanim zobaczysz wędrowca w ciemności.
+Noś dozymetr i ufaj mu bardziej niż oczom.
+Zakryj każde skaleczenie. Przy chorych i ich ciałach noś rękawice, gogle i maskę.
+Obserwuj każdego, kto był blisko awarii. Ciche dni zwodzą wszystkich. Oddziel tych, którym polepsza się bez powodu.
+Nigdy nie jedz, nie pij i nie pal tam, gdzie byli wędrowcy. Umyj się, przebierz i zostaw stare ubranie.
+Tabletki z jodem chronią tylko tarczycę. Przed tym cię nie uratują.
+Po ugryzieniu od razu przemyj ranę dużą ilością czystej wody. Ugryzienia to nie cofnie, ale liczy się każde wypłukane ziarnko pyłu.
+Jeśli to wszystko brzmi znajomo
+To pewnie było to późną nocą, na kiepskiej kasecie. W 1980 roku, na długo przed tym, jak biegające zombie stały się normą, Umberto Lenzi wypuścił ich pełen samolot na miasto w <1>Nightmare City</1>. Biegali, nosili broń i chcieli krwi. Lenzi nie lubił nazywać ich zombie. Dla niego byli to skażeni ludzie i dokładnie tak traktujemy ich tutaj.
+Ten wpis jest więc podziękowaniem. Jeśli znasz film, miej oko na samolot, na mankiety i na każdy telewizor, który wciąż pokazuje program taneczny. A jeśli kiedyś obudzisz się z pewnością, że to był tylko koszmar, sprawdź, czy ktoś nie prosi o zgodę na lądowanie.
+Czy promieniowanie może zmienić ludzi w zombie?
+Nie. Promieniowanie uszkadza komórki, a duża dawka zabija, ale nikogo nie zmusza do polowania na krew. Stadia w tym wpisie odpowiadają prawdziwej chorobie popromiennej. Chodzenie to fikcja.
+Czy choroba popromienna jest zaraźliwa?
+Sama choroba nie. Radioaktywny pył na skórze, ubraniu lub we krwi może jednak skazić innych i w tym wpisie właśnie to robi ugryzienie.
+Jak długo żyje Napromieniowany wędrowiec?
+Najwyżej kilka tygodni. Ciało nie może wytwarzać nowej krwi, więc każdy wędrowiec umiera od dnia, w którym wstał.
+Z jakiego filmu są te zombie?
+To hołd dla <1>Nightmare City</1> (1980) Umberta Lenziego, gdzie skażeni ludzie biegają, używają broni i chcą krwi.
+<1>Żarłoczni umarli</1> to prawdziwe trupy, które wstają po śmierci i rosną, zjadając swoich. Wędrowiec nie umiera i nie wstaje: cały czas żyje. <2>Zarażeni kordycepsem</2> i <3>Nosiciele z kanałów</3> też żyją, ale rządzi nimi coś w środku. Wędrowcem nie rządzi nic. To po prostu ciało, któremu kończy się czas.
+Ten wpis to nasze własne spojrzenie na zombie stworzone przez promieniowanie. Stadia odpowiadają prawdziwemu przebiegowi ostrej choroby popromiennej; głód, wędrowców i nazwy wymyślono na potrzeby ZombieNotes. To nie jest poradnik medyczny.
+<1>Nightmare City</1> należy do właścicieli praw. Nie jesteśmy z nimi powiązani i nic tutaj nie pochodzi z filmu: ani ujęcia, ani kadry, ani muzyka, ani postacie.
+## guides/are-zombies-real.html
+Czy zombie istnieją? Mrówki zombie, wścieklizna i Haiti | ZombieNotes
+Nie, martwi nie chodzą. Ale prawdziwe grzyby, robaki i wirusy przejmują swoich żywicieli. Co nauka mówi o zombie, kordycepsie, wściekliźnie i zombi z Haiti.
+Czy zombie istnieją?
+Martwi nie chodzą, ale niektóre prawdziwe pasożyty sterują swoimi żywicielami. Co mówi nauka.
+Nie. Nic, co zna nauka, nie sprawi, że martwy człowiek wstanie i pójdzie. Ale ten pomysł nie wziął się znikąd. Niektóre grzyby, robaki i osy naprawdę przejmują kontrolę nad żywymi zwierzętami, jeden prawdziwy wirus każe swoim ofiarom gryźć, a na Haiti zombi jest częścią żywej tradycji.
+Dlaczego martwi nie mogą chodzić
+Mięśnie potrzebują energii, a energia tlenu, który przynosi płynąca krew. Gdy serce staje, kończy się to w ciągu minut. Po kilku godzinach mięśnie blokuje stężenie pośmiertne, a po dniu czy dwóch zaczynają się rozkładać. Trup nie ma już czym chodzić, cokolwiek siedzi mu w mózgu.
+Prawdziwe zombie w przyrodzie
+Te istnieją naprawdę i każdy z nich zamienia żywe zwierzę w narzędzie.
+Ofiara
+Do czego zmusza ofiarę
+Grzyb <1>Ophiocordyceps unilateralis</1>
+Mrówki gmachówki
+Opuścić gniazdo, wejść na roślinę i zacisnąć żuwaczki na liściu, gdzie grzyb wyrasta z ciała
+Nitnikowce
+Świerszcze i koniki polne
+Wskoczyć do wody, gdzie wychodzi dorosły robak
+Motyliczka wątrobowa
+Mrówki
+Wejść na czubek źdźbła trawy i czekać, aż zje je owca
+Szmaragdowa osa karaluszna
+Karaluchy
+Pójść za osą do jej nory i zostać tam, gdy larwa go zjada
+Toxoplasma gondii
+Myszy i szczury
+Przestać bać się zapachu kota, jak wynika z kilku badań
+Czy kordyceps mógłby zarazić ludzi?
+Nic na to nie wskazuje. Te grzyby przez miliony lat przystosowywały się do konkretnych owadów, a większość grzybów nie rośnie w 37 °C, temperaturze ludzkiego ciała. Spokrewniony gatunek, <1>Cordyceps militaris</1>, sprzedaje się nawet jako żywność. Wersja, która nauczyła się żyć w ludziach, istnieje tylko w opowieściach, takich jak nasi <2>Zarażeni kordycepsem</2>.
+Wścieklizna, czyli coś najbliższego wirusowi zombie
+Wścieklizna wędruje nerwami do mózgu. Może powodować splątanie, agresję i wodowstręt, a przenosi się przez ugryzienia. Gdy pojawią się objawy, prawie zawsze kończy się śmiercią. Światowa Organizacja Zdrowia szacuje, że rocznie umiera około 59 000 osób, niemal wszystkie po pogryzieniu przez psa. Różnica w stosunku do filmów jest taka, że wściekliznę można powstrzymać: przemyj ranę, idź do lekarza i zaszczep się, zanim zaczną się objawy.
+Zombi z Haiti
+W haitańskim vodou zombi to człowiek, któremu czarownik odebrał wolę. Ta wiara wyrosła z niewolnictwa i tego się boi: niewoli bez końca. W latach 80. etnobotanik Wade Davis zasugerował, że opowieści może wyjaśniać proszek z trucizną ryby rozdymki. Inni naukowcy znaleźli w próbkach niewiele trucizny albo nie znaleźli jej wcale i teorii nigdy nie potwierdzono.
+Dlaczego urzędy zdrowia mówią o zombie
+W 2011 roku amerykańskie Centra Kontroli i Prewencji Chorób (CDC) wydały poradnik „Preparedness 101: Zombie Apocalypse”. To był żart w konkretnym celu. Woda, jedzenie, leki, dokumenty i miejsce spotkania dla rodziny przydadzą się w czasie huraganu tak samo jak podczas inwazji żywych trupów.
+Czy apokalipsa zombie jest możliwa?
+Z chodzącymi trupami nie. Nowa groźna choroba mogłaby szybko się rozprzestrzenić, ale wyglądałoby to jak epidemia, a nie jak film.
+Czy kogoś kiedyś zamieniono w zombie?
+Nie ma żadnego potwierdzonego przypadku. Najbardziej znana jest historia Clairviusa Narcisse’a z Haiti, który wrócił w 1980 roku i powiedział, że w 1962 pochowano go żywcem. Nigdy jej nie potwierdzono.
+Jaka choroba najbardziej przypomina wirusa zombie?
+Wścieklizna. Atakuje mózg, może powodować agresję i przenosi się przez ugryzienia. Szczepionka podana na czas jej zapobiega.
+Czytaj dalej
+<1>Rodzaje zombie</1>: osiem rodzajów i jak je odróżnić.
+Źródła: M. A. Fredericksen i in., o sieciach grzyba w mięśniach mrówki, <1>PNAS</1>, 2017. V. A. Robert i A. Casadevall, o cieple ciała jako barierze dla grzybów, <2>The Journal of Infectious Diseases</2>, 2009. M. Berdoy i in., o szczurach i <3>Toxoplasma</3>, <4>Proceedings of the Royal Society B</4>, 2000. Światowa Organizacja Zdrowia, <5>informacje o wściekliźnie</5>. CDC, „Preparedness 101: Zombie Apocalypse”, 2011.
+To nie jest porada medyczna. Jeśli ugryzie cię zwierzę, od razu idź do lekarza.
+## guides/types-of-zombies.html
+Rodzaje zombie: 8 typów i jak je odróżnić | ZombieNotes
+Osiem rodzajów zombie z folkloru, filmów i gier: vodou, nieumarli, zarażeni, grzybowe, pasożytnicze, radioaktywne, magiczne i mutanty. Przyczyny, szybkość i słabe punkty.
+Rodzaje zombie: 8 typów i jak je odróżnić
+Porównanie zombie vodou, nieumarłych, zarażonych, grzybowych, pasożytniczych, radioaktywnych, magicznych i mutantów.
+Rodzaje zombie
+Prawie każde zombie z filmów, gier i książek należy do jednego z ośmiu rodzajów: zombi z vodou, nieumarły, zarażony, zombie grzybowe, nosiciel pasożyta, zombie radioaktywne, umarły wskrzeszony magią i mutant, który może wyrosnąć z każdego z nich. Nie dzieli ich wygląd. Liczy się to, co porusza ciałem, czy człowiek jeszcze żyje i co trzeba zniszczyć, żeby je zatrzymać.
+Rodzaj
+Co go wywołuje
+Jak go zatrzymać
+Skąd jest znany
+Zombi z vodou
+Czarownik
+Zabrany z grobu
+Powolny
+Uwolnić go od pana
+Folklor Haiti, <1>White Zombie</1> (1932)
+Często nieznana
+Zniszczyć mózg
+<1>Noc żywych trupów</1> (1968)
+Zarażony
+Wirus
+Szybki
+Wszystko, co zabija człowieka
+<1>28 dni później</1> (2002)
+Pasożytniczy grzyb
+Na początku żywy
+Szybki, potem powolny
+Ogień
+<1>The Last of Us</1> (2013)
+Nosiciel pasożyta
+Robak lub inny pasożyt
+Zależy od nosiciela
+Zabić pasożyta
+<1>Resident Evil 4</1> (2005)
+Zombie radioaktywne
+Śmiertelna dawka
+Głowa albo czas
+<1>Nightmare City</1> (1980)
+Wskrzeszony magią
+Zaklęcie lub klątwa
+Dowolna
+Zdjąć zaklęcie albo ogień
+Umarli z <1>Gry o tron</1>
+Mutant
+Każda z powyższych, jeśli dać jej czas
+Bywa różnie
+Bardzo szybki albo bardzo silny
+Jego własny słaby punkt
+<1>Left 4 Dead</1> (2008)
+Zombi z vodou
+Stąd pochodzi samo słowo. W folklorze Haiti zombi to człowiek, którego czarownik, bokor, zabrał z grobu i zmusza do pracy. Nie gryzie i nie zaraża. Ludzie nie boją się zombi, tylko tego, że sami się nim staną: niewolnikiem nawet po śmierci.
+Nieumarli
+Klasyczny chodzący trup. Zasady ustalił w 1968 roku George A. Romero: martwi wstają, są powolni, jedzą żywych i zatrzymuje ich tylko zniszczenie mózgu. W filmie ani razu nie pada słowo zombie. Nasi <1>Żarłoczni umarli</1> zaczynają tutaj, a potem zaczynają zjadać się nawzajem.
+Zarażeni
+Wcale nie są martwi. Wirus usuwa wszystko oprócz wściekłości, a człowiek biegnie, bije i gryzie. Męczą się, głodują i krwawią jak każdy. Fani do dziś się spierają, czy nazywać ich zombie. Jeśli oddycha, to zarażony.
+Zombie grzybowe
+Najmłodszy rodzaj i najbliższy naturze. Grzyb przerasta ciało i porusza nim jak marionetką, a potem używa go do rozsiewania zarodników. Pomysł wziął się od prawdziwego grzyba, który robi to mrówkom. Zobacz: <1>Zarażeni kordycepsem</1>.
+Nosiciele pasożytów
+Coś żyje w człowieku i nim steruje: robak, larwa, cała kolonia. Ciało pozostaje ciepłe, a czasem nawet mówi. Słaby punkt jest tam, gdzie siedzi pasożyt. Zobacz: <1>Nosiciele z kanałów</1>.
+Zombie radioaktywne
+Wytwór zimnej wojny, gdy ludzie bardziej bali się atomu niż wirusa. Ciało pali się od środka, umysł odchodzi pierwszy, a to, co zostaje, biegnie na ludzi. Zobacz: <1>Napromieniowani wędrowcy</1>.
+Najstarszy pomysł po folklorze: nekromanta, klątwa albo król z lodu wskrzesza armię. Ci umarli nie jedzą i nie zarażają. Są posłuszni. Znajdź tego, kto wydaje rozkazy, a armia padnie.
+Mutanty
+Gry potrzebowały bossów, więc zombie nauczyły się zmieniać: jedne plują, inne skaczą, jeszcze inne są za duże, żeby je zatrzymać. W dobrej historii mutacja ma powód. <1>Morf</1> na przykład jest tak silny, jak dużo zjadł.
+Szybkie czy powolne?
+Po szybkości zwykle poznasz, czy ciało żyje. Martwe jest powolne, bo nic nie odżywia jego mięśni. Żywe, zarażone albo zatrute, potrafi biec sprintem. Wyjątki są za to słynne, jak biegający umarli ze <1>Świtu żywych trupów</1> z 2004 roku.
+Jak poznać, z którym zombie masz do czynienia
+<1>Czy oddycha?</1> Jeśli tak, to zarażony, zombie grzybowe, nosiciel pasożyta albo napromieniowany. Można go zranić jak człowieka.
+<1>Na co reaguje?</1> Dźwięk wskazuje na grzyb albo pasożyta. Światło i tłum na promieniowanie. Wszystko, co żywe, na nieumarłego.
+<1>Co po sobie zostawia?</1> Zarodniki, mokre ślady, radioaktywny pył albo nic. Dzięki temu wiesz, czego nie dotykać.
+Ile jest rodzajów zombie?
+Oficjalnej listy nie ma. Jeśli dzielić je według przyczyny, prawie wszystkie mieszczą się w ośmiu rodzajach: vodou, nieumarli, zarażeni, grzybowe, pasożytnicze, radioaktywne, magiczne i mutanty.
+Czym różni się zombie od zarażonego?
+Zombie w klasycznym sensie to trup, który się porusza. Zarażony to żywy człowiek, który przez chorobę stracił kontrolę.
+Jaki był pierwszy film o zombie?
+Za pierwszy pełnometrażowy film o zombie zwykle uważa się <1>White Zombie</1> (1932). Współczesne zombie, które je mięso, pochodzi z <2>Nocy żywych trupów</2> (1968).
+<1>Czy zombie istnieją?</1> Co nauka mówi o każdym z tych pomysłów.
+Tytuły filmów i gier podajemy jako przykłady każdego rodzaju. Podział na osiem rodzajów jest nasz.

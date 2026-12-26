@@ -1,0 +1,491 @@
+## index.html
+ZombieNotes: zombi türleri ve özellikleri | Deadglaze Studios
+Ücretsiz zombi türleri ansiklopedisi: yaşayan ölüler, mantar, parazit ve radyasyon zombileri. Nasıl ortaya çıkarlar, nasıl bulaşırlar, evreleri, zayıf noktaları ve hayatta kalma yolları.
+ZombieNotes: zombi türleri ansiklopedisi
+Farklı zombiler. Farklı yazarlar. Tek kütüphane.
+Gün batımının son ışığında terk edilmiş bir ZombieNotes tabelası
+Kütüphaneye geç
+Kütüphane
+Rehberler
+Hakkında
+ZombieNotes, zombi türleri ansiklopedisi
+Bir zombi seç
+Cordyceps Enfekteleri
+Obur Ölüler
+Kanal Konakçıları
+Radyasyonlu Yürüyenler
+← Geri çekil
+Zombi türleri
+ZombieNotes, zombi türlerini anlatan ücretsiz bir ansiklopedidir. Her madde bir türü açıklar: neden ortaya çıkar, nasıl yayılır, nasıl değişir, nerede zayıftır ve onunla karşılaşınca nasıl hayatta kalınır.
+Terk edilmiş bir laboratuvarda duran, yırtık önlüklü, mantar bulaşmış adam
+Mantar · Deadglaze Studios
+Gece karda çömelmiş sıska bir morf; köpek burunlu, kanlı dişli, uzun pençeli kollu
+Yaşayan ölü · Deadglaze Studios
+Kanalizasyon savağında, kaldırılmış çelik kapağın arkasında duran gri bir adam; omzundan kancalı solucanlar çıkıyor
+Parazit · Deadglaze Studios
+Yüzü siyah kabukla kaplı, kanlı takım elbiseli bir adam gece ıslak pistte kırmızı bir acil durum baltası tutuyor; arkasında kapısı aydınlık bir nakliye uçağı var
+Radyasyon · Deadglaze Studios
+<1><2>Zombi türleri</2></1><3>Folklordan, filmlerden ve oyunlardan sekiz tür ve onları ayırt etmenin yolları.</3>
+<1><2>Zombiler gerçek mi?</2></1><3>Zombi karıncalardan kuduza, bilimin söyledikleri.</3>
+Zombi karşılaştırması
+Zombi
+Neden
+Canlı mı ölü mü
+Nasıl yayılır
+Zayıf nokta
+Tehlike
+Mantar
+Canlı
+Isırık ve sporlar
+Ateş, kuru hava
+Bilinmiyor, havada
+Ölü
+Her ölüm; ısırık süreci hızlandırır
+Kafa
+Parazit solucan
+Durgun sudaki larvalar
+Boyundaki solucan
+Ölümcül radyasyon dozu
+Canlı ama ölüyor
+Isırıkla giren radyoaktif toz
+Kafa, zaman
+Sorular ve cevaplar
+En tehlikeli zombi hangisi?
+Bu kütüphanede <1>Obur Ölüler</1>. Neredeyse herkes enfeksiyonu zaten taşıyor ve yeterince yiyen bir ceset, her insandan hızlı bir morfa dönüşüyor.
+Her zombi kafadan vurulunca ölür mü?
+Hayır. Bu, yaşayan ölülerde ve Radyasyonlu Yürüyenlerde işe yarar. Mantarı yakmak, paraziti ise boyundan kesip çıkarmak gerekir.
+Zombiler ölü mü, canlı mı?
+Türüne bağlı. Klasik zombiler cesettir. Enfekteler ile mantar, parazit ve radyasyon zombileri ise bedenlerinin kontrolünü kaybetmiş canlı insanlardır.
+Sıradaki maddeyi sen yaz
+Burada henüz olmayan bir zombi türü seç ve kendi sözlerinle anlat. Madde senin adını taşır. <1>Nasıl yazar olunur</1>
+ZombieNotes, Deadglaze Studios’un hazırladığı bir hayran ansiklopedisidir. Oyun, film ve kitap adları sahiplerine aittir ve yalnızca benzer zombilerin nerede geçtiğini belirtmek için kullanılır.
+## about.html
+Hakkında, yazarlar ve telif hakkı | ZombieNotes
+ZombieNotes nedir, kim yapıyor, kendi zombi maddeni nasıl yazarsın ve hak sahipleri bize nasıl ulaşır.
+ZombieNotes hakkında
+Bu kütüphane nedir, kim yapıyor ve kendi maddeni nasıl yazarsın.
+İçeriğe geç
+ZombieNotes, hayranların yaptığı ücretsiz bir zombi ansiklopedisidir. Her madde bir türü ele alır: nereden gelir, nasıl yayılır, ne yapar ve onunla karşılaşan biri nasıl hayatta kalabilir. Maddeleri farklı insanlar yazdığı için sesleri de farklıdır.
+Kim yapıyor
+Kütüphaneyi bağımsız oyun stüdyosu <1>Deadglaze Studios</1> yürütüyor. Her maddede yazarın adı yer alır. ZombieNotes’un burada adı geçen oyunların, kitapların veya filmlerin yapımcılarıyla bir bağlantısı yoktur ve onlar tarafından onaylanmamıştır.
+Nasıl yazar olunur
+Kütüphanede olmayan bir zombi türü seç ve onu kendi sözlerinle, İngilizce ya da kendi dilinde yaz. Göndermenin iki yolu var:
+<1>GitHub.</1> Şablonu kopyala, doldur ve <2>ZombieNotes klasöründe</2> bir pull request aç. Adımlar README dosyasında.
+<1>E-posta.</1> Metni ve görselini gönder, sayfayı biz düzenleyelim. Adres: <2>yakında eklenecek</2>.
+Maddenden sen sorumlusun ve madde senin kalır. Başkaları yazım hatalarını düzeltebilir. Daha büyük değişiklikler için onayın gerekir ve bunlar “Düzenleyen” olarak belirtilir.
+Neleri kabul ediyoruz
+Yalnızca özgün metin. Oyunlardan, kitaplardan, vikilerden ya da hayran vikilerinden kopyalanmış veya çevrilmiş hiçbir şey olmaz.
+Kendi görsellerin ya da sanatçısı ve lisansı belirtilmiş, özgür lisanslı görseller.
+Ekran görüntüsü, resmî çizim, logo ya da başkasının hayran çizimi olmaz.
+Benzer bir zombi bir oyunda, kitapta ya da filmde varsa adını “Geçtiği yerler” satırına yaz. Hikâyesini anlatma, terimlerini de kullanma.
+Hak sahipleri için
+Buradaki bir şeyin eserini izinsiz kullandığını düşünüyorsan hangi sayfada olduğunu, eserin ne olduğunu ve sana nasıl ulaşacağımızı bize bildir. İnceleyip gereken yerde içeriği kaldırır ya da değiştiririz.
+E-posta: <1>yakında eklenecek</1>. Ayrıca <2>GitHub’da bir kayıt açabilirsin</2>; bu kayıt herkese açıktır.
+← Kütüphaneye dön
+## zombies/cordyceps-infected.html
+Cordyceps zombisi: bulaşma, evreler ve zayıf noktalar | ZombieNotes
+Cordyceps Enfekteleri, parazit bir mantarın yönettiği canlı insanlardır; gerçek zombi karınca mantarından esinlenir. Bulaşma, üç evre, zayıf noktalar ve hayatta kalma yolları.
+Cordyceps Enfekteleri: mantar zombisi
+Parazit bir mantarın yönettiği insanlar. Bulaşma, üç evre, zayıf noktalar ve hayatta kalma yolları.
+Arkadan aydınlatılmış, kafasından mantar sapları çıkan bir figür; yanında Cordyceps Infected başlığı
+Maddeye geç
+Gece ZombieNotes kulübesi. Açık kapıdan sisli bir liman, konteynerler ve tek bir lambanın altında figürler görünüyor
+Rıhtımda sis var. Sesi takip ediyorlar.
+Cordyceps Enfekteleri, bu madde
+<1>Yazan: Deadglaze Studios</1> · <2/>
+Kısaca
+Terk edilmiş bir laboratuvarda duran, yırtık önlüklü, mantar bulaşmış adam; kafasından mantar sapları çıkıyor
+Diğer adları
+Cordyceps Infected, spor taşıyanlar, Köklenenler
+Yazar
+Aile
+Mantar
+Köken
+Böceklerden insanlara geçen parazit bir mantar
+Canlı ama kontrol onda değil
+Hız
+Başta hızlı, her evrede daha yavaş
+Zekâ
+Yalnızca içgüdü
+Zayıf noktalar
+Ateş, kuru hava, sızdırmaz maskeler
+Geçtiği yerler
+Benzer mantar zombileri <1>The Last of Us</1> ve <2>The Girl with All the Gifts</2> yapımlarında geçer
+Genel bakış
+Cordyceps Enfekteleri ölü değildir. Nefes alır, terlerler ve kalpleri aylarca atmaya devam eder. Kaybettikleri şey, kendi bedenlerini kullanma yetisidir. Kasların arasında bir mantar büyümüştür ve bacakların nereye gideceğine artık o karar verir.
+Tek bir şey ister: sporlarının bir sonraki insanı bulabileceği bir yere ulaşmak. Enfekte bir bedenin ilk ısırıktan son adıma kadar yaptığı her şey buna hizmet eder.
+Bu fikrin arkasındaki mantar gerçektir. <1>Ophiocordyceps unilateralis</1> tropikal ormanlarda yaşar ve marangoz karıncalara bulaşır. Hasta karınca yuvasından ayrılır, yerden yaklaşık 25 santimetre yukarı tırmanır, çenesini bir yaprağın damarına kilitler ve orada ölür. Birkaç gün sonra sırtından bir sap çıkar ve aşağıdan geçen karıncaların üzerine spor döker.
+Enfekte karıncaların içine bakan araştırmacılar, mantarın kas liflerini sardığını ama beyne dokunmadığını gördü. Belki de karınca, kontrol edilen bir zihinden çok bir yolcudur.
+Gerçek mantar insanlara bulaşmaz. Bu madde, bunu öğrenmiş bir türü hayal ediyor.
+Bulaşma
+İki yolu var. Isırık, mantarın ipliklerini doğrudan yaraya iter. Sporlar daha yavaştır: eski bir bedenin yanında maskesiz nefes alan herkesin ciğerlerine yerleşirler.
+İlk gün gribe benzer; ateş, tutuk eller ve suyun gidermediği bir susuzluk. İkinci gün parmaklar kendi kendine oynamaya başlar. Çoğu insan o sırada hâlâ kendisidir ve bunun ne anlama geldiğini bilir.
+Evreler
+Kafasından iki ince sap çıkmaya başlayan figür
+Taşıyıcı
+İlk iki hafta
+Arkadan bakınca insanla karıştırmak kolaydır. Koşar, tırmanır ve ısırır. En hareketli evredir.
+Birkaç sapı ve raf mantarı lekeleri olan figür
+Gezgin
+Haftalardan aylara
+Mantar yüzde ve omuzlarda sertleşir. Yavaş, yarı kör ve devrilmesi çok zor.
+Uzun saplar ve sıra sıra raf mantarıyla kaplı figür
+Köklenen
+Son
+Beden nemli bir yere tırmanır, tutunduğu yere kilitlenir ve durur. Saplar açılır, hava sporla dolar.
+Görünüm
+İlk belirtiler küçüktür: tırnakların altında gri iplikler, irisin çevresinde bulanık bir halka, ıslak yaprak kokan bir deri. Sonra kafa derisinden, ucu şişkin ince koyu saplar çıkar. Daha sonra bedenin bir yanında, genellikle daha az ışık alan yanında raf raf mantar büyür.
+Giysiler çürüyene kadar üstünde kalır. Eski bir yağmurluk giymiş bir Köklenenin yanından fark etmeden geçmek kolaydır; tehlikesi de budur.
+Davranış
+Taşıyıcılar sesi takip eder ve dağınık gruplar hâlinde toplanır. Plan yapmaz, pusu kurmazlar. Sesi kaybederlerse bir yenisi gelene kadar oldukları yerde dururlar.
+Gezginler avlanmayı bırakıp yerleşecek bir yer arar. Doğrudan güneşten kaçar ve suyu takip ederler; bu yüzden bodrumlarda, tünellerde ve su basmış zemin katlarda birikirler.
+Köklenenler hiçbir şey yapmaz. İçinde bir tanesi bulunan oda, beden kuruduktan çok sonra bile ölümcül kalabilir.
+<1>Ateş</1> hem mantarı hem sporlarını yok eder. Köklenen bir bedeni odanın dışından yak, asla içeriden yakma.
+<1>Kuru hava</1> her evreyi yavaşlatır. Çölde ve sert donda Gezginler kırılganlaşır ve nadiren köklenecek kadar yaşar.
+<1>Sızdırmaz maskeler</1> sporları tamamen durdurur. Atkı ya da toz maskesi durdurmaz.
+Nasıl hayatta kalınır
+Yüksekte ve kuruda kal. Tavan arası bodrumdan iyidir.
+Bir odaya girmeden önce tavana ve duvarların üst kısmına bak. Köklenenler oradadır.
+Toz ışıkta asılı duruyor ve düşmüyorsa çık. Toz olmayabilir.
+Maskeyi kapıyı açmadan önce tak.
+Taşıyıcıların yanında sessiz ol. Bir şeyi uzağa at ve öbür yöne yürü.
+Isırılan kişiden ellerini uzatmasını iste. Parmaklarını izle.
+Cordyceps insanlara bulaşabilir mi?
+Hayır. Gerçek mantar böceklere uyum sağlamıştır ve çoğu mantar insan vücudunun sıcaklığında büyüyemez. Bu maddedeki enfekteler, gerçek bir fikrin üzerine kurulmuş kurgudur.
+Cordyceps zombileri ölü mü, canlı mı?
+Canlı. Kalp atar, ciğerler her an çalışır. Mantar bir cesedin değil, canlı bir insanın kaslarını hareket ettirir.
+Cordyceps zombisi nasıl durdurulur?
+Ateşle, çünkü ateş mantarı ve sporlarını birlikte yok eder. Kuru hava enfeksiyonu yavaşlatır, sızdırmaz maske de sporları ciğerlerinden uzak tutar.
+Bu, <1>The Last of Us</1> ile aynı şey mi?
+Hayır. Bu fikri oyun ünlü yaptı, ama buradaki evreler, adlar ve kurallar bize ait. İkisi de karıncalara bulaşan aynı gerçek mantardan yola çıkıyor.
+İlgili zombiler
+<1>Obur Ölüler</1>, kendi türünü yiyerek büyüyen gerçek cesetlerdir. Bir mantarın buna ihtiyacı yoktur. <2>Kanal Konakçıları</2> da canlıdır; onları kafatasının tabanına saplanmış bir solucan yönetir ve su basmış kanallarda sesle avlanırlar. <3>Radyasyonlu Yürüyenler</3> de canlıdır ama onları yöneten bir şey yoktur: ölümcül doz önce kanı, sonra zihni yakar.
+Sıradaki okuma: <1>zombi türleri</1> ve <2>zombiler gerçek mi?</2>
+Gerçek mantar hakkında daha fazlası: S. B. Andersen ve diğerleri, “The Life of a Dead Ant”, <1>The American Naturalist</1>, 2009. M. A. Fredericksen ve diğerleri, karınca kasındaki mantar ağları üzerine, <2>PNAS</2>, 2017.
+Metin ve görseller: Deadglaze Studios.
+## zombies/feeding-dead.html
+Obur Ölüler: kendi türünü yiyerek evrimleşen zombiler | ZombieNotes
+Obur Ölüler, kendi türünü yiyerek büyüyen yürüyen cesetlerdir: önce kıdemli, sonra sıçrayan morf olurlar. Bulaşma, evreler, beslenme kuralları ve hayatta kalma yolları.
+Obur Ölüler: yaşayan ölü zombi
+Kendi türünü yiyerek büyüyen ölüler. Üç evre, beslenme kuralları, morf ve hayatta kalma yolları.
+Gece karda çömelmiş sıska bir morf; uzun pençeli kolları yere sarkıyor, arkasında tek bir aydınlık pencere, yanında Feeding Dead başlığı
+Gece ZombieNotes kulübesi. Açık kapıdan dokuz katlı karanlık bloklar arasında karlı bir avlu görünüyor, tek bir pencere aydınlık
+Tek bir pencere yanıyor. Saçağın üstünde bir şey var.
+Obur Ölüler, bu madde
+Gece karda çömelmiş sıska bir morf: uzun kanlı dişli köpek burnu, yanlara çıkan kulaklar, yere kadar inen dev pençeli kollar, yırtık çizgili atlet ve şort, bileğinde saat, geriye bükülen bacaklar ve pençeli ayaklar
+Feeding Dead, aç ölüler; ileri evrelerde kıdemliler ve morflar
+Yaşayan ölü
+Bilinmiyor. İlk gün zaten havadaydı
+Neredeyse herkes zaten taşıyor. Ölüm ya da ısırık onu başlatır
+Başta yavaş. Morf her insandan hızlıdır
+Başta yok. Kıdemliler öğrenir, morflar avlanır
+Kafa, başka hiçbir şey
+Benzer zombiler Andrey Kruz’un <1>Epokha Myortvykh</1> (<2>The Age of the Dead</2>) roman dizisinde geçer
+Obur Ölüler başta sıradan yürüyen cesetlerdir. Yavaştırlar, düşünmezler ve bir tanesiyle başa çıkmak kolaydır. Onları tehlikeli yapan sayıları ve hâlâ hayatta olan neredeyse herkesin aynı şeyi zaten taşımasıdır.
+Fark sonra ortaya çıkar. Ölülerin bir kısmı kendi türünü yemeye başlar ve her öğün onları değiştirir. Yeterince yemiş bir ceset kıdemli olur: daha güçlü, daha hızlı ve dikkatli. Yemeye devam eden kıdemli morfa dönüşür; bu artık yavaş bir ceset değil, sıçrayarak hareket eden bir avcıdır.
+Kimse geldiğini görmedi. İlk gün sadece havadaydı ve salgının yakınında nefes alan herkes fark etmeden içine çekti. Bedende uyur ve kişi yaşadığı sürece hiçbir şey yapmaz.
+Ölümle uyanır. Onu taşıyan ve kafası sağlam ölen herkes yeniden kalkar; sebep ne olursa olsun: ısırık, kalp krizi, balkondan düşme. Isırık yalnızca işleri hızlandırır. Ateş saatler içinde gelir, kişi ölür ve kısa süre sonra kalkar.
+Yani biri önce kafayı yok etmezse her ölüm ayağa kalkmış yeni bir ceset demektir. Hayatta kalanlar buna kontrol atışı der ve her bedene, kendi insanlarına da yaparlar.
+Kışlık paltolu gri bir ölü, kolları sarkık ayakta duruyor
+Kalktığı günden itibaren
+Yavaş, beceriksiz ve insanlar dışında her şeye kör. Tehlikeli olan gücü değil, ısırığıdır.
+Öne eğilmiş, bir kolunu uzatan ölü bir adam
+Kıdemli
+Kendi türünü yedikten sonra
+Her öğün onu daha güçlü ve daha hızlı yapar. Amaçsız dolaşmayı bırakır, beklemeye başlar ve yemeden önce kafayı kırmayı öğrenir.
+Yandan görünen bir morf; köpek gibi geriye bükülen bacaklar üzerinde öne eğilmiş, uzun burunlu yassı kafa, ensesinde bir kambur
+Morf
+Yeterince öğünden sonra
+Birkaç günde değişir. Bacaklarında üçüncü bir eklem çıkar ve dört ayak üzerinde uzun sıçrayışlarla ilerler. Onu yalnızca kafaya isabet eden kurşun durdurur.
+Onları büyüten şey
+Her öğün sayılmaz. Ölüler yalnızca kendi türüyle ve yalnızca hiç kalkmamış bir bedenle büyür: canlıyken öldürülmüş biri ya da kafası yok edildiği için kalkamamış taze bir ölü. Daha önce yürümüş, sonra indirilmiş bir ceset sadece ettir. Onu yemek hiçbir şeyi değiştirmez.
+Hayvanlarda da böyledir. İnsan yiyen ölü bir domuz sıradan bir ölü domuz olarak kalır. Köpek yiyen ölü bir köpek kalmaz.
+Başta kafa şans eseri kırılır: bir araba, bir düşüş, hayatta kalan birinin kurşunu. Kıdemlinin artık şansa ihtiyacı yoktur. Bilerek kafaya yönelir ve gerçekten tehlikeli olduğu an da budur.
+Kontrol atışının derdi
+Kontrol atışı bir bedenin kalkmasını önler. Ama onu tam da bir kıdemlinin aradığı yiyeceğe çevirir. Çatışma sonrası, her bedenin kafasından düzgünce vurulduğu bir sokak, kurulmuş bir sofradır.
+Bu yüzden dikkatli olanlar ölülerini yakar ya da götürür; bu yüzden sabah kaybolmuş bir beden, yürüyen bir ölüden daha kötü haberdir.
+Morf
+Morf hâlâ eskiden olduğu insana benzer ve en kötü yanı da budur. Ağzı açılana kadar yüzü neredeyse insandır; sonra ağız neredeyse kulaklara kadar açılmaya devam eder. Omuzları yukarıda, babun gibi parmak eklemlerinin üstünde yürür. Bacakları kedi ya da kurbağa gibi üç yerden bükülür ve her sıçrayışı birkaç metredir. Saçaklarda, garaj çatılarında ve salıncak demirlerinde oturur, hareket etmeden önce izler.
+Hâlâ o insanın giydiklerini taşır: gömlek parçaları, bir kemer, bazen bir kol saati ya da boynunda bir zincir. Parmak eklemlerinin üstünde koşan bir şeyin bileğinde hâlâ işleyen saat, insanın aklından çıkmaz.
+Bedene giren kurşunlar onu yavaşlatır ama durdurmaz. Yalnızca kafa durdurur.
+Morf ve yeri
+Morfu, ilk kez düzenli yiyecek bulduğu yer biçimlendirir ve bu yalnızca bir kez olur. Binaların arasında büyüyen morf, avlular ve çatılar için yaratılmıştır: güçlü bacaklar, uzun sıçrayış, karanlıkta iyi gören gözler.
+Sonradan başka bir yere, örneğin kanalizasyona geçip orada beslenmeye başlarsa yeniden ama yavaşça değişir. Derisi solar, kulakları büyür, yarasa gibi karanlığa bağırıp yankıyı dinlemeyi öğrenir. Yine de ilk biçimini asla tamamen kaybetmez ve neye bakacağını bilen biri nereden geldiğini hâlâ anlayabilir.
+Hayvanlar ve kediler
+Hayvanlar da enfeksiyonu taşır. Köpekler, fareler ve domuzlar ölünce kalkar; kendi türünü yiyenler de insanlar gibi büyür. Morfa dönüşmüş bir köpek o kadar hızlıdır ki hayatta kalanların çoğu onu yalnızca bir kez duyar.
+Kediler asla kalkmaz. Kimse yürüyen ölü bir kedi görmedi ve kimse nedenini bilmiyor.
+<1>Kafa</1>, her evrede onları durdurmanın tek yoludur. Diğer her şey yalnızca yavaşlatır.
+<1>Açlık</1> hem güçleri hem zayıf noktalarıdır. Yiyecek bulamayan kıdemli, kıdemli kalır. Bedenleri ortadan kaldır, ölüler büyümeyi bıraksın.
+<1>Morflar sıçrayışlar arasında durur.</1> Ara kısadır ama nişan alınacak tek an odur.
+Her bedenin kafasını yok et. Sonra yak ya da götür.
+Kendi ölülerini asla ölülerin ulaşabileceği yerde bırakma.
+Bedenleri akşam say, sabah yeniden say.
+Bir avludan geçmeden önce yukarı bak. Morflar saçaklarda, garajlarda ve balkonlarda bekler.
+Gece tek bir aydınlık pencere avlunun her köşesinden görünür. Işığı kısık tut ve yanında biri uyanık kalsın.
+Morf sıçradığında sıçrayışa ateş etme. Yere inmesini bekle.
+Bu zombiler birbirini yer mi?
+Kendi türlerinin bedenlerini yerler, ama onları yalnızca hiç kalkmamış bir beden güçlendirir. Daha önce yürümüş bir ceset sadece ettir.
+Morf nedir?
+Obur Ölülerin son evresi. Yeterince öğünden sonra kıdemli birkaç günde değişir: bacaklarında üçüncü bir eklem çıkar, dört ayak üzerinde hareket eder ve uzun sıçrayışlarla saldırır.
+Herkes öldükten sonra zombi olur mu?
+Salgının yakınında bulunan neredeyse herkes. Enfeksiyonu ilk günden beri taşırlar; bu yüzden kafası sağlam ölen herkes, ısırılmış olsun olmasın kalkar.
+Bir Obur Ölü kesin olarak nasıl öldürülür?
+Kafasını yok et, sonra bedeni yak ya da götür. Sokakta bırakılan beden bir kıdemliye yem olur.
+<1>Cordyceps Enfekteleri</1> canlıdır ve onları bir mantar yönetir, yani kontrol atışının onlar için bir anlamı yoktur. <2>Kanal Konakçıları</2> canlıdır, onları kafatasının tabanına saplanmış bir solucan yönetir ve boyun dışında bir yere gelen kurşun onlara da pek bir şey yapmaz. <3>Radyasyonlu Yürüyenler</3> de canlıdır ama onları yöneten bir şey yoktur: ölümcül doz önce kanı, sonra zihni yakar.
+Bu madde, kendi türünü yiyerek büyüyen zombilere bizim bakışımızdır. Andrey Kruz’un kitaplarının özeti ya da çevirisi değildir.
+## zombies/drain-hosts.html
+Kanal Konakçıları: kanalizasyondaki parazit zombiler | ZombieNotes
+Kanal Konakçıları, kafatasının tabanına saplanan bir solucanın yönettiği insanlardır. Su basmış kanallarda yaşar, sesle avlanırlar. Bulaşma, biçimler ve hayatta kalma yolları.
+Kanal Konakçıları: parazit zombi
+Bir solucan kafatasının tabanına saplanır ve bedeni kanalizasyonda yürütür. Üç biçim, nasıl avlandığı ve hayatta kalma yolları.
+Su basmış tuğla kanalda kambur gri bir figür, ensesinden soluk bir solucan kıvrılıyor, yanında Drain Hosts başlığı
+Su basmış tuğla bir kanalda ZombieNotes kulübesi. Açık kapıdan siyah su, uzak duvarda bir çalışma lambası ve suda yürüyen gri bir figür görünüyor
+Orada suyun içinde yürüyen bir şey var. Ses çıkarma.
+Kanal Konakçıları, bu madde
+Yırtık iş kıyafetli gri bir adam kanalizasyon savağında dizine kadar suda duruyor, kaldırılmış çelik kapağın arasından görünüyor, omzundan bir küme kancalı solucan çıkıyor
+Drain Hosts, fişliler, suda yürüyenler; solucanın kendisine fiş denir
+Parazit
+Durgun kanalizasyon suyunda üreyen bir solucan
+Sudaki larvalar ağızdan, burundan ya da açık yaradan girer
+Canlı ama artık söz onda değil
+Suda yavaş. Kısa atılımlarda hızlı
+İnsandan geriye bir şey kalmamış. Solucan dinler
+Kafatasının tabanındaki fiş. Kuru, açık arazi
+Konakçıyı ele geçiren parazitler pek çok hikâyede geçer, örneğin <1>Resident Evil 4</1>
+Kanal Konakçısı, boynunda solucan olan bir insandır. Solucan kafatasının tabanında oturur ve prize giren bir fiş gibi omuriliğe girer. O andan sonra beden onundur. Kişi hâlâ canlıdır, hâlâ nefes alır, hâlâ sıcaktır. Yalnızca yürüyen artık o değildir.
+Solucanın suya, karanlığa ve sessizliğe ihtiyacı vardır; bu yüzden konakçısını üçünün de olduğu yere indirir: su basmış kanallara, toplayıcılara ve şehrin altındaki tünellere. Orada ilk bakışta hâlâ insana benzer ama hareketleri onu her hafta biraz daha ele verir.
+Solucan durgun suda ürer. Larvaları görülemeyecek kadar küçüktür; o suyu yutan, damlacıklarını soluyan ya da açık yarayla içinden geçen herkes onları alabilir. Çoğu insan fark etmez. Birkaç gün baş ağrısı, tutuk bir boyun, geçmiş gibi görünen bir ateş.
+Sonra larva boyna ulaşır ve büyür. Bir hafta sonra parmak, bir ay sonra ön kol uzunluğundadır. O zamana kadar ilk belirtileri konakçı dışında herkes görür: uzun sessizlikler, kimsenin duymadığı seslere doğru eğilen bir baş ve kişinin bahaneler bulduğu bir su çekimi.
+Isırıkla bulaşmaz. Suyla bulaşır. Kanal Konakçılarının tek tesellisi budur ve hayatta kalanların her şeyi kaynatmasının nedeni de budur.
+Fiş
+Derinin altında, başın arkasından omurga boyunca aşağı inen bir çıkıntı vardır. Bu, solucanın gövdesidir ve iyi ışıkta üzerinden yavaş bir dalga geçtiği görülür. Kafatasına girdiği üst kısımda deri yumuşak bir şişlik oluşturur.
+Konakçı irkilince solucan bakmak için dışarı çıkar. Beden birden dikleşir, kollar kalkar, çene düşer ve ensesinden soluk, ıslak bir şey kıvrılıp sese doğru döner. Sonra geri çekilir ve beden yeniden çöker.
+Biçimler
+Solucan konakçısını avlandığı yere uyacak şekilde yeniden biçimlendirir. Üç biçim, adı olacak kadar yaygındır.
+Ön kolları çok uzun, alçak ve kambur gri bir figür siyah suda yürüyor
+Sızıntı
+Su basmış koridorlar ve sığ yerler
+Alçak ve kambur, gri ıslak derili; ön kolları o kadar uzun ki elleri suda sürüklenir. Onu görmeden önce duyarsın: düzensiz bir şapırtı, sonra sessizlik. Her keskin seste donar ve bekler. Çoğu insan ilk olarak bununla karşılaşır.
+Omuzları iyice kalkmış, başı aralarına gömülmüş uzun ve ince gri bir figür
+Kemerci
+Yüksek salonlar, tonozlar ve servis platformları
+Uzun ve ince, omuzları kalkık, başı aralarına çekilmiş. Yukarıda, tonozların altında ve metal platformlarda durur, kısa sarsıntılarla hareket eder, sonra hiç kıpırdamadan izler. İlk uyarı genellikle tuğladaki gölgesidir.
+Sırtında çarpık bir kambur olan büyük ve ağır gri bir figür suda duruyor
+Pıhtı
+Geniş teknik odalar
+Büyük ve ağır; sırtı çarpık, kumaş ve deri kıvrımları kalın. Yavaş hareket eder, çöpleri iter ve önünde bir dalga sürükler. Daha görünmeden çok önce platform uğuldar ve su titrer.
+Nasıl avlanırlar
+Solucan kulağıyla avlanır. Işık onun için az, koku daha da az şey ifade eder. Konakçı dakikalarca suda kıpırdamadan durur, başını küçük keskin hareketlerle çevirir ve yakında bir şey duyduğu anda atılır: bir adım, bir öksürük, yanına düşen bir damla.
+Tüneller bunu hem kolaylaştırır hem zorlaştırır. Yankı her sesi uzağa taşır ama aynı zamanda her yerden geliyormuş gibi yapar. Seni bir kez duyan konakçı yanlış yöne gidebilir. İki kez duyan gitmez.
+Su onun saklanmasına yardım eder. Dizlerinden aşağısı görünmez ve bir toplayıcının siyah suyunda birkaç metre ötede, duvara yaslanmış paçavra yığını gibi durabilir.
+<1>Fiş.</1> Solucanı kafatasına girdiği yerde kes ya da ez, beden hemen düşer. Kişi uyanmaz.
+<1>Kuru zemin.</1> Sudan uzakta solucan bir gün içinde zayıflar. Konakçılar tünellerden neredeyse hiç çıkmaz, çıkanlar da yavaştır.
+<1>Başka yerde gürültü.</1> Atılan bir taş, damlatan bir musluk ya da yan tüneldeki bir radyo bütün konakçıları kendine çeker.
+Bütün suyu kaynat. Açık yarayla suya girme, girdiğinde de ağzını kapalı tut.
+Su gürültülüyken, örneğin bir çıkış borusunun yanında hareket et; sessizken dur.
+Duyduğun şapırtı kesilirse sen de dur. Dinliyordur.
+Yüksek salonlarda yukarı bak. Kemerciler kemerlerin altında ve platformlarda oturur.
+Birbirinizin boynunu kontrol edin. Kafatasının tabanındaki şişlik, arkadaşınızın haftaları değil günleri kaldığını gösterir.
+Nereye gittiğini görmek için asla bir konakçıyı takip etme. Daha derine, diğerlerinin olduğu yere gider.
+Kanal Konakçısının ısırığı paraziti bulaştırır mı?
+Hayır. Larvalar durgun suda yaşar ve ağızdan, burundan ya da açık yaradan girer. Hayatta kalanlar bu yüzden suyu kaynatır.
+Bir konakçı kurtarılabilir mi?
+Hayır. Solucan kesilip çıkarıldığında ya da ezildiğinde beden hemen düşer ve kişi uyanmaz.
+Böyle parazitler gerçekten var mı?
+İnsanlarda yok. Doğada at kılı solucanları cırcır böceklerini suya atlatır, minik bir karaciğer kelebeği de karıncaları ot yapraklarına tırmandırır. Devamı: <1>Zombiler gerçek mi?</1>
+<1>Cordyceps Enfekteleri</1> de canlıdır ve onları da içlerindeki bir şey yönetir, ama mantar bütün bedeni ele geçirirken solucan tek bir yerde durur ve kesilip çıkarılabilir. <2>Obur Ölüler</2> gerçek cesetlerdir ve kanalizasyona taşınan bir morf kendine göre değişir. <3>Radyasyonlu Yürüyenler</3> de canlıdır ama onları yöneten bir şey yoktur: ölümcül doz önce kanı, sonra zihni yakar.
+Bu madde, bir parazitin yönettiği zombilere bizim bakışımızdır. Adlar, biçimler ve ayrıntılar ZombieNotes için uydurulmuştur.
+## zombies/radiation-walkers.html
+Radyasyon zombileri: Nightmare City türü | ZombieNotes
+Radyasyonlu Yürüyenler, ölümcül dozdan ölürken kontrolünü kaybedip kan arayan insanlardır; Nightmare City (1980) filmine saygı duruşu. Evreler ve hayatta kalma yolları.
+Radyasyonlu Yürüyenler: radyasyon zombisi
+Ölümcül doz önce kanı, sonra zihni yakar. Evreler, nasıl geçtiği ve hayatta kalma yolları.
+Gece havaalanında kanlı takım elbiseli, yüzü siyah kabuklu, elinde acil durum baltası olan bir yolcu, yanında Radiation Walkers başlığı
+Uçaktan kendi ayaklarıyla indiler. Onlardan sonra kimse inmedi.
+Radyasyonlu Yürüyenler, bu madde
+Kanlı takım elbiseli ve kravatlı kel bir adam, yüzü ve elleri çatlamış siyah kabukla kaplı, gece ıslak pistte elinde kırmızı acil durum baltasıyla yürüyor. Arkasında aydınlık bir nakliye uçağından başka yolcular iniyor; hangardaki eski televizyonda dans programı var
+Radiation Walkers, yanıklar, sıcak yürüyenler
+Radyasyon
+Reaktör kazasından sonra alınan ölümcül radyasyon dozu ve bedenin içindeki radyoaktif toz
+Virüs gibi değil. Isırık, kirlenmiş kanı ve tozu yaraya iter
+Canlı ve ölmekte
+İlk günlerde hızlı. Her hafta daha yavaş
+İstemeyeceğin kadar. Koşar, kapı açar ve keskin ne bulursa alır
+Kafa birini hemen durdurur. Gerisini zaman halleder: hiçbiri birkaç haftadan fazla yaşamaz
+Bu madde, Umberto Lenzi’nin <1>Nightmare City</1> (1980) filmine saygı duruşudur; film <2>City of the Walking Dead</2> adıyla da gösterildi. <3>Yaşayan Ölülerin Gecesi</3> (1968) filminde de suç radyasyona atılır
+Radyasyonlu Yürüyen, kimsenin sağ çıkamayacağı bir radyasyon dozu almış ve sessizce ölmemiş bir insandır. Doz, bedenin yeni kan yapma yeteneğini yok eder. Kazadan kalan toz kemiklere yerleşir ve içeriden yakmaya devam eder. Son haftaların bir yerinde beyin kişiden vazgeçer ve yalnızca açlığı tutar.
+Bu kütüphanedeki zombiler arasında en az uydurma gerektiren budur. Aşağıdaki neredeyse her adım gerçek radyasyon hastalığındaki gibidir. Tek bir şeyi değiştirdik: ölmekte olan bedenin kalan zamanıyla ne yaptığını.
+Hastalık nasıl işler
+Radyasyon önce en hızlı bölünen hücreleri vurur. İlk giden, bütün kanı üreten fabrika olan kemik iliğidir. Yeterince büyük bir dozdan sonra fabrika durur. Bedendeki kan bir süre yeter, sonra biter: enfeksiyonla savaşacak yeni akyuvar yok, kanamayı durduracak trombosit yok, oksijen taşıyacak alyuvar gittikçe az.
+Yürüyen bundan fazlasını almıştır. Kaza her yere ince radyoaktif toz bırakmış, solunan ya da yutulan toz kemiklere yerleşmiştir. Bedeni gece gündüz ışınlamaya devam eder; bu yüzden hiçbir şey şans eseri bile yenilenemez.
+En yüksek dozlarda sinir sistemi de etkilenir. Beyin şişer ve önce öfkeyi ve dürtüleri tutan bölümler iflas eder. Geriye aç, kanayan, bir şeyinin eksik olduğunu hisseden ve onu taşıyor gibi görünen en yakın şeyin peşine düşen bir beden kalır: sıcak kan.
+Kan içmek işe yaramaz. Beden onu kullanamaz ve bu bir tedavi değildir. Açlık yalnızca bir belirti daha.
+Radyasyon hastalığının bilinen bir seyri vardır. Yürüyen aynı üç adımdan geçer, yalnızca sonu daha kötüdür.
+İlk saatler
+Dozdan dakikalar sonra, iki güne kadar
+Bulantı ve kusma, baş ağrısı, ateş. Açıktaki deri güneş yanığı gibi kızarır. Ne kadar erken başlarsa doz o kadar büyüktür. İlk saat içinde kusanlar artık kurtarılamaz.
+Sakin günler
+Birkaç günden bir haftaya
+Hastalar iyileşiyor gibi görünür. Yer, konuşur, eve gitmek isterler. Çevredekiler için en tehlikeli zaman budur, çünkü kimse iyi görünen birini kilitlemek istemez. Saçlar avuç avuç dökülmeye başlar.
+Yürüyen
+Son haftalar
+Kan tükenir. Diş etleri kanar, deri su toplar ve tabaka tabaka soyulur, durduk yere morluklar çıkar. Kişi sessizleşir, sonra adına cevap vermeyi bırakır. Sonra kalkar ve insanlara doğru yürümeye başlar.
+Nasıl tanınır
+Önce yüze, sonra manşetlere bak. Toz yalnızca açıktaki deriyi yakmıştır; bu yüzden yüz ve eller kalın siyah bir kabukla kaplıdır ve kabuk yakada ve kollarda düz bir çizgiyle biter. Gömleğin altında deri soluk ve neredeyse sağlamdır. Uzaktan, birinin aşağısını boyamayı unuttuğu ucuz bir maskeye benzer. Maske değildir.
+Geri kalan her şeyleri sıradandır ve en kötüsü de budur. Takım elbise, kravat, cilalı ayakkabılar. Bindikleri uçuş için giyinmişlerdir.
+Ellerin ne işe yaradığını da unutmamışlardır. Yürüyen, kollarını uzatıp ayaklarını sürüyerek gezmez. Koşar, savurur ve kalktığında en yakınında ne varsa onu kullanır: mutfak bıçağı, boru, uçağın duvarındaki acil durum baltası.
+Nasıl geçer
+Radyasyon hastalığı bulaşıcı değildir. Geçecek bir mikrop yoktur. Yürüyenin geçirdiği şey tozdur.
+Kanı, tükürüğü ve derisi, onu öldüren radyoaktif parçacıkların aynısını taşır. Isırık bunları yaranın derinine iter; orada takılıp kurbanı içeriden ışınlamaya başlarlar. Birkaç ısırık ya da derin tek bir ısırık, ve kurban aynı yoldadır, yalnızca daha yavaş. Göze ya da ağza gelen kan da aynısını yapabilir.
+Yürüyenler tozu giysilerinde de taşır ve gittikleri her yere bırakır. Bir Yürüyenin uyuduğu oda güvenli değildir, öldükten sonra bedeni de değildir.
+Havaalanı
+Çoğu insanın gördüğü ilk Yürüyenler tahliye uçuşlarından çıktı. Reaktörün çevresindeki hastalar gece uzak hastanelere uçuruluyor, uçakları da korunması olmayan ve içeride ne olduğunu bilmeyen insanlar karşılıyordu. Klasik ilk işaret, kuleye cevap vermeyen, işaretsiz bir askerî nakliye uçağıdır. Yine de iner, durana kadar ilerler ve öylece bekler. Askerler çevresinde bir halka oluşturur. Sonra kapı açılır.
+Hâlâ havaalanlarında toplanırlar: geniş, açık, gece aydınlık ve gelip giden kalabalıklarla dolu. Yürüyen ışığa ve gürültüye doğru yürür.
+<1>Kafa.</1> Beyin, hâlâ emir veren son şeydir. Yürüyenin geri kalan her şeyi iflas etmek üzeredir ama o yine de koşar.
+<1>Zaman.</1> Her Yürüyen ölmektedir. En fazla birkaç hafta, çoğu zaman daha az. Kilitli bir kapının ardında bekle, sorun kendiliğinden biter.
+<1>Hiçbir şey iyileşmez.</1> Kan hücreleri olmayınca kesik kanamaya devam eder ve her çizik iltihaplanır. Yaralı Yürüyen çabuk zayıflar.
+<1>Dozimetre onu duyar.</1> Radyoaktiftirler. Karanlıkta birini görmeden önce sayaç tıklamaya başlar.
+Yanında dozimetre taşı ve ona gözlerinden çok güven.
+Her kesiği kapat. Hastaların ve bedenlerinin yanında eldiven, gözlük ve maske tak.
+Kazanın yakınında bulunan herkesi izle. Sakin günler herkesi kandırır. Sebepsiz iyileşenleri ayır.
+Yürüyenlerin bulunduğu yerde asla yeme, içme, sigara içme. Yıkan, üstünü değiştir ve eski giysileri geride bırak.
+İyot tabletleri yalnızca tiroidi korur. Seni bundan kurtarmaz.
+Isırılırsan yarayı hemen bol temiz suyla yıka. Isırığı geri almaz ama yıkayıp çıkardığın her toz zerresi önemlidir.
+Bütün bunlar tanıdık geliyorsa
+O zaman bunu büyük ihtimalle gece geç saatte, kötü bir kasette izledin. 1980’de, koşan zombiler olağanlaşmadan çok önce, Umberto Lenzi <1>Nightmare City</1> filminde bir uçak dolusunu bir şehrin üzerine saldı. Koşuyor, silah taşıyor ve kanın peşine düşüyorlardı. Lenzi onlar için zombi sözcüğünü sevmezdi. Ona göre bunlar kirlenmiş insanlardı ve biz de burada onları tam olarak böyle ele alıyoruz.
+Yani bu madde bir teşekkür notu. Filmi biliyorsan gözün uçakta, manşetlerde ve hâlâ dans programı gösteren her televizyonda olsun. Bir gün hepsinin yalnızca bir kâbus olduğundan emin uyanırsan, iniş izni isteyen bir şey var mı diye bir bak.
+Radyasyon insanları zombiye çevirebilir mi?
+Hayır. Radyasyon hücrelere zarar verir ve yüksek doz öldürür, ama kimseyi kan avına çıkarmaz. Bu maddedeki evreler gerçek radyasyon hastalığını izler. Yürüme kısmı kurgudur.
+Radyasyon hastalığı bulaşıcı mı?
+Hastalığın kendisi değil. Derideki, giysideki ya da kandaki radyoaktif toz ise başkalarını kirletebilir ve bu maddede ısırık tam olarak bunu yapar.
+Radyasyonlu Yürüyen ne kadar yaşar?
+En fazla birkaç hafta. Beden yeni kan yapamaz, bu yüzden her Yürüyen kalktığı günden itibaren ölmektedir.
+Bu zombi hangi filmden?
+Umberto Lenzi’nin <1>Nightmare City</1> (1980) filmine saygı duruşudur; orada kirlenmiş insanlar koşar, silah kullanır ve kanın peşine düşer.
+<1>Obur Ölüler</1>, ölümden sonra kalkan ve kendi türünü yiyerek büyüyen gerçek cesetlerdir. Yürüyen ise ölüp kalkmaz: baştan sona canlıdır. <2>Cordyceps Enfekteleri</2> ve <3>Kanal Konakçıları</3> da canlıdır ama içlerindeki bir şey yönetir. Yürüyeni yöneten hiçbir şey yoktur. O yalnızca zamanı tükenen bir bedendir.
+Bu madde, radyasyonun yarattığı zombilere bizim bakışımızdır. Evreler akut radyasyon hastalığının gerçek seyrini izler; açlık, Yürüyenler ve adlar ZombieNotes için uydurulmuştur. Tıbbi bir rehber değildir.
+<1>Nightmare City</1> hak sahiplerine aittir. Onlarla bir bağlantımız yok ve buradaki hiçbir şey filmden alınmadı: görüntü, kare, müzik ya da karakter yok.
+## guides/are-zombies-real.html
+Zombiler gerçek mi? Zombi karıncalar, kuduz ve Haiti | ZombieNotes
+Hayır, ölüler yürümez. Ama gerçek mantarlar, solucanlar ve virüsler konakçılarını ele geçirir. Bilim zombiler, Cordyceps, kuduz ve Haiti zombileri hakkında ne diyor.
+Zombiler gerçek mi?
+Ölüler yürümez, ama bazı gerçek parazitler konakçılarını yönetir. Bilimin söyledikleri.
+Hayır. Bilimin bildiği hiçbir şey ölü bir insanı kaldırıp yürütemez. Ama bu fikir yoktan çıkmadı. Bazı mantarlar, solucanlar ve yaban arıları canlı hayvanların kontrolünü gerçekten ele geçirir, gerçek bir virüs kurbanlarını ısırmaya iter ve Haiti’de zombi yaşayan bir geleneğin parçasıdır.
+Ölüler neden yürüyemez
+Kasların enerjiye, enerjinin de dolaşan kanın getirdiği oksijene ihtiyacı vardır. Kalp durunca bu birkaç dakika içinde biter. Birkaç saat sonra kaslar ölüm katılığıyla kilitlenir, bir iki gün sonra da çözülmeye başlar. Beyninde ne olursa olsun, bir cesedin yürüyecek hiçbir şeyi kalmamıştır.
+Doğadaki gerçek zombiler
+Bunlar gerçektir ve her biri canlı bir hayvanı alete çevirir.
+Kurban
+Kurbana ne yaptırır
+<1>Ophiocordyceps unilateralis</1> mantarı
+Marangoz karıncalar
+Yuvadan ayrılıp bir bitkiye tırmanmak ve çenesini bir yaprağa kilitlemek; mantar orada bedenden dışarı büyür
+At kılı solucanları
+Cırcır böcekleri ve çekirgeler
+Suya atlamak; yetişkin solucan orada dışarı çıkar
+Küçük karaciğer kelebeği
+Karıncalar
+Bir ot yaprağının ucuna tırmanıp bir koyun tarafından yenmeyi beklemek
+Zümrüt hamam böceği arısı
+Hamam böcekleri
+Arının peşinden yuvasına girmek ve larva onu yerken orada kalmak
+Toxoplasma gondii
+Fareler ve sıçanlar
+Bazı çalışmalara göre kedi kokusundan korkmayı bırakmak
+Cordyceps insanlara bulaşabilir mi?
+Buna dair hiçbir işaret yok. Bu mantarlar milyonlarca yıl boyunca belirli böceklere uyum sağladı ve çoğu mantar insan vücudunun sıcaklığı olan 37 °C’de büyüyemez. Akraba bir tür olan <1>Cordyceps militaris</1> yiyecek olarak bile satılır. İnsanda yaşamayı öğrenen sürüm yalnızca hikâyelerde var, bizim <2>Cordyceps Enfekteleri</2> gibi.
+Kuduz, zombi virüsüne en yakın şey
+Kuduz sinirler boyunca beyne ilerler. Bilinç bulanıklığına, saldırganlığa ve su korkusuna yol açabilir ve ısırıkla yayılır. Belirtiler ortaya çıktıktan sonra neredeyse her zaman ölümcüldür. Dünya Sağlık Örgütü yılda yaklaşık 59.000 ölüm tahmin ediyor; neredeyse hepsi köpek ısırığından. Filmlerden farkı, kuduzun durdurulabilmesidir: yarayı yıka, doktora git ve belirtiler başlamadan aşı ol.
+Haiti zombileri
+Haiti vudusunda zombi, bir büyücünün iradesini çaldığı kişidir. İnanç kölelikten doğdu ve korktuğu şey sonsuz köleliktir. 1980’lerde etnobotanikçi Wade Davis, balon balığı zehri içeren bir tozun bu hikâyeleri açıklayabileceğini öne sürdü. Başka bilim insanları örneklerde çok az zehir buldu ya da hiç bulmadı ve kuram hiçbir zaman doğrulanmadı.
+Sağlık yetkilileri neden zombilerden söz ediyor
+2011’de ABD Hastalık Kontrol ve Korunma Merkezleri (CDC) “Preparedness 101: Zombie Apocalypse” adlı bir rehber yayımladı. Amacı olan bir şakaydı. Su, yiyecek, ilaç, belgeler ve aile için bir buluşma noktası, yaşayan ölüler salgınında olduğu kadar kasırgada da işe yarar.
+Zombi kıyameti olabilir mi?
+Yürüyen cesetlerle olmaz. Tehlikeli yeni bir hastalık hızla yayılabilir, ama bu bir filme değil salgına benzer.
+Hiç zombiye çevrilen biri oldu mu?
+Kanıtlanmış bir vaka yok. En bilinen hikâye Haiti’den Clairvius Narcisse’inki: 1980’de geri dönmüş ve 1962’de diri diri gömüldüğünü söylemişti. Hiçbir zaman doğrulanmadı.
+Zombi virüsüne en çok hangi hastalık benzer?
+Kuduz. Beyni etkiler, saldırganlığa yol açabilir ve ısırıkla geçer. Zamanında yapılan aşı onu önler.
+Sıradaki okuma
+<1>Zombi türleri</1>: sekiz tür ve onları ayırt etmenin yolları.
+Kaynaklar: M. A. Fredericksen ve diğerleri, karınca kasındaki mantar ağları üzerine, <1>PNAS</1>, 2017. V. A. Robert ve A. Casadevall, mantarlara karşı bir engel olarak vücut ısısı üzerine, <2>The Journal of Infectious Diseases</2>, 2009. M. Berdoy ve diğerleri, sıçanlar ve <3>Toxoplasma</3> üzerine, <4>Proceedings of the Royal Society B</4>, 2000. Dünya Sağlık Örgütü, <5>kuduz bilgi notu</5>. CDC, “Preparedness 101: Zombie Apocalypse”, 2011.
+Bu tıbbi tavsiye değildir. Seni bir hayvan ısırırsa hemen doktora git.
+## guides/types-of-zombies.html
+Zombi türleri: 8 tür ve onları ayırt etme yolları | ZombieNotes
+Folklordan, filmlerden ve oyunlardan sekiz zombi türü: vudu, yaşayan ölü, enfekte, mantar, parazit, radyasyon, büyü ve mutant. Nedenleri, hızları ve zayıf noktaları.
+Zombi türleri: 8 tür ve onları ayırt etme yolları
+Vudu, yaşayan ölü, enfekte, mantar, parazit, radyasyon, büyü ve mutant zombilerin karşılaştırması.
+Zombi türleri
+Filmlerdeki, oyunlardaki ve kitaplardaki neredeyse her zombi sekiz türden birine girer: vudu zombisi, yaşayan ölü, enfekte, mantar zombisi, parazit konakçısı, radyasyon zombisi, büyüyle kaldırılan ölü ve bunların herhangi birinden çıkabilen mutant. Onları ayıran görünüşleri değildir. Önemli olan bedeni neyin hareket ettirdiği, kişinin hâlâ yaşayıp yaşamadığı ve onu durdurmak için neyi yok etmen gerektiğidir.
+Tür
+Neden ortaya çıkar
+Nasıl durdurulur
+Nereden bilinir
+Vudu zombisi
+Bir büyücü
+Mezardan alınmış
+Yavaş
+Onu efendisinden kurtarmak
+Haiti folkloru, <1>White Zombie</1> (1932)
+Çoğu zaman bilinmez
+Beyni yok etmek
+<1>Yaşayan Ölülerin Gecesi</1> (1968)
+Enfekte
+Bir virüs
+Hızlı
+İnsanı öldüren her şey
+<1>28 Gün Sonra</1> (2002)
+Parazit bir mantar
+Başta canlı
+Hızlı, sonra yavaş
+Ateş
+<1>The Last of Us</1> (2013)
+Parazit konakçısı
+Bir solucan ya da başka bir parazit
+Konakçıya bağlı
+Paraziti öldürmek
+<1>Resident Evil 4</1> (2005)
+Radyasyon zombisi
+Ölümcül bir doz
+Kafa ya da zaman
+<1>Nightmare City</1> (1980)
+Büyüyle kaldırılan
+Bir büyü ya da lanet
+Her türlü
+Büyüyü bozmak ya da ateş
+<1>Game of Thrones</1> dizisindeki ölüler
+Mutant
+Zaman verilirse yukarıdakilerin herhangi biri
+İkisi de olabilir
+Çok hızlı ya da çok güçlü
+Kendine özgü zayıf noktası
+<1>Left 4 Dead</1> (2008)
+Vudu zombileri
+Sözcük buradan gelir. Haiti folklorunda zombi, bokor denen bir büyücünün mezardan alıp çalışmaya zorladığı kişidir. Isırmaz ve bulaştırmaz. Korkulan zombi değil, ona dönüşmektir: ölümden sonra bile köle olmak.
+Yaşayan ölüler
+Klasik yürüyen ceset. Kuralları 1968’de George A. Romero koydu: ölüler kalkar, yavaştırlar, canlıları yerler ve onları yalnızca beynin yok edilmesi durdurur. Filmde zombi sözcüğü hiç geçmez. Bizim <1>Obur Ölüler</1> buradan başlar, sonra birbirlerini yemeye koyulurlar.
+Enfekteler
+Hiç de ölü değiller. Virüs öfke dışında her şeyi siler; kişi koşar, vurur ve ısırır. Herkes gibi yorulur, acıkır ve kanarlar. Hayranlar onlara zombi denip denmeyeceğini hâlâ tartışıyor. Nefes alıyorsa enfektedir.
+Mantar zombileri
+En genç tür ve doğaya en yakın olanı. Mantar bedenin içinde büyür, onu kukla gibi hareket ettirir, sonra sporlarını yaymak için kullanır. Fikir, bunu karıncalara yapan gerçek bir mantardan gelir. Bkz. <1>Cordyceps Enfekteleri</1>.
+Parazit konakçıları
+Kişinin içinde bir şey yaşar ve onu yönetir: bir solucan, bir larva, bir koloni. Beden sıcak kalır, hatta bazen konuşur. Zayıf nokta parazitin oturduğu yerdir. Bkz. <1>Kanal Konakçıları</1>.
+Radyasyon zombileri
+İnsanların atomdan virüsten çok korktuğu Soğuk Savaş’ın ürünü. Beden içeriden yanar, önce zihin gider, geriye kalan da insanlara doğru koşar. Bkz. <1>Radyasyonlu Yürüyenler</1>.
+Folklordan sonraki en eski fikir: bir ölü büyücüsü, bir lanet ya da soğuk bir kral ordu kaldırır. Bu ölüler yemez ve bulaştırmaz. İtaat ederler. Emirleri vereni bul, ordu düşer.
+Mutantlar
+Oyunların bölüm sonu düşmanlarına ihtiyacı vardı, zombiler de değişmeyi öğrendi: kimi tükürür, kimi sıçrar, kimi durdurulamayacak kadar büyüktür. İyi bir hikâyede mutasyonun bir nedeni vardır. Örneğin bir <1>morf</1> ancak yedikleri kadar güçlüdür.
+Hızlı mı, yavaş mı?
+Hız genellikle bedenin canlı olup olmadığını söyler. Ölü beden yavaştır, çünkü kaslarını besleyen bir şey yoktur. Canlı olan, enfekte ya da zehirlenmiş, var gücüyle koşabilir. İstisnalar ünlü olanlardır, 2004 yapımı <1>Ölülerin Şafağı</1> filmindeki koşan ölüler gibi.
+Karşındaki zombinin türü nasıl anlaşılır
+<1>Nefes alıyor mu?</1> Alıyorsa enfekte, mantar, parazit konakçısı ya da radyasyonludur. Bir insan gibi yaralanabilir.
+<1>Neye tepki veriyor?</1> Ses, mantara ya da parazite işaret eder. Işık ve kalabalık, radyasyona. Canlı olan her şey, yaşayan ölüye.
+<1>Arkasında ne bırakıyor?</1> Spor, ıslak izler, radyoaktif toz ya da hiçbir şey. Neye dokunmaman gerektiğini bundan anlarsın.
+Kaç zombi türü var?
+Resmî bir liste yok. Nedenlerine göre ayrılınca neredeyse hepsi sekiz türe sığar: vudu, yaşayan ölü, enfekte, mantar, parazit, radyasyon, büyü ve mutant.
+Zombi ile enfekte arasındaki fark nedir?
+Klasik anlamda zombi, hareket eden bir cesettir. Enfekte ise bir hastalık yüzünden kontrolünü kaybetmiş canlı bir insandır.
+İlk zombi filmi hangisi?
+İlk uzun metrajlı zombi filmi olarak genellikle <1>White Zombie</1> (1932) gösterilir. Et yiyen modern zombi ise <2>Yaşayan Ölülerin Gecesi</2> (1968) ile doğdu.
+<1>Zombiler gerçek mi?</1> Bilimin bu fikirlerin her biri hakkında söyledikleri.
+Film ve oyun adları her türe örnek olarak verilmiştir. Sekiz türe ayırma bize aittir.

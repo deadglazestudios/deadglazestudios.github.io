@@ -1,0 +1,491 @@
+## index.html
+ZombieNotes: tipos de zumbis explicados | Deadglaze Studios
+Enciclopédia gratuita de tipos de zumbis: mortos-vivos, zumbis de fungo, de parasita e de radiação. O que causa cada um, como se espalham, estágios, pontos fracos e como sobreviver.
+ZombieNotes: uma enciclopédia de tipos de zumbis
+Zumbis diferentes. Autores diferentes. Uma só biblioteca.
+Um letreiro abandonado do ZombieNotes contra a última luz do pôr do sol
+Ir para a biblioteca
+Biblioteca
+Guias
+Sobre
+ZombieNotes, uma enciclopédia de tipos de zumbis
+Escolha um zumbi
+Infectados por Cordyceps
+Mortos Vorazes
+Hospedeiros do Esgoto
+Caminhantes Radioativos
+← Afastar-se
+Tipos de zumbis
+O ZombieNotes é uma enciclopédia gratuita de tipos de zumbis. Cada verbete explica um deles: o que o causa, como se espalha, como muda, onde é fraco e como sair vivo de um encontro.
+Homem infectado por fungo, de jaleco rasgado, em pé num laboratório abandonado
+Fungo · Deadglaze Studios
+Um morfo magro agachado na neve à noite, com focinho de cachorro, presas ensanguentadas e braços compridos com garras
+Morto-vivo · Deadglaze Studios
+Um homem cinzento numa eclusa de esgoto, atrás de uma comporta de aço erguida; vermes com ganchos saem do ombro dele
+Parasita · Deadglaze Studios
+Um homem de terno manchado de sangue, com o rosto coberto de crosta preta, segura um machado vermelho de emergência numa pista molhada à noite; atrás dele, um avião de transporte com a porta iluminada
+Radiação · Deadglaze Studios
+<1><2>Tipos de zumbis</2></1><3>Oito tipos do folclore, do cinema e dos jogos, e como diferenciá-los.</3>
+<1><2>Zumbis existem?</2></1><3>O que a ciência diz, das formigas-zumbi à raiva.</3>
+Comparação entre os zumbis
+Zumbi
+Causa
+Vivo ou morto
+Como se espalha
+Ponto fraco
+Perigo
+Fungo
+Vivo
+Mordidas e esporos
+Fogo, ar seco
+Desconhecida, está no ar
+Morto
+Qualquer morte; uma mordida acelera
+A cabeça
+Verme parasita
+Larvas em água parada
+O verme no pescoço
+Dose letal de radiação
+Vivo, mas morrendo
+Poeira radioativa na mordida
+A cabeça, o tempo
+Perguntas e respostas
+Qual é o zumbi mais perigoso?
+Nesta biblioteca, os <1>Mortos Vorazes</1>. Quase todo mundo já carrega a infecção, e um cadáver que come o bastante vira um morfo mais rápido que qualquer pessoa.
+Todo zumbi morre com um tiro na cabeça?
+Não. Funciona com os mortos-vivos e com os Caminhantes Radioativos. O fungo precisa ser queimado, e o parasita precisa ser cortado do pescoço.
+Os zumbis estão vivos ou mortos?
+Depende do tipo. Os zumbis clássicos são cadáveres. Os infectados e os zumbis de fungo, de parasita e de radiação são pessoas vivas que perderam o controle do próprio corpo.
+Escreva o próximo verbete
+Escolha um tipo de zumbi que ainda não está aqui e descreva com as suas palavras. O verbete leva o seu nome. <1>Como virar autor</1>
+O ZombieNotes é uma enciclopédia feita por fãs, da Deadglaze Studios. Os títulos de jogos, filmes e livros pertencem aos seus donos e são usados só para indicar onde aparecem zumbis parecidos.
+## about.html
+Sobre, autores e direitos autorais | ZombieNotes
+O que é o ZombieNotes, quem faz, como escrever o seu próprio verbete de zumbi e como titulares de direitos podem falar com a gente.
+Sobre o ZombieNotes
+O que é esta biblioteca, quem faz e como escrever o seu próprio verbete.
+Ir para o conteúdo
+O ZombieNotes é uma enciclopédia de zumbis gratuita, feita por fãs. Cada verbete trata de um tipo: de onde vem, como se espalha, o que faz e como você poderia sobreviver a um encontro. Pessoas diferentes escrevem verbetes diferentes, então as vozes também mudam.
+Quem faz
+A biblioteca é mantida pela <1>Deadglaze Studios</1>, um estúdio independente de jogos. Todo verbete traz o nome do autor. O ZombieNotes não tem ligação com os criadores dos jogos, livros ou filmes citados aqui, nem aprovação deles.
+Como virar autor
+Escolha um tipo de zumbi que não esteja na biblioteca e escreva sobre ele com as suas palavras, em inglês ou no seu idioma. Há duas formas de enviar:
+<1>GitHub.</1> Copie o modelo, preencha e abra um pull request na <2>pasta do ZombieNotes</2>. O passo a passo está no README.
+<1>E-mail.</1> Mande o texto e a sua imagem, e nós montamos a página. Endereço: <2>em breve</2>.
+Você responde pelo seu verbete, e ele continua sendo seu. Outras pessoas podem corrigir erros de digitação. Mudanças maiores precisam da sua concordância e são marcadas como “Editado por”.
+O que aceitamos
+Só texto original. Nada copiado ou traduzido de jogos, livros, wikis ou wikis de fãs.
+Imagens suas, ou imagens com licença livre, com o nome do artista e da licença.
+Nada de capturas de tela, artes oficiais, logotipos ou fan art de outras pessoas.
+Se existe um zumbi parecido em um jogo, livro ou filme, coloque o título em “Aparece em”. Não reconte a história nem use os termos dela.
+Para titulares de direitos
+Se você acredita que algo aqui usa a sua obra sem permissão, diga em que página está, qual é a obra e como falar com você. Vamos verificar e retirar ou alterar o material onde for preciso.
+E-mail: <1>em breve</1>. Você também pode <2>abrir uma issue no GitHub</2>, que é pública.
+← Voltar para a biblioteca
+## zombies/cordyceps-infected.html
+Zumbi de Cordyceps: infecção, estágios e pontos fracos | ZombieNotes
+Os Infectados por Cordyceps são pessoas vivas controladas por um fungo parasita, inspirado no fungo real das formigas-zumbi. Infecção, três estágios e como sobreviver.
+Infectados por Cordyceps: o zumbi de fungo
+Pessoas controladas por um fungo parasita. Infecção, três estágios, pontos fracos e como sobreviver.
+Silhueta contra a luz com hastes de fungo crescendo da cabeça, ao lado do título Cordyceps Infected
+Ir para o verbete
+O quiosque do ZombieNotes à noite. Pela porta aberta, um porto com neblina, contêineres e vultos sob um único poste
+Neblina no cais. Eles seguem o som.
+Infectados por Cordyceps, este verbete
+<1>Escrito por Deadglaze Studios</1> · <2/>
+Resumo
+Homem infectado por fungo, de jaleco rasgado, em pé num laboratório abandonado, com hastes de fungo crescendo da cabeça
+Outros nomes
+Cordyceps Infected, esporeiros, os Enraizados
+Autor
+Família
+Fungo
+Origem
+Um fungo parasita que passou dos insetos para as pessoas
+Vivo, mas sem controle
+Velocidade
+Rápido no começo, mais lento a cada estágio
+Inteligência
+Só instinto
+Pontos fracos
+Fogo, ar seco, máscaras vedadas
+Aparece em
+Zumbis de fungo parecidos aparecem em <1>The Last of Us</1> e <2>The Girl with All the Gifts</2>
+O que são
+Os Infectados por Cordyceps não estão mortos. Eles respiram, suam, e o coração continua batendo por meses. O que perderam foi o uso do próprio corpo. Um fungo cresceu entre os músculos e agora decide para onde as pernas vão.
+Ele quer uma coisa só: chegar a um lugar onde os esporos encontrem a próxima pessoa. Tudo o que um corpo infectado faz, da primeira mordida ao último passo, serve a isso.
+O fungo por trás dessa ideia é real. O <1>Ophiocordyceps unilateralis</1> vive em florestas tropicais, inclusive no Brasil, e infecta formigas-carpinteiras. A formiga doente sai do ninho, sobe até uns 25 centímetros do chão, crava as mandíbulas na nervura de uma folha e morre ali. Alguns dias depois, uma haste sai das costas dela e solta esporos sobre as formigas que passam embaixo.
+Pesquisadores que olharam dentro de formigas infectadas viram o fungo enrolado nas fibras musculares, enquanto o cérebro tinha sido deixado em paz. Talvez a formiga seja menos uma mente controlada e mais uma passageira.
+O fungo real não infecta pessoas. Este verbete imagina uma cepa que aprendeu.
+Infecção
+São duas portas de entrada. A mordida empurra os fios do fungo direto para a ferida. Os esporos demoram mais: eles se instalam nos pulmões de quem respira sem máscara perto de um corpo antigo.
+O primeiro dia parece gripe: febre, mãos duras e uma sede que a água não mata. No segundo dia os dedos começam a se mexer sozinhos. A maioria ainda é ela mesma nessa hora, e sabe o que isso quer dizer.
+Estágios
+Figura com duas hastes finas começando a crescer da cabeça
+Portador
+Primeiras duas semanas
+De costas, é fácil confundir com uma pessoa. Corre, escala e morde. É o estágio mais ativo.
+Figura com várias hastes e placas de fungo orelha-de-pau
+Errante
+De semanas a meses
+O fungo endurece sobre o rosto e os ombros. Lento, meio cego e muito difícil de derrubar.
+Figura coberta de hastes altas e fileiras de fungo orelha-de-pau
+Enraizado
+O fim
+O corpo sobe até um lugar úmido, trava a pegada e para. As hastes se abrem e o ar se enche de esporos.
+Aparência
+Os primeiros sinais são pequenos: fios cinzentos embaixo das unhas, um anel turvo em volta da íris, pele com cheiro de folha molhada. Depois hastes finas e escuras rompem o couro cabeludo, cada uma com a ponta inchada. Mais tarde, prateleiras de fungo crescem de um lado do corpo, em geral o que pega menos luz.
+A roupa fica no corpo até apodrecer. É fácil passar direto por um Enraizado de capa de chuva velha, e é aí que mora o perigo.
+Comportamento
+Os Portadores seguem o som e se juntam em grupos soltos. Não planejam nem armam emboscadas. Se perdem o som, ficam parados até ouvir outro.
+Os Errantes param de caçar e procuram um lugar para se fixar. Evitam o sol direto e seguem a água, por isso se acumulam em porões, túneis e térreos alagados.
+Os Enraizados não fazem absolutamente nada. Um cômodo com um deles pode continuar mortal muito depois de o corpo secar.
+<1>O fogo</1> destrói o fungo e os esporos. Queime o Enraizado de fora do cômodo, nunca de dentro.
+<1>O ar seco</1> atrasa todos os estágios. No deserto e em geada forte, os Errantes ficam quebradiços e raramente vivem o bastante para criar raiz.
+<1>Máscaras vedadas</1> barram totalmente os esporos. Cachecol ou máscara de poeira, não.
+Como sobreviver
+Fique no alto e no seco. Sótão é melhor que porão.
+Olhe para o teto e para o alto das paredes antes de entrar num cômodo. É ali que estão os Enraizados.
+Se a poeira flutua na luz e não cai, vá embora. Talvez não seja poeira.
+Coloque a máscara antes de abrir a porta.
+Faça silêncio perto dos Portadores. Jogue alguma coisa para longe e ande para o outro lado.
+Depois de uma mordida, peça para a pessoa estender as mãos. Observe os dedos.
+O Cordyceps pode infectar humanos?
+Não. O fungo real é adaptado a insetos, e a maioria dos fungos não consegue crescer na temperatura do corpo humano. Os infectados deste verbete são ficção construída sobre uma ideia real.
+Os zumbis de Cordyceps estão vivos ou mortos?
+Vivos. O coração bate e os pulmões funcionam o tempo todo. O fungo move os músculos de uma pessoa viva, não de um cadáver.
+Como parar um zumbi de Cordyceps?
+Com fogo, porque ele destrói o fungo e os esporos ao mesmo tempo. O ar seco atrasa a infecção, e uma máscara vedada mantém os esporos fora dos pulmões.
+É a mesma coisa que <1>The Last of Us</1>?
+Não. O jogo tornou a ideia famosa, mas os estágios, os nomes e as regras daqui são nossos. Os dois partem do mesmo fungo real que infecta formigas.
+Zumbis relacionados
+Os <1>Mortos Vorazes</1> são cadáveres de verdade que crescem comendo os da própria espécie. Para um fungo isso não serve de nada. Os <2>Hospedeiros do Esgoto</2> também estão vivos, guiados por um verme plugado na base do crânio, e caçam pelo som em esgotos alagados. Os <3>Caminhantes Radioativos</3> também estão vivos, mas nada os guia: uma dose letal queima o sangue e depois a mente.
+Leia a seguir: <1>tipos de zumbis</1> e <2>zumbis existem?</2>
+Mais sobre o fungo real: S. B. Andersen e outros, “The Life of a Dead Ant”, <1>The American Naturalist</1>, 2009. M. A. Fredericksen e outros, sobre as redes do fungo nos músculos da formiga, <2>PNAS</2>, 2017.
+Texto e imagens: Deadglaze Studios.
+## zombies/feeding-dead.html
+Mortos Vorazes: zumbis que evoluem comendo uns aos outros | ZombieNotes
+Os Mortos Vorazes são cadáveres ambulantes que crescem comendo os da própria espécie: primeiro veteranos, depois morfos que saltam. Infecção, estágios e como sobreviver.
+Mortos Vorazes: o zumbi morto-vivo
+Mortos que crescem comendo os da própria espécie. Três estágios, regras de alimentação, o morfo e como sobreviver.
+Um morfo magro agachado na neve à noite, braços compridos com garras até o chão, uma única janela acesa ao fundo, ao lado do título Feeding Dead
+O quiosque do ZombieNotes à noite. Pela porta aberta, um pátio com neve entre prédios escuros de nove andares, com uma janela acesa
+Uma janela acesa. Tem alguma coisa na marquise.
+Mortos Vorazes, este verbete
+Um morfo magro agachado na neve à noite: focinho de cachorro com presas longas e ensanguentadas, orelhas para os lados, braços até o chão com garras enormes, camiseta listrada rasgada e shorts, relógio no pulso, pernas dobradas para trás sobre patas com garras
+Feeding Dead, os mortos famintos; veteranos e morfos nos estágios seguintes
+Morto-vivo
+Desconhecida. No primeiro dia já estava no ar
+Quase todo mundo já carrega. A morte ou uma mordida ativa
+Lento no começo. Um morfo é mais rápido que qualquer pessoa
+Nenhuma no começo. Veteranos aprendem, morfos caçam
+A cabeça, e mais nada
+Zumbis parecidos aparecem na série de romances de Andrey Kruz <1>Epokha Myortvykh</1> (<2>The Age of the Dead</2>)
+No começo, os Mortos Vorazes são cadáveres ambulantes comuns. São lentos, não pensam, e um sozinho é fácil de enfrentar. O perigo está na quantidade, e em quase todo mundo que ainda está vivo já carregar a mesma coisa.
+A diferença aparece depois. Alguns mortos começam a comer os da própria espécie, e cada refeição os muda. Um cadáver que comeu o bastante vira veterano: mais forte, mais rápido e cauteloso. Um veterano que continua comendo vira morfo, que já não é um cadáver lento, e sim um predador que anda aos saltos.
+Ninguém viu aquilo chegar. No primeiro dia simplesmente estava no ar, e todos que respiravam perto do surto inalaram sem perceber. Fica dormindo no corpo e não faz nada enquanto a pessoa vive.
+Acorda na morte. Quem carrega aquilo e morre com a cabeça inteira se levanta de novo, seja qual for a causa: mordida, infarto, queda de uma varanda. A mordida só acelera as coisas. A febre vem em poucas horas, e a pessoa morre e se levanta logo depois.
+Então toda morte é um cadáver novo de pé, a não ser que alguém destrua a cabeça antes. Os sobreviventes chamam isso de tiro de controle e fazem com todos os corpos, inclusive os dos seus.
+Um morto cinzento de casaco de inverno, em pé com os braços caídos
+A partir do dia em que se levanta
+Lento, desajeitado e cego para tudo que não seja gente. O perigo é a mordida, não a força.
+Um morto inclinado para a frente, com um braço estendido
+Veterano
+Depois de comer os seus
+Cada refeição o deixa mais forte e mais rápido. Ele para de vagar, começa a esperar e aprende a quebrar a cabeça antes de comer.
+Um morfo de perfil, curvado sobre pernas que dobram para trás como as de um cachorro, cabeça achatada com focinho comprido e uma corcova na nuca
+Morfo
+Depois de refeições suficientes
+Muda em poucos dias. Uma terceira articulação cresce nas pernas, e ele anda de quatro em saltos longos. Só um tiro na cabeça o para.
+O que faz eles crescerem
+Nem toda refeição conta. Os mortos só crescem com a própria espécie, e só com um corpo que nunca se levantou: alguém morto em vida, ou um morto recente com a cabeça destruída para não se levantar. Um cadáver que já andou e foi abatido depois é só carne. Comê-lo não muda nada.
+Com os animais é igual. Um porco morto que come pessoas continua sendo um porco morto comum. Um cachorro morto que come cachorros, não.
+No começo a cabeça se quebra por sorte: um carro, uma queda, a bala de um sobrevivente. O veterano não precisa mais de sorte. Ele vai na cabeça de propósito, e é aí que fica perigoso de verdade.
+O problema do tiro de controle
+O tiro de controle impede o corpo de se levantar. Também o transforma exatamente na comida que um veterano procura. Uma rua depois de um confronto, com todos os corpos devidamente baleados na cabeça, é uma mesa posta.
+Por isso os sobreviventes cuidadosos queimam seus mortos ou os levam embora, e por isso um corpo que sumiu de manhã é notícia pior do que um morto andando.
+O morfo
+O morfo ainda parece a pessoa que foi, e isso é o pior dele. O rosto é quase humano até a boca abrir, e então ela continua abrindo, quase até as orelhas. Anda sobre os nós dos dedos com os ombros altos, como um babuíno. As pernas dobram em três pontos, como as de um gato ou de um sapo, e cada salto cobre vários metros. Ele se senta em marquises, telhados de garagem e balanços, e observa antes de se mexer.
+Ainda usa o que a pessoa usava: trapos de camisa, um cinto, às vezes um relógio de pulso ou uma corrente no pescoço. Um relógio ainda funcionando no pulso de uma coisa que corre sobre os nós dos dedos ninguém esquece.
+Balas no corpo atrasam, mas não param. Só a cabeça para.
+O morfo e o seu lugar
+O morfo é moldado pelo lugar onde encontra comida garantida pela primeira vez, e isso só acontece uma vez. Um morfo que cresceu entre prédios é feito para pátios e telhados: pernas fortes, salto longo, bons olhos no escuro.
+Se depois ele se muda e começa a comer em outro lugar, por exemplo no esgoto, volta a mudar, devagar. A pele fica pálida, as orelhas crescem, e ele aprende a gritar no escuro e ouvir o eco, como um morcego. Mas nunca perde de todo a primeira forma, e quem sabe o que procurar ainda consegue dizer de onde ele veio.
+Os animais, e os gatos
+Os animais também carregam a infecção. Cachorros, ratos e porcos se levantam quando morrem, e os que comem a própria espécie crescem como as pessoas. Um cachorro que virou morfo é tão rápido que a maioria dos sobreviventes só o ouve uma vez.
+Gatos nunca se levantam. Ninguém viu um gato morto andar, e ninguém sabe por quê.
+<1>A cabeça</1> é o único jeito de pará-los, em qualquer estágio. Todo o resto só atrasa.
+<1>A fome</1> é a força deles e também o ponto fraco. Um veterano sem nada para comer continua veterano. Tire os corpos e os mortos param de crescer.
+<1>O morfo para entre um salto e outro.</1> A pausa é curta, mas é a única hora de mirar.
+Destrua a cabeça de cada corpo. Depois queime ou leve embora.
+Nunca deixe os seus mortos onde os mortos possam alcançar.
+Conte os corpos à noite e conte de novo de manhã.
+Olhe para cima antes de atravessar um pátio. Os morfos esperam em marquises, garagens e varandas.
+À noite, uma única janela acesa é vista de qualquer canto do pátio. Mantenha a luz baixa e alguém acordado ao lado dela.
+Quando um morfo pular, não atire no salto. Espere ele cair no chão.
+Esses zumbis comem uns aos outros?
+Comem corpos da própria espécie, mas só um corpo que nunca se levantou os deixa mais fortes. Um cadáver que já andou é só carne.
+O que é um morfo?
+O último estágio dos Mortos Vorazes. Depois de refeições suficientes, o veterano muda em dias: uma terceira articulação cresce nas pernas, ele anda de quatro e ataca em saltos longos.
+Todo mundo vira zumbi depois de morrer?
+Quase todos que estavam perto do surto. Carregam a infecção desde o primeiro dia, então quem morre com a cabeça inteira se levanta, mordido ou não.
+Como matar um Morto Voraz de vez?
+Destrua a cabeça e depois queime o corpo ou leve embora. Um corpo deixado na rua vira comida de veterano.
+Os <1>Infectados por Cordyceps</1> estão vivos e são controlados por um fungo, então o tiro de controle não significa nada para eles. Os <2>Hospedeiros do Esgoto</2> estão vivos, guiados por um verme plugado na base do crânio, e uma bala em qualquer lugar que não seja o pescoço também faz pouco efeito. Os <3>Caminhantes Radioativos</3> também estão vivos, mas nada os guia: uma dose letal queima o sangue e depois a mente.
+Este verbete é a nossa própria visão dos zumbis que crescem comendo os da própria espécie. Não é um resumo nem uma tradução dos livros de Andrey Kruz.
+## zombies/drain-hosts.html
+Hospedeiros do Esgoto: zumbis com parasita | ZombieNotes
+Os Hospedeiros do Esgoto são pessoas guiadas por um verme plugado na base do crânio. Vivem em esgotos alagados e caçam pelo som. Infecção, formas e como sobreviver.
+Hospedeiros do Esgoto: o zumbi parasita
+Um verme se pluga na base do crânio e leva o corpo pelo esgoto. Três formas, como ele caça e como sobreviver.
+Uma figura cinzenta curvada num esgoto de tijolos alagado, com um verme pálido se arqueando da nuca, ao lado do título Drain Hosts
+O quiosque do ZombieNotes num esgoto de tijolos alagado. Pela porta aberta, água preta, uma lâmpada de obra na parede do fundo e uma figura cinzenta andando pela água
+Tem alguma coisa andando na água. Não faça barulho.
+Hospedeiros do Esgoto, este verbete
+Um homem cinzento com roupa de trabalho rasgada, com água até os joelhos numa eclusa de esgoto, visto por uma comporta de aço erguida; um punhado de vermes com ganchos sai do ombro dele
+Drain Hosts, plugados, vadeadores; o verme em si é chamado de plugue
+Parasita
+Um verme que se reproduz na água parada do esgoto
+As larvas da água entram pela boca, pelo nariz ou por uma ferida aberta
+Vivo, mas não manda mais
+Lento na água. Rápido em arrancadas curtas
+Da pessoa, nenhuma. O verme escuta
+O plugue na base do crânio. Terreno seco e aberto
+Parasitas que tomam conta de um hospedeiro aparecem em muitas histórias, por exemplo <1>Resident Evil 4</1>
+Um Hospedeiro do Esgoto é uma pessoa com um verme no pescoço. O verme fica na base do crânio e entra na medula espinhal como um plugue na tomada. Dali em diante o corpo é dele. A pessoa ainda está viva, ainda respira, ainda está quente. Só não é mais ela quem anda.
+O verme precisa de água, escuridão e silêncio, então leva o hospedeiro para onde existem as três coisas: esgotos alagados, galerias e túneis embaixo da cidade. Lá a silhueta ainda parece humana à primeira vista, mas o jeito de se mover entrega mais a cada semana.
+O verme se reproduz em água parada. As larvas são pequenas demais para ver, e qualquer um que engula essa água, respire os respingos ou passe por ela com um corte aberto pode pegá-las. A maioria nem percebe. Uns dias de dor de cabeça, pescoço duro, uma febre que parece passar.
+Aí a larva chega ao pescoço e cresce. Em uma semana tem o tamanho de um dedo, em um mês o de um antebraço. A essa altura os primeiros sinais são óbvios para todos, menos para o hospedeiro: silêncios longos, a cabeça inclinada para sons que ninguém mais ouve e uma atração pela água que a pessoa explica com desculpas.
+A mordida não transmite. A água, sim. É o único consolo que os Hospedeiros dão, e o motivo de os sobreviventes ferverem tudo.
+O plugue
+Embaixo da pele, uma crista desce da nuca pela coluna. É o corpo do verme, e com boa luz dá para ver uma onda lenta passar por ele. No alto, onde ele entra no crânio, a pele sobe num caroço mole.
+Quando o hospedeiro leva um susto, o verme sai para olhar. O corpo se endireita de repente, os braços sobem, o queixo cai, e uma coisa pálida e molhada se arqueia da nuca e se vira para o barulho. Depois ela volta para dentro e o corpo murcha de novo.
+Formas
+O verme remodela o hospedeiro para o lugar onde caça. Três formas são comuns o bastante para ter nome.
+Uma figura cinzenta baixa e curvada, de antebraços muito compridos, andando em água preta
+Infiltração
+Corredores alagados e partes rasas
+Baixo e curvado, com pele cinzenta e molhada e antebraços tão compridos que as mãos se arrastam na água. Você ouve antes de ver: respingos irregulares, depois nada. Ele congela com qualquer som brusco e espera. É o primeiro que a maioria encontra.
+Uma figura cinzenta alta e magra, com os ombros muito erguidos e a cabeça afundada entre eles
+Empoleirado
+Salões altos, abóbadas e passarelas de serviço
+Comprido e magro, ombros erguidos, a cabeça enfiada entre eles. Fica no alto, embaixo das abóbadas e nas passarelas de metal, move-se em trancos curtos e depois observa sem se mexer. A sombra dele nos tijolos costuma ser o primeiro aviso.
+Uma figura cinzenta grande e pesada, com uma corcova torta nas costas, em pé na água
+Coágulo
+Câmaras técnicas largas
+Grande e pesado, com as costas tortas e dobras grossas de pano e pele. Anda devagar, empurra o lixo do caminho e manda uma onda na frente. A passarela vibra e a água treme muito antes de ele aparecer.
+Como eles caçam
+O verme caça de ouvido. A luz diz pouco para ele, o cheiro menos ainda. O hospedeiro fica minutos parado na água, virando a cabeça em passinhos secos, e dispara no instante em que ouve algo perto: um passo, uma tosse, uma gota caindo ao lado.
+Os túneis ajudam e atrapalham. O eco leva cada som para longe, mas também faz o som parecer vir de todo lugar. Um hospedeiro que ouve você uma vez ainda pode ir para o lado errado. Um que ouve duas vezes, não.
+A água ajuda a esconder. Dos joelhos para baixo ele é invisível, e na água preta de uma galeria pode estar a poucos metros parecendo um monte de trapos encostado na parede.
+<1>O plugue.</1> Corte ou esmague o verme onde ele entra no crânio e o corpo cai na hora. A pessoa não acorda.
+<1>Terreno seco.</1> Longe da água, o verme enfraquece em um dia. Os hospedeiros quase nunca saem dos túneis, e os que saem são lentos.
+<1>Barulho em outro lugar.</1> Uma pedra jogada, uma torneira pingando ou um rádio num túnel lateral atrai todos os hospedeiros.
+Ferva toda a água. Não entre nela com cortes abertos e mantenha a boca fechada quando entrar.
+Ande quando a água estiver barulhenta, por exemplo perto de uma saída de esgoto, e fique parado quando estiver quieto.
+Se ouvir respingos que param, pare também. Ele está escutando.
+Olhe para cima nos salões altos. Os Empoleirados ficam embaixo dos arcos e nas passarelas.
+Confiram o pescoço uns dos outros. Um caroço na base do crânio significa que o amigo tem dias, não semanas.
+Nunca siga um hospedeiro para ver aonde ele vai. Ele vai mais fundo, para onde estão os outros.
+A mordida de um Hospedeiro do Esgoto transmite o parasita?
+Não. As larvas vivem em água parada e entram pela boca, pelo nariz ou por uma ferida aberta. É por isso que os sobreviventes fervem a água.
+Dá para salvar um hospedeiro?
+Não. Quando o verme é cortado ou esmagado, o corpo cai na hora e a pessoa não acorda.
+Existem parasitas assim?
+Em pessoas, não. Na natureza, vermes nematomorfos levam grilos a pular na água, e um minúsculo verme do fígado faz formigas subirem em folhas de capim. Mais em <1>Zumbis existem?</1>
+Os <1>Infectados por Cordyceps</1> também estão vivos e são guiados por algo de dentro, mas o fungo toma o corpo inteiro, enquanto o verme fica num lugar só e pode ser cortado. Os <2>Mortos Vorazes</2> são cadáveres de verdade, e um morfo que se muda para o esgoto muda do seu próprio jeito. Os <3>Caminhantes Radioativos</3> também estão vivos, mas nada os guia: uma dose letal queima o sangue e depois a mente.
+Este verbete é a nossa própria visão dos zumbis guiados por um parasita. Nomes, formas e detalhes foram criados para o ZombieNotes.
+## zombies/radiation-walkers.html
+Zumbis radioativos: o tipo de Nightmare City explicado | ZombieNotes
+Os Caminhantes Radioativos morrem de uma dose letal, perdem o controle e caçam sangue. Homenagem ao filme Nightmare City (1980). Estágios e como sobreviver.
+Caminhantes Radioativos: o zumbi de radiação
+Uma dose letal queima o sangue e depois a mente. Estágios, como passa adiante e como sobreviver.
+Um passageiro de terno manchado de sangue, com o rosto coberto de crosta preta e um machado de emergência, num campo de pouso à noite, ao lado do título Radiation Walkers
+Eles desceram do avião sozinhos. Depois deles, ninguém mais desceu.
+Caminhantes Radioativos, este verbete
+Um homem careca de terno e gravata manchados de sangue, rosto e mãos cobertos de crosta preta rachada, atravessa à noite uma pista molhada com um machado vermelho de emergência. Atrás dele, mais passageiros descem de um avião de transporte iluminado; uma televisão velha no hangar mostra um programa de dança
+Radiation Walkers, os queimados, caminhantes quentes
+Radiação
+Uma dose letal de radiação depois de um acidente num reator, com poeira radioativa dentro do corpo
+Não como um vírus. A mordida empurra sangue e poeira contaminados para a ferida
+Vivo, e morrendo
+Rápido nos primeiros dias. Mais lento a cada semana
+Mais do que você gostaria. Corre, abre portas e pega qualquer coisa com corte
+A cabeça para na hora. O tempo para o resto: nenhum vive mais que algumas semanas
+Este verbete é uma homenagem a <1>Nightmare City</1> (1980), de Umberto Lenzi, também exibido como <2>City of the Walking Dead</2>. A radiação também leva a culpa em <3>A Noite dos Mortos-Vivos</3> (1968)
+Um Caminhante Radioativo é uma pessoa que levou uma dose de radiação a que ninguém sobrevive e não morreu em silêncio. A dose destrói a capacidade do corpo de fazer sangue novo. A poeira do acidente fica nos ossos e continua queimando por dentro. Em algum ponto das últimas semanas, o cérebro desiste da pessoa e guarda só a fome.
+De todos os zumbis desta biblioteca, este é o que menos precisou de invenção. Quase todos os passos abaixo são os da doença da radiação de verdade. Mudamos uma coisa: o que o corpo faz com o tempo que ainda tem.
+Como a doença funciona
+A radiação atinge primeiro as células que se dividem mais rápido. A primeira a cair é a medula óssea, a fábrica que produz todo o sangue. Com uma dose grande o bastante, a fábrica para. O sangue que já está no corpo dura um tempo e depois acaba: sem glóbulos brancos novos contra infecções, sem plaquetas para estancar sangramentos, com cada vez menos glóbulos vermelhos para levar oxigênio.
+O Caminhante levou mais do que isso. O acidente deixou poeira radioativa fina por toda parte, e a que foi respirada ou engolida se fixou nos ossos. Ela continua irradiando o corpo dia e noite, então nada se recupera nem por acaso.
+Nas doses mais altas o sistema nervoso também é atingido. O cérebro incha, e as partes que seguram a raiva e o impulso falham primeiro. Sobra um corpo faminto e sangrando que sente que falta alguma coisa e vai atrás do que está mais perto e parece ter aquilo: sangue quente.
+Beber sangue não ajuda. O corpo não consegue usá-lo, e não é cura. A fome é só mais um sintoma.
+A doença da radiação tem um curso conhecido. O Caminhante passa pelos mesmos três passos, só que com um fim pior.
+Primeiras horas
+De minutos a dois dias depois da dose
+Náusea e vômito, dor de cabeça, febre. A pele exposta fica vermelha como queimada de sol. Quanto antes começa, maior foi a dose. Quem vomita na primeira hora já não tem salvação.
+Os dias calmos
+De alguns dias a uma semana
+Os doentes parecem se recuperar. Comem, conversam e pedem para ir para casa. É a hora mais perigosa para quem está em volta, porque ninguém quer trancar alguém que parece bem. O cabelo começa a cair em tufos.
+Caminhante
+As últimas semanas
+O sangue acaba. A gengiva sangra, a pele cria bolhas e se solta em lâminas, hematomas surgem do nada. A pessoa se cala, depois para de responder ao próprio nome. Então se levanta e começa a andar na direção das pessoas.
+Como reconhecer um
+Olhe para o rosto, depois para os punhos da camisa. A poeira só queimou a pele que estava ao ar, então o rosto e as mãos têm uma crosta preta e grossa que termina numa linha limpa na gola e nas mangas. Embaixo da camisa a pele está pálida e quase inteira. De longe parece uma máscara barata que alguém esqueceu de pintar mais para baixo. Não é máscara.
+O resto deles é comum, e isso é o pior. Um terno, uma gravata, sapatos engraxados. Estão vestidos para o voo em que estavam.
+E não esqueceram para que servem as mãos. O Caminhante não se arrasta com os braços esticados. Ele corre, golpeia e usa o que estava mais perto quando se levantou: uma faca de cozinha, um cano, o machado de emergência da parede do avião.
+Como passa adiante
+A doença da radiação não pega. Não há germe para transmitir. O que o Caminhante passa adiante é a poeira.
+O sangue, a saliva e a pele dele carregam as mesmas partículas radioativas que o estão matando. A mordida as empurra para o fundo da ferida, onde elas se alojam e começam a irradiar a vítima por dentro. Algumas mordidas, ou uma funda, e a vítima segue o mesmo caminho, só que mais devagar. Sangue nos olhos ou na boca pode fazer o mesmo.
+Os Caminhantes também levam a poeira na roupa e a deixam por onde passam. Um quarto onde um deles dormiu não é seguro, e o corpo dele depois de morto também não.
+O campo de pouso
+Os primeiros Caminhantes que a maioria viu saíram de voos de evacuação. Os doentes da região do reator eram levados de noite para hospitais distantes, e os aviões eram recebidos por gente sem proteção e sem ideia do que havia a bordo. O primeiro sinal clássico é um transporte militar sem marcas que não responde à torre. Ele pousa mesmo assim, rola até parar e fica lá. Os soldados fazem um círculo em volta. Então a porta se abre.
+É em campos de pouso que eles ainda se juntam: largos, abertos, iluminados à noite, com gente indo e vindo. O Caminhante anda na direção da luz e do barulho.
+<1>A cabeça.</1> O cérebro é a última coisa que ainda dá ordens. Todo o resto já está falhando num Caminhante, e ele corre mesmo assim.
+<1>O tempo.</1> Todo Caminhante está morrendo. Algumas semanas no máximo, muitas vezes menos. Espere atrás de uma porta trancada e o problema acaba sozinho.
+<1>Nada cicatriza.</1> Sem células do sangue, um corte não para de sangrar e todo arranhão infecciona. Um Caminhante ferido enfraquece rápido.
+<1>O dosímetro escuta.</1> Eles são radioativos. O contador começa a estalar antes de você enxergar um no escuro.
+Leve um dosímetro e confie nele mais do que nos seus olhos.
+Cubra todo corte. Use luvas, óculos de proteção e máscara perto dos doentes e dos corpos deles.
+Fique de olho em quem esteve perto do acidente. Os dias calmos enganam todo mundo. Separe quem melhora sem motivo.
+Nunca coma, beba ou fume onde Caminhantes estiveram. Lave-se, troque de roupa e deixe a velha para trás.
+Comprimidos de iodo protegem só a tireoide. Disso eles não salvam.
+Se for mordido, lave a ferida na hora com muita água limpa. Não desfaz a mordida, mas cada grão de poeira que sai conta.
+Se tudo isso parece familiar
+Então você provavelmente viu isso de madrugada, numa fita ruim. Em 1980, muito antes de zumbis corredores virarem normais, Umberto Lenzi soltou um avião cheio deles numa cidade em <1>Nightmare City</1>. Eles corriam, usavam armas e iam atrás do sangue. Lenzi não gostava da palavra zumbi para eles. Para ele eram pessoas contaminadas, e é exatamente assim que os tratamos aqui.
+Então este verbete é um bilhete de agradecimento. Se você conhece o filme, fique de olho no avião, nos punhos da camisa e em qualquer televisão que ainda mostre um programa de dança. E se um dia acordar certo de que foi só um pesadelo, veja se não há alguém pedindo permissão para pousar.
+A radiação pode transformar pessoas em zumbis?
+Não. A radiação danifica as células e uma dose grande mata, mas não faz ninguém sair caçando sangue. Os estágios deste verbete seguem a doença da radiação real. O resto é ficção.
+A doença da radiação é contagiosa?
+A doença, não. Poeira radioativa na pele, na roupa ou no sangue pode contaminar outras pessoas, e neste verbete é isso que a mordida faz.
+Quanto tempo vive um Caminhante Radioativo?
+Algumas semanas no máximo. O corpo não consegue fazer sangue novo, então todo Caminhante está morrendo desde o dia em que se levanta.
+De que filme é esse zumbi?
+É uma homenagem a <1>Nightmare City</1> (1980), de Umberto Lenzi, em que pessoas contaminadas correm, usam armas e vão atrás do sangue.
+Os <1>Mortos Vorazes</1> são cadáveres de verdade que se levantam depois da morte e crescem comendo os da própria espécie. Um Caminhante nunca morre e se levanta: ele está vivo o tempo todo. Os <2>Infectados por Cordyceps</2> e os <3>Hospedeiros do Esgoto</3> também estão vivos, mas algo dentro deles manda. Num Caminhante ninguém manda. É só um corpo ficando sem tempo.
+Este verbete é a nossa própria visão dos zumbis criados pela radiação. Os estágios seguem o curso real da síndrome aguda da radiação; a fome, os Caminhantes e os nomes foram criados para o ZombieNotes. Não é um guia médico.
+<1>Nightmare City</1> pertence aos detentores dos direitos. Não temos ligação com eles, e nada aqui foi tirado do filme: nem cenas, nem fotos, nem música, nem personagens.
+## guides/are-zombies-real.html
+Zumbis existem? Formigas-zumbi, raiva e Haiti | ZombieNotes
+Não, os mortos não andam. Mas fungos, vermes e vírus reais controlam seus hospedeiros. O que a ciência diz sobre zumbis, Cordyceps, raiva e os zumbis do Haiti.
+Zumbis existem?
+Os mortos não andam, mas alguns parasitas reais guiam seus hospedeiros. O que a ciência diz.
+Não. Nada que a ciência conheça faz um morto se levantar e andar. Mas a ideia não veio do nada. Alguns fungos, vermes e vespas realmente assumem o controle de animais vivos, um vírus real faz suas vítimas morderem, e no Haiti o zumbi faz parte de uma tradição viva.
+Por que os mortos não podem andar
+Músculos precisam de energia, e energia precisa do oxigênio trazido pelo sangue em movimento. Quando o coração para, isso acaba em minutos. Algumas horas depois os músculos travam no rigor mortis, e em um ou dois dias começam a se decompor. Um cadáver não tem mais com o que andar, não importa o que esteja no cérebro.
+Zumbis reais na natureza
+Estes são reais, e cada um transforma um animal vivo em ferramenta.
+Vítima
+O que ele faz a vítima fazer
+O fungo <1>Ophiocordyceps unilateralis</1>
+Formigas-carpinteiras
+Sair do ninho, subir numa planta e travar as mandíbulas numa folha, onde o fungo cresce para fora do corpo
+Vermes nematomorfos
+Grilos e gafanhotos
+Pular na água, onde o verme adulto sai
+Verme do fígado Dicrocoelium
+Formigas
+Subir até a ponta de uma folha de capim e esperar ser comida por uma ovelha
+Vespa-esmeralda
+Baratas
+Seguir a vespa até a toca e ficar lá enquanto a larva a come
+Toxoplasma gondii
+Camundongos e ratos
+Perder o medo do cheiro de gato, segundo vários estudos
+O Cordyceps poderia infectar pessoas?
+Não há sinal disso. Esses fungos passaram milhões de anos se adaptando a insetos específicos, e a maioria dos fungos não cresce a 37 °C, a temperatura do corpo humano. Uma espécie aparentada, <1>Cordyceps militaris</1>, é até vendida como alimento. A versão que aprendeu a viver em pessoas só existe em histórias, como os nossos <2>Infectados por Cordyceps</2>.
+A raiva, o mais próximo de um vírus zumbi
+A raiva viaja pelos nervos até o cérebro. Pode causar confusão, agressividade e medo de água, e se espalha por mordidas. Quando os sintomas aparecem, é quase sempre fatal. A Organização Mundial da Saúde estima cerca de 59 mil mortes por ano, quase todas por mordida de cachorro. A diferença para os filmes é que a raiva pode ser detida: lave a ferida, procure um médico e tome a vacina antes de os sintomas começarem.
+Os zumbis do Haiti
+No vodu haitiano, um zumbi é uma pessoa que teve a vontade roubada por um feiticeiro. A crença nasceu da escravidão, e o que ela teme é a escravidão sem fim. Nos anos 1980, o etnobotânico Wade Davis sugeriu que um pó com veneno de baiacu explicaria os relatos. Outros cientistas encontraram pouco ou nenhum veneno nas amostras, e a teoria nunca foi confirmada.
+Por que autoridades de saúde falam de zumbis
+Em 2011, os Centros de Controle e Prevenção de Doenças dos EUA (CDC) publicaram um guia chamado “Preparedness 101: Zombie Apocalypse”. Era uma piada com propósito. Água, comida, remédios, documentos e um ponto de encontro para a família ajudam tanto num furacão quanto num surto de mortos-vivos.
+Um apocalipse zumbi pode acontecer?
+Com cadáveres ambulantes, não. Uma doença nova e perigosa poderia se espalhar rápido, mas pareceria uma epidemia, não um filme.
+Alguém já virou zumbi de verdade?
+Não há nenhum caso comprovado. A história mais conhecida é a de Clairvius Narcisse, no Haiti, que reapareceu em 1980 e disse ter sido enterrado vivo em 1962. Nunca foi confirmada.
+Qual doença mais se parece com um vírus zumbi?
+A raiva. Ela afeta o cérebro, pode causar agressividade e é transmitida por mordidas. A vacina, tomada a tempo, previne a doença.
+Leia a seguir
+<1>Tipos de zumbis</1>: oito tipos e como diferenciá-los.
+Fontes: M. A. Fredericksen e outros, sobre as redes do fungo nos músculos da formiga, <1>PNAS</1>, 2017. V. A. Robert e A. Casadevall, sobre o calor do corpo como barreira contra fungos, <2>The Journal of Infectious Diseases</2>, 2009. M. Berdoy e outros, sobre ratos e <3>Toxoplasma</3>, <4>Proceedings of the Royal Society B</4>, 2000. Organização Mundial da Saúde, <5>ficha informativa sobre a raiva</5>. CDC, “Preparedness 101: Zombie Apocalypse”, 2011.
+Isto não é orientação médica. Se um animal morder você, procure um médico imediatamente.
+## guides/types-of-zombies.html
+Tipos de zumbis: 8 tipos e como diferenciá-los | ZombieNotes
+Oito tipos de zumbis do folclore, do cinema e dos jogos: vodu, mortos-vivos, infectados, fungo, parasita, radiação, magia e mutantes. Causas, velocidade e pontos fracos.
+Tipos de zumbis: 8 tipos e como diferenciá-los
+Comparamos zumbis de vodu, mortos-vivos, infectados, de fungo, de parasita, de radiação, de magia e mutantes.
+Tipos de zumbis
+Quase todo zumbi do cinema, dos jogos e dos livros pertence a um destes oito tipos: o zumbi do vodu, o morto-vivo, o infectado, o zumbi de fungo, o hospedeiro de parasita, o zumbi de radiação, o morto erguido por magia e o mutante, que pode surgir de qualquer um deles. O que os separa não é a aparência. É o que move o corpo, se a pessoa ainda está viva e o que você precisa destruir para parar aquilo.
+Tipo
+O que causa
+Como parar
+Conhecido por
+Zumbi do vodu
+Um feiticeiro
+Tirado do túmulo
+Lento
+Libertá-lo do seu mestre
+Folclore haitiano, <1>White Zombie</1> (1932)
+Muitas vezes desconhecida
+Destruir o cérebro
+<1>A Noite dos Mortos-Vivos</1> (1968)
+Infectado
+Um vírus
+Rápido
+Tudo o que mata uma pessoa
+<1>Extermínio</1> (2002)
+Um fungo parasita
+Vivo no começo
+Rápido, depois lento
+Fogo
+<1>The Last of Us</1> (2013)
+Hospedeiro de parasita
+Um verme ou outro parasita
+Depende do hospedeiro
+Matar o parasita
+<1>Resident Evil 4</1> (2005)
+Zumbi de radiação
+Uma dose letal
+A cabeça, ou o tempo
+<1>Nightmare City</1> (1980)
+Erguido por magia
+Um feitiço ou uma maldição
+Qualquer uma
+Quebrar o feitiço, ou fogo
+Os mortos de <1>Game of Thrones</1>
+Mutante
+Qualquer uma das acima, com tempo
+Pode ser os dois
+Muito rápido ou muito forte
+O seu próprio ponto fraco
+<1>Left 4 Dead</1> (2008)
+Zumbis do vodu
+É daqui que vem a palavra. No folclore haitiano, um zumbi é uma pessoa que um feiticeiro, um bokor, tirou do túmulo e obriga a trabalhar. Ele não morde nem se espalha. O medo não é do zumbi, é de virar um: escravo até depois da morte.
+Os mortos-vivos
+O cadáver ambulante clássico. George A. Romero fixou as regras em 1968: os mortos se levantam, são lentos, comem os vivos, e só o cérebro destruído os para. A palavra zumbi nunca é dita no filme. Os nossos <1>Mortos Vorazes</1> começam aqui, e depois começam a comer uns aos outros.
+Os infectados
+Não estão mortos. Um vírus apaga tudo menos a fúria, e a pessoa corre, bate e morde. Eles cansam, passam fome e sangram como qualquer um. Os fãs ainda discutem se dá para chamá-los de zumbis. Se respira, é infectado.
+Zumbis de fungo
+O tipo mais novo, e o mais próximo da natureza. Um fungo cresce pelo corpo e o move como uma marionete, depois o usa para espalhar esporos. A ideia vem de um fungo real que faz isso com formigas. Veja os <1>Infectados por Cordyceps</1>.
+Hospedeiros de parasitas
+Alguma coisa vive dentro da pessoa e guia: um verme, uma larva, uma colônia. O corpo continua quente e às vezes até fala. O ponto fraco é onde o parasita está. Veja os <1>Hospedeiros do Esgoto</1>.
+Zumbis de radiação
+Produto da Guerra Fria, quando se tinha mais medo do átomo do que de um vírus. O corpo é queimado por dentro, a mente vai primeiro, e o que sobra corre para cima das pessoas. Veja os <1>Caminhantes Radioativos</1>.
+A ideia mais antiga depois do folclore: um necromante, uma maldição ou um rei gelado ergue um exército. Esses mortos não comem e não infectam. Eles obedecem. Ache quem dá as ordens e o exército cai.
+Mutantes
+Os jogos precisavam de chefões, então os zumbis aprenderam a mudar: uns cospem, outros saltam, outros são grandes demais para parar. Numa boa história a mutação tem motivo. Um <1>morfo</1>, por exemplo, é tão forte quanto aquilo que comeu.
+Rápidos ou lentos?
+A velocidade costuma dizer se o corpo está vivo. Um corpo morto é lento porque nada alimenta os músculos. Um vivo, infectado ou envenenado, consegue disparar. As exceções são as famosas, como os mortos corredores de <1>Madrugada dos Mortos</1> (2004).
+Como saber qual zumbi está na sua frente
+<1>Ele respira?</1> Então é um infectado, um zumbi de fungo, um hospedeiro de parasita ou um irradiado. Dá para feri-lo como uma pessoa.
+<1>A que ele reage?</1> Som aponta para fungo ou parasita. Luz e multidões apontam para radiação. Qualquer coisa viva aponta para um morto-vivo.
+<1>O que ele deixa para trás?</1> Esporos, pegadas molhadas, poeira radioativa ou nada. Isso diz no que não encostar.
+Quantos tipos de zumbis existem?
+Não há lista oficial. Separados pela causa, quase todos cabem em oito tipos: vodu, mortos-vivos, infectados, fungo, parasita, radiação, magia e mutantes.
+Qual é a diferença entre zumbi e infectado?
+O zumbi, no sentido clássico, é um cadáver que se move. O infectado é uma pessoa viva que perdeu o controle por causa de uma doença.
+Qual foi o primeiro filme de zumbi?
+<1>White Zombie</1> (1932) costuma ser chamado de primeiro longa-metragem de zumbi. O zumbi moderno, que come carne, vem de <2>A Noite dos Mortos-Vivos</2> (1968).
+<1>Zumbis existem?</1> O que a ciência diz sobre cada uma dessas ideias.
+Os títulos de filmes e jogos são exemplos de cada tipo. A divisão em oito tipos é nossa.

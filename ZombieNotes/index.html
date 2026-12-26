@@ -3,16 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ZombieNotes: an encyclopedia of zombie types | Deadglaze Studios</title>
-  <meta name="description" content="ZombieNotes is a library of zombie types, each written by a different author: where they come from, how they spread and how to survive them.">
+  <title>ZombieNotes: types of zombies, explained | Deadglaze Studios</title>
+  <meta name="description" content="A free encyclopedia of zombie types: undead, fungal, parasite and radiation zombies. What causes them, how they spread, their stages, weaknesses and how to survive.">
   <link rel="canonical" href="https://deadglazestudios.github.io/ZombieNotes/">
-  <!-- Google Search Console: вставьте код вместо ВСТАВИТЬ_КОД и уберите знаки комментария вокруг тега.
-  -->
   <meta name="theme-color" content="#080706">
   <meta property="og:site_name" content="ZombieNotes">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ZombieNotes: an encyclopedia of zombie types">
   <meta property="og:description" content="Different zombies. Different authors. One library.">
+  <meta property="og:updated_time" content="2026-12-26">
   <meta property="og:url" content="https://deadglazestudios.github.io/ZombieNotes/">
   <meta property="og:image" content="https://deadglazestudios.github.io/ZombieNotes/images/og-home.jpg">
   <meta property="og:image:width" content="1200">
@@ -23,6 +22,31 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="kiosk.css">
   <script src="kiosk.js" defer></script>
+  <!-- seo: этот блок пишет _src/build-notes.mjs, руками не менять -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/ZombieNotes/">
+  <link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/ZombieNotes/es/">
+  <link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/ZombieNotes/pt-br/">
+  <link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/ZombieNotes/de/">
+  <link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/ZombieNotes/fr/">
+  <link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/ZombieNotes/it/">
+  <link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/ZombieNotes/pl/">
+  <link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/ZombieNotes/tr/">
+  <link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/ZombieNotes/uk/">
+  <link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ZombieNotes/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/ZombieNotes/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://deadglazestudios.github.io/ZombieNotes/#page","url":"https://deadglazestudios.github.io/ZombieNotes/","name":"ZombieNotes: types of zombies, explained | Deadglaze Studios","description":"A free encyclopedia of zombie types: undead, fungal, parasite and radiation zombies. What causes them, how they spread, their stages, weaknesses and how to survive.","inLanguage":"en","image":"https://deadglazestudios.github.io/ZombieNotes/images/og-home.jpg","dateModified":"2026-12-26","isPartOf":{"@id":"https://deadglazestudios.github.io/#website"},"publisher":{"@type":"Organization","@id":"https://deadglazestudios.github.io/#organization","name":"Deadglaze Studios","url":"https://deadglazestudios.github.io/","logo":{"@type":"ImageObject","url":"https://deadglazestudios.github.io/assets/brand/icon-512.png","width":512,"height":512}},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cordyceps Infected","url":"https://deadglazestudios.github.io/ZombieNotes/zombies/cordyceps-infected.html"},{"@type":"ListItem","position":2,"name":"Feeding Dead","url":"https://deadglazestudios.github.io/ZombieNotes/zombies/feeding-dead.html"},{"@type":"ListItem","position":3,"name":"Drain Hosts","url":"https://deadglazestudios.github.io/ZombieNotes/zombies/drain-hosts.html"},{"@type":"ListItem","position":4,"name":"Radiation Walkers","url":"https://deadglazestudios.github.io/ZombieNotes/zombies/radiation-walkers.html"},{"@type":"ListItem","position":5,"name":"Are zombies real?","url":"https://deadglazestudios.github.io/ZombieNotes/guides/are-zombies-real.html"},{"@type":"ListItem","position":6,"name":"Types of zombies","url":"https://deadglazestudios.github.io/ZombieNotes/guides/types-of-zombies.html"}]}}]}</script>
+  <!-- /seo -->
 </head>
 <body>
   <a class="skip" href="#library">Skip to the library</a>
@@ -30,7 +54,22 @@
     <a href="/">&larr; Deadglaze Studios</a>
     <nav aria-label="ZombieNotes">
       <a href="./" aria-current="page">Library</a>
+      <a href="#guides">Guides</a>
       <a href="about.html">About</a>
+      <!-- langs -->
+      <details class="langs"><summary aria-label="Language: English">EN</summary><ul>
+        <li><a href="/ZombieNotes/" hreflang="en" lang="en" aria-current="true">English</a></li>
+        <li><a href="/ZombieNotes/es/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ZombieNotes/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
+        <li><a href="/ZombieNotes/de/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/ZombieNotes/fr/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/ZombieNotes/it/" hreflang="it" lang="it">Italiano</a></li>
+        <li><a href="/ZombieNotes/pl/" hreflang="pl" lang="pl">Polski</a></li>
+        <li><a href="/ZombieNotes/tr/" hreflang="tr" lang="tr">Türkçe</a></li>
+        <li><a href="/ZombieNotes/uk/" hreflang="uk" lang="uk">Українська</a></li>
+        <li><a href="/ZombieNotes/ru/" hreflang="ru" lang="ru">Русский</a></li>
+      </ul></details>
+      <!-- /langs -->
     </nav>
   </header>
 
@@ -40,7 +79,7 @@
       <h1>
         <picture>
           <source media="(max-width: 560px)" srcset="images/kiosk/poster-tall.webp" width="1120" height="1254">
-          <img src="images/kiosk/poster-wide.webp" width="2000" height="980" alt="ZombieNotes" fetchpriority="high">
+          <img src="images/kiosk/poster-wide.webp" width="2000" height="980" alt="ZombieNotes, an encyclopedia of zombie types" fetchpriority="high">
         </picture>
       </h1>
       <p class="tagline">Different zombies. Different authors. One library.</p>
@@ -55,6 +94,7 @@
     </div>
 
     <section class="library" id="library" aria-label="Zombie types">
+      <p class="lead">ZombieNotes is a free encyclopedia of zombie types. Every entry explains one kind: what causes it, how it spreads, how it changes, where it is weak and how to live through meeting it.</p>
       <ul class="grid">
         <!-- Готовая статья: карточка целиком является ссылкой. -->
         <li>
@@ -101,6 +141,39 @@
           </a>
         </li>
       </ul>
+
+      <section class="guides" id="guides">
+        <h2>Guides</h2>
+        <ul>
+          <li><a href="guides/types-of-zombies.html"><strong>Types of zombies</strong></a><span>Eight kinds from folklore, films and games, and how to tell them apart.</span></li>
+          <li><a href="guides/are-zombies-real.html"><strong>Are zombies real?</strong></a><span>What science says, from zombie ants to rabies.</span></li>
+        </ul>
+      </section>
+
+      <section class="compare">
+        <h2>Zombies compared</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Zombie</th><th scope="col">Cause</th><th scope="col">Alive or dead</th><th scope="col">How it spreads</th><th scope="col">Weak spot</th><th scope="col">Threat</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><a href="zombies/cordyceps-infected.html">Cordyceps Infected</a></th><td>Fungus</td><td>Alive</td><td>Bites and spores</td><td>Fire, dry air</td><td>4 of 5</td></tr>
+            <tr><th scope="row"><a href="zombies/feeding-dead.html">Feeding Dead</a></th><td>Unknown, in the air</td><td>Dead</td><td>Any death, a bite speeds it up</td><td>The head</td><td>5 of 5</td></tr>
+            <tr><th scope="row"><a href="zombies/drain-hosts.html">Drain Hosts</a></th><td>Parasitic worm</td><td>Alive</td><td>Larvae in standing water</td><td>The worm in the neck</td><td>3 of 5</td></tr>
+            <tr><th scope="row"><a href="zombies/radiation-walkers.html">Radiation Walkers</a></th><td>Lethal dose of radiation</td><td>Alive, dying</td><td>Radioactive dust in a bite</td><td>The head, time</td><td>4 of 5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="faq">
+        <h2>Questions and answers</h2>
+        <h3>Which zombie is the most dangerous?</h3>
+        <p>In this library, the <a href="zombies/feeding-dead.html">Feeding Dead</a>. Almost everyone already carries the infection, and a corpse that eats enough turns into a morph that is faster than any person.</p>
+        <h3>Do all zombies die from a shot to the head?</h3>
+        <p>No. It works on the undead and on Radiation Walkers. A fungus has to be burned, and a parasite has to be cut out of the neck.</p>
+        <h3>Are zombies dead or alive?</h3>
+        <p>It depends on the kind. Classic zombies are corpses. Infected, fungal, parasite and radiation zombies are living people who have lost control of their bodies.</p>
+      </section>
 
       <div class="call">
         <h2>Write the next entry</h2>

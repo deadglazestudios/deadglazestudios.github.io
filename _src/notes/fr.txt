@@ -1,0 +1,491 @@
+## index.html
+ZombieNotes : les types de zombies expliqués | Deadglaze Studios
+Encyclopédie gratuite des types de zombies : morts-vivants, zombies à champignon, à parasite, irradiés. Causes, contagion, stades, points faibles et comment survivre.
+ZombieNotes : une encyclopédie des types de zombies
+Des zombies différents. Des auteurs différents. Une seule bibliothèque.
+Une enseigne ZombieNotes à l’abandon devant les dernières lueurs du couchant
+Aller à la bibliothèque
+Bibliothèque
+Guides
+À propos
+ZombieNotes, une encyclopédie des types de zombies
+Choisir un zombie
+Infectés du Cordyceps
+Morts voraces
+Hôtes des égouts
+Marcheurs irradiés
+← Reculer
+Types de zombies
+ZombieNotes est une encyclopédie gratuite des types de zombies. Chaque fiche en explique un : ce qui le provoque, comment il se propage, comment il change, où il est faible et comment survivre à une rencontre.
+Homme infecté par un champignon, en blouse déchirée, debout dans un laboratoire abandonné
+Champignon · Deadglaze Studios
+Un morphe décharné accroupi dans la neige, la nuit, museau de chien, crocs ensanglantés et longs bras griffus
+Mort-vivant · Deadglaze Studios
+Un homme gris dans une écluse d’égout, derrière une vanne d’acier relevée ; des vers à crochets sortent de son épaule
+Parasite · Deadglaze Studios
+Un homme en costume taché de sang, le visage couvert d’une croûte noire, tient une hache de secours rouge sur un tarmac mouillé, la nuit ; derrière lui, un avion de transport à la porte éclairée
+Radiation · Deadglaze Studios
+<1><2>Types de zombies</2></1><3>Huit types venus du folklore, du cinéma et des jeux, et comment les distinguer.</3>
+<1><2>Les zombies existent-ils ?</2></1><3>Ce que dit la science, des fourmis zombies à la rage.</3>
+Comparatif des zombies
+Zombie
+Cause
+Vivant ou mort
+Mode de contagion
+Point faible
+Danger
+Champignon
+Vivant
+Morsures et spores
+Le feu, l’air sec
+Inconnue, dans l’air
+Mort
+Toute mort ; une morsure l’accélère
+La tête
+Ver parasite
+Larves dans l’eau stagnante
+Le ver dans la nuque
+Dose mortelle de radiations
+Vivant, mais mourant
+Poussière radioactive dans une morsure
+La tête, le temps
+Questions et réponses
+Quel est le zombie le plus dangereux ?
+Dans cette bibliothèque, les <1>morts voraces</1>. Presque tout le monde porte déjà l’infection, et un cadavre qui mange assez devient un morphe plus rapide que n’importe quel humain.
+Une balle dans la tête tue-t-elle tous les zombies ?
+Non. Cela marche sur les morts-vivants et sur les marcheurs irradiés. Un champignon doit être brûlé, et un parasite doit être retiré de la nuque.
+Les zombies sont-ils morts ou vivants ?
+Cela dépend du type. Les zombies classiques sont des cadavres. Les infectés et les zombies à champignon, à parasite ou irradiés sont des personnes vivantes qui ont perdu le contrôle de leur corps.
+Écrivez la prochaine fiche
+Choisissez un type de zombie qui n’est pas encore ici et décrivez-le avec vos propres mots. La fiche porte votre nom. <1>Comment devenir auteur</1>
+ZombieNotes est une encyclopédie faite par des fans, signée Deadglaze Studios. Les titres de jeux, de films et de livres appartiennent à leurs propriétaires et ne servent qu’à indiquer où apparaissent des zombies semblables.
+## about.html
+À propos, auteurs et droits d’auteur | ZombieNotes
+Ce qu’est ZombieNotes, qui le fait, comment écrire votre propre fiche de zombie et comment les ayants droit peuvent nous contacter.
+À propos de ZombieNotes
+Ce qu’est cette bibliothèque, qui la fait et comment écrire votre propre fiche.
+Aller au contenu
+ZombieNotes est une encyclopédie des zombies gratuite, faite par des fans. Chaque fiche traite d’un type : d’où il vient, comment il se propage, ce qu’il fait et comment on pourrait survivre à une rencontre. Des personnes différentes écrivent les fiches, alors les voix diffèrent aussi.
+Qui le fait
+La bibliothèque est tenue par <1>Deadglaze Studios</1>, un studio de jeux indépendant. Chaque fiche nomme son auteur. ZombieNotes n’a aucun lien avec les créateurs des jeux, livres ou films cités ici et n’est pas approuvé par eux.
+Comment devenir auteur
+Choisissez un type de zombie absent de la bibliothèque et écrivez à son sujet avec vos propres mots, en anglais ou dans votre langue. Il y a deux façons de l’envoyer :
+<1>GitHub.</1> Copiez le modèle, remplissez-le et ouvrez une pull request dans <2>le dossier ZombieNotes</2>. Les étapes sont dans le README.
+<1>E-mail.</1> Envoyez le texte et votre image, et nous mettrons la page en forme. Adresse : <2>bientôt disponible</2>.
+Vous êtes responsable de votre fiche et elle reste la vôtre. D’autres peuvent corriger les coquilles. Les changements plus importants demandent votre accord et portent la mention « Modifié par ».
+Ce que nous acceptons
+Uniquement des textes originaux. Rien de copié ni de traduit depuis des jeux, des livres, des wikis ou des wikis de fans.
+Vos propres images, ou des images sous licence libre avec le nom de l’artiste et la licence.
+Pas de captures d’écran, d’illustrations officielles, de logos ni de fan art d’autres personnes.
+Si un zombie semblable existe dans un jeu, un livre ou un film, indiquez le titre dans « Apparaît dans ». Ne racontez pas son histoire et n’empruntez pas ses termes.
+Pour les ayants droit
+Si vous pensez qu’un élément de ce site utilise votre œuvre sans autorisation, dites-nous sur quelle page il se trouve, de quelle œuvre il s’agit et comment vous joindre. Nous vérifierons et retirerons ou modifierons le contenu si nécessaire.
+E-mail : <1>bientôt disponible</1>. Vous pouvez aussi <2>ouvrir un ticket sur GitHub</2>, qui est public.
+← Retour à la bibliothèque
+## zombies/cordyceps-infected.html
+Zombie Cordyceps : infection, stades et points faibles | ZombieNotes
+Les infectés du Cordyceps sont des personnes vivantes pilotées par un champignon parasite, inspiré du vrai champignon des fourmis zombies. Infection, trois stades et survie.
+Infectés du Cordyceps : le zombie à champignon
+Des personnes pilotées par un champignon parasite. Infection, trois stades, points faibles et comment survivre.
+Silhouette à contre-jour, des tiges de champignon poussant sur la tête, à côté du titre Cordyceps Infected
+Aller à la fiche
+Le kiosque ZombieNotes, la nuit. Par la porte ouverte, un port dans le brouillard, des conteneurs et des silhouettes sous un seul lampadaire
+Du brouillard sur le quai. Ils suivent le bruit.
+Infectés du Cordyceps, cette fiche
+<1>Écrit par Deadglaze Studios</1> · <2/>
+En bref
+Homme infecté par un champignon, en blouse déchirée, debout dans un laboratoire abandonné, des tiges de champignon poussant sur sa tête
+Autres noms
+Cordyceps Infected, sporeurs, les Enracinés
+Auteur
+Famille
+Champignon
+Origine
+Un champignon parasite passé des insectes aux humains
+Vivant, mais sans contrôle
+Vitesse
+Rapide au début, plus lent à chaque stade
+Intelligence
+L’instinct seulement
+Points faibles
+Le feu, l’air sec, les masques étanches
+Apparaît dans
+Des zombies à champignon semblables apparaissent dans <1>The Last of Us</1> et <2>The Last Girl</2>
+Présentation
+Les infectés du Cordyceps ne sont pas morts. Ils respirent, ils transpirent, et leur cœur bat encore pendant des mois. Ce qu’ils ont perdu, c’est l’usage de leur propre corps. Un champignon a poussé dans leurs muscles et décide désormais où vont les jambes.
+Il ne veut qu’une chose : atteindre un endroit où ses spores trouveront la prochaine personne. Tout ce que fait un corps infecté, de la première morsure au dernier pas, sert à cela.
+Le champignon à l’origine de cette idée est réel. <1>Ophiocordyceps unilateralis</1> vit dans les forêts tropicales et infecte les fourmis charpentières. La fourmi malade quitte son nid, grimpe à environ 25 centimètres du sol, plante ses mandibules dans la nervure d’une feuille et y meurt. Quelques jours plus tard, une tige sort de son dos et laisse tomber des spores sur les fourmis qui passent dessous.
+Les chercheurs qui ont regardé à l’intérieur de fourmis infectées ont trouvé le champignon enroulé autour des fibres musculaires, alors que le cerveau avait été laissé intact. La fourmi est peut-être moins un esprit sous contrôle qu’une passagère.
+Le vrai champignon n’infecte pas les humains. Cette fiche imagine une souche qui a appris à le faire.
+Infection
+Il y a deux portes d’entrée. Une morsure pousse les filaments du champignon droit dans la plaie. Les spores prennent plus de temps : elles se déposent dans les poumons de quiconque respire sans masque près d’un vieux corps.
+Le premier jour ressemble à une grippe, avec de la fièvre, des mains raides et une soif que l’eau n’apaise pas. Le deuxième jour, les doigts commencent à bouger tout seuls. La plupart des gens sont encore eux-mêmes à ce moment-là, et ils savent ce que cela veut dire.
+Stades
+Silhouette dont la tête commence à porter deux fines tiges
+Porteur
+Les deux premières semaines
+De dos, on le prend facilement pour une personne. Il court, grimpe et mord. C’est le stade le plus actif.
+Silhouette avec plusieurs tiges et des plaques de polypore
+Errant
+De quelques semaines à quelques mois
+Le champignon durcit sur le visage et les épaules. Lent, à moitié aveugle et très difficile à renverser.
+Silhouette couverte de hautes tiges et de rangées de polypores
+Enraciné
+La fin
+Le corps grimpe dans un endroit humide, verrouille sa prise et s’arrête. Les tiges s’ouvrent et l’air se remplit de spores.
+Apparence
+Les premiers signes sont discrets : des fils gris sous les ongles, un anneau trouble autour de l’iris, une peau qui sent la feuille mouillée. Puis de fines tiges sombres percent le cuir chevelu, chacune terminée par une pointe renflée. Plus tard, des consoles de champignon poussent sur un côté du corps, le plus souvent celui qui reçoit le moins de lumière.
+Les vêtements restent en place jusqu’à ce qu’ils pourrissent. On passe facilement à côté d’un Enraciné en vieil imperméable, et c’est bien là le danger.
+Comportement
+Les Porteurs suivent le bruit et se rassemblent en groupes lâches. Ils ne planifient rien et ne tendent pas d’embuscade. S’ils perdent le son, ils restent immobiles jusqu’au suivant.
+Les Errants cessent de chasser et cherchent un endroit où s’installer. Ils évitent le soleil direct et suivent l’eau, si bien qu’ils s’accumulent dans les caves, les tunnels et les rez-de-chaussée inondés.
+Les Enracinés ne font rien du tout. Une pièce qui en contient un peut rester mortelle longtemps après que le corps a séché.
+<1>Le feu</1> détruit le champignon et ses spores. Brûlez un Enraciné depuis l’extérieur de la pièce, jamais de l’intérieur.
+<1>L’air sec</1> ralentit tous les stades. Dans les déserts et par grand gel, les Errants deviennent cassants et vivent rarement assez longtemps pour s’enraciner.
+<1>Les masques étanches</1> arrêtent complètement les spores. Une écharpe ou un masque antipoussière, non.
+Comment survivre
+Restez en hauteur et au sec. Un grenier vaut mieux qu’une cave.
+Regardez le plafond et le haut des murs avant d’entrer dans une pièce. C’est là que sont les Enracinés.
+Si la poussière flotte dans la lumière sans retomber, partez. Ce n’est peut-être pas de la poussière.
+Mettez le masque avant d’ouvrir la porte.
+Ne faites pas de bruit près des Porteurs. Lancez quelque chose loin de vous et partez dans l’autre sens.
+Après une morsure, demandez à la personne de tendre les mains. Regardez les doigts.
+Le Cordyceps peut-il infecter l’être humain ?
+Non. Le vrai champignon est adapté aux insectes, et la plupart des champignons ne peuvent pas pousser à la température du corps humain. Les infectés de cette fiche sont une fiction bâtie sur une idée réelle.
+Les zombies du Cordyceps sont-ils morts ou vivants ?
+Vivants. Le cœur bat et les poumons fonctionnent tout le temps. Le champignon fait bouger les muscles d’une personne vivante, pas ceux d’un cadavre.
+Comment arrêter un zombie du Cordyceps ?
+Par le feu, qui détruit à la fois le champignon et ses spores. L’air sec ralentit l’infection, et un masque étanche empêche les spores d’atteindre les poumons.
+Est-ce la même chose que <1>The Last of Us</1> ?
+Non. Le jeu a rendu l’idée célèbre, mais les stades, les noms et les règles d’ici sont les nôtres. Les deux partent du même vrai champignon, celui qui infecte les fourmis.
+Zombies apparentés
+Les <1>morts voraces</1> sont de vrais cadavres qui grandissent en mangeant leurs semblables. Un champignon n’a que faire de cela. Les <2>hôtes des égouts</2> sont vivants eux aussi, pilotés par un ver branché à la base du crâne, et ils chassent à l’oreille dans les égouts inondés. Les <3>marcheurs irradiés</3> sont vivants aussi, mais rien ne les pilote : une dose mortelle brûle le sang, puis l’esprit.
+À lire ensuite : <1>les types de zombies</1> et <2>les zombies existent-ils ?</2>
+Pour en savoir plus sur le vrai champignon : S. B. Andersen et al., « The Life of a Dead Ant », <1>The American Naturalist</1>, 2009. M. A. Fredericksen et al., sur les réseaux du champignon dans les muscles des fourmis, <2>PNAS</2>, 2017.
+Texte et images : Deadglaze Studios.
+## zombies/feeding-dead.html
+Morts voraces : des zombies qui évoluent en se mangeant | ZombieNotes
+Les morts voraces sont des cadavres ambulants qui grandissent en mangeant leurs semblables : d’abord vétérans, puis morphes bondissants. Infection, stades, règles et survie.
+Morts voraces : le zombie mort-vivant
+Des morts qui grandissent en mangeant leurs semblables. Trois stades, règles d’alimentation, le morphe et comment survivre.
+Un morphe décharné accroupi dans la neige, la nuit, de longs bras griffus pendant jusqu’au sol, une seule fenêtre éclairée derrière lui, à côté du titre Feeding Dead
+Le kiosque ZombieNotes, la nuit. Par la porte ouverte, une cour enneigée entre de sombres immeubles de neuf étages, une fenêtre éclairée
+Une fenêtre éclairée. Il y a quelque chose sur l’auvent.
+Morts voraces, cette fiche
+Un morphe décharné accroupi dans la neige, la nuit : museau de chien aux longs crocs ensanglantés, oreilles écartées, bras pendant jusqu’au sol avec d’énormes griffes, maillot rayé déchiré et short, une montre au poignet, jambes pliées vers l’arrière sur des pattes griffues
+Feeding Dead, les morts affamés ; vétérans et morphes aux stades suivants
+Mort-vivant
+Inconnue. Le premier jour, c’était déjà dans l’air
+Presque tout le monde la porte déjà. La mort ou une morsure la déclenche
+Lent au début. Un morphe est plus rapide que n’importe quel humain
+Aucune au début. Les vétérans apprennent, les morphes chassent
+La tête, et rien d’autre
+Des zombies semblables apparaissent dans la série de romans d’Andrey Kruz <1>Epokha Myortvykh</1> (<2>The Age of the Dead</2>)
+Au début, les morts voraces sont des cadavres ambulants ordinaires. Ils sont lents, ils ne pensent pas, et un seul se neutralise facilement. Ce qui les rend dangereux, c’est leur nombre, et le fait que presque tous ceux qui vivent encore portent déjà la même chose.
+La différence se voit plus tard. Certains morts se mettent à manger leurs semblables, et chaque repas les change. Un cadavre qui a assez mangé devient un vétéran : plus fort, plus vif et prudent. Un vétéran qui continue de manger devient un morphe, qui n’est plus un cadavre lent mais un prédateur qui se déplace par bonds.
+Personne ne l’a vu arriver. Le premier jour, c’était simplement dans l’air, et tous ceux qui respiraient près du foyer l’ont inhalé sans s’en rendre compte. Cela dort dans le corps et ne fait rien tant que la personne est en vie.
+Cela se réveille à la mort. Quiconque le porte et meurt la tête intacte se relève, quelle que soit la cause : une morsure, une crise cardiaque, une chute d’un balcon. La morsure ne fait qu’accélérer les choses. La fièvre vient en quelques heures, la personne meurt et se relève peu après.
+Chaque mort est donc un nouveau cadavre debout, sauf si quelqu’un détruit d’abord la tête. Les survivants appellent cela le tir de contrôle et le font à chaque corps, y compris aux leurs.
+Un mort gris en manteau d’hiver, debout, les bras ballants
+Dès le jour où il se relève
+Lent, maladroit et aveugle à tout sauf aux humains. Le danger, c’est sa morsure, pas sa force.
+Un mort penché en avant, un bras tendu
+Vétéran
+Après avoir mangé les siens
+Chaque repas le rend plus fort et plus vif. Il cesse d’errer, se met à attendre et apprend à briser la tête avant de manger.
+Un morphe de profil, voûté sur des jambes qui se plient vers l’arrière comme celles d’un chien, tête plate au long museau, une bosse sur la nuque
+Morphe
+Après assez de repas
+Il change en quelques jours. Une troisième articulation pousse dans les jambes, et il se déplace à quatre pattes par longs bonds. Seule une balle dans la tête l’arrête.
+Ce qui les fait grandir
+Tous les repas ne comptent pas. Les morts ne grandissent qu’avec leur propre espèce, et seulement avec un corps qui ne s’est jamais relevé : une personne tuée de son vivant, ou un mort récent dont la tête a été détruite et qui n’a pas pu se relever. Un cadavre qui a déjà marché et qu’on a abattu ensuite n’est que de la viande. Le manger ne change rien.
+Il en va de même pour les animaux. Un cochon mort qui mange des humains reste un cochon mort ordinaire. Un chien mort qui mange des chiens, non.
+Au début, la tête est brisée par hasard : une voiture, une chute, la balle d’un survivant. Un vétéran n’a plus besoin de hasard. Il vise la tête exprès, et c’est là qu’il devient vraiment dangereux.
+Le problème du tir de contrôle
+Le tir de contrôle empêche un corps de se relever. Il en fait aussi exactement la nourriture que cherche un vétéran. Une rue après un combat, où chaque corps a bien reçu sa balle dans la tête, c’est une table mise.
+Voilà pourquoi les survivants prudents brûlent leurs morts ou les emportent, et pourquoi un corps disparu au matin est une plus mauvaise nouvelle qu’un mort qui marche.
+Le morphe
+Un morphe ressemble encore à la personne qu’il a été, et c’est le pire chez lui. Le visage est presque humain jusqu’à ce que la bouche s’ouvre, et alors elle s’ouvre encore, presque jusqu’aux oreilles. Il marche sur les poings, les épaules hautes, comme un babouin. Ses jambes se plient en trois endroits, comme celles d’un chat ou d’une grenouille, et chaque bond couvre plusieurs mètres. Il se tient sur les auvents, les toits de garages et les portiques de balançoires, et il observe avant de bouger.
+Il porte encore ce que portait la personne : des lambeaux de chemise, une ceinture, parfois une montre ou une chaîne au cou. Une montre qui marche encore au poignet d’une chose qui court sur les poings, on ne l’oublie pas.
+Les balles dans le corps le ralentissent mais ne l’arrêtent pas. Seule la tête l’arrête.
+Le morphe et son territoire
+Un morphe est façonné par l’endroit où il trouve pour la première fois une nourriture régulière, et cela n’arrive qu’une fois. Un morphe qui a grandi entre des immeubles est fait pour les cours et les toits : des jambes puissantes, un long bond, de bons yeux dans le noir.
+S’il part ensuite se nourrir ailleurs, par exemple dans les égouts, il recommence à changer, lentement. La peau pâlit, les oreilles poussent, et il apprend à crier dans le noir et à écouter l’écho, comme une chauve-souris. Mais il ne perd jamais tout à fait sa première forme, et celui qui sait quoi regarder peut encore dire d’où il vient.
+Les animaux, et les chats
+Les animaux portent aussi l’infection. Les chiens, les rats et les cochons se relèvent après leur mort, et ceux qui mangent leur propre espèce grandissent comme les humains. Un chien devenu morphe est si rapide que la plupart des survivants ne l’entendent qu’une fois.
+Les chats ne se relèvent jamais. Personne n’a vu marcher un chat mort, et personne ne sait pourquoi.
+<1>La tête</1> est le seul moyen de les arrêter, à tous les stades. Tout le reste ne fait que les ralentir.
+<1>La faim</1> est leur force, mais aussi leur point faible. Un vétéran qui n’a rien à manger reste un vétéran. Retirez les corps, et les morts cessent de grandir.
+<1>Le morphe s’arrête entre deux bonds.</1> La pause est courte, mais c’est le seul moment pour viser.
+Détruisez la tête de chaque corps. Ensuite, brûlez-le ou emportez-le.
+Ne laissez jamais vos propres morts là où les morts peuvent les atteindre.
+Comptez les corps le soir et recomptez-les le matin.
+Levez les yeux avant de traverser une cour. Les morphes attendent sur les auvents, les garages et les balcons.
+La nuit, une seule fenêtre éclairée se voit de tous les coins de la cour. Gardez une lumière faible et quelqu’un d’éveillé à côté.
+Quand un morphe bondit, ne tirez pas pendant le bond. Attendez qu’il retombe.
+Ces zombies se mangent-ils entre eux ?
+Ils mangent des corps de leur espèce, mais seul un corps qui ne s’est jamais relevé les rend plus forts. Un cadavre qui a déjà marché n’est que de la viande.
+Qu’est-ce qu’un morphe ?
+Le dernier stade des morts voraces. Après assez de repas, un vétéran change en quelques jours : ses jambes gagnent une troisième articulation, il se déplace à quatre pattes et attaque par longs bonds.
+Tout le monde devient-il zombie après la mort ?
+Presque tous ceux qui se trouvaient près du foyer. Ils portent l’infection depuis le premier jour, donc quiconque meurt la tête intacte se relève, mordu ou non.
+Comment tuer un mort vorace pour de bon ?
+Détruisez la tête, puis brûlez le corps ou emportez-le. Un corps laissé dans la rue nourrit un vétéran.
+Les <1>infectés du Cordyceps</1> sont vivants et pilotés par un champignon, alors le tir de contrôle ne signifie rien pour eux. Les <2>hôtes des égouts</2> sont vivants, pilotés par un ver branché à la base du crâne, et une balle ailleurs que dans la nuque ne leur fait pas grand-chose non plus. Les <3>marcheurs irradiés</3> sont vivants aussi, mais rien ne les pilote : une dose mortelle brûle le sang, puis l’esprit.
+Cette fiche est notre propre vision des zombies qui grandissent en mangeant leurs semblables. Ce n’est ni un résumé ni une traduction des livres d’Andrey Kruz.
+## zombies/drain-hosts.html
+Hôtes des égouts : des zombies à parasite | ZombieNotes
+Les hôtes des égouts sont pilotés par un ver branché à la base du crâne. Ils vivent dans des égouts inondés et chassent à l’oreille. Infection, formes, comportement et survie.
+Hôtes des égouts : le zombie à parasite
+Un ver se branche à la base du crâne et promène le corps dans les égouts. Trois formes, sa façon de chasser et comment survivre.
+Une silhouette grise voûtée dans un égout de brique inondé, un ver pâle se cambrant depuis sa nuque, à côté du titre Drain Hosts
+Le kiosque ZombieNotes dans un égout de brique inondé. Par la porte ouverte, de l’eau noire, une lampe de chantier sur le mur du fond et une silhouette grise qui patauge
+Quelque chose patauge là-bas. Pas un bruit.
+Hôtes des égouts, cette fiche
+Un homme gris en vêtements de travail déchirés, de l’eau jusqu’aux genoux dans une écluse d’égout, vu à travers une vanne d’acier relevée ; une grappe de vers à crochets sort de son épaule
+Drain Hosts, branchés, pataugeurs ; le ver lui-même s’appelle la fiche
+Parasite
+Un ver qui se reproduit dans l’eau stagnante des égouts
+Les larves présentes dans l’eau entrent par la bouche, le nez ou une plaie ouverte
+Vivant, mais plus aux commandes
+Lent dans l’eau. Rapide par courtes pointes
+De la personne, aucune. Le ver écoute
+La fiche à la base du crâne. Un terrain sec et dégagé
+Les parasites qui prennent le contrôle d’un hôte apparaissent dans beaucoup d’histoires, par exemple <1>Resident Evil 4</1>
+Un hôte des égouts est une personne avec un ver dans la nuque. Le ver s’installe à la base du crâne et s’enfonce dans la moelle épinière comme une fiche dans une prise. Dès lors, le corps lui appartient. La personne vit encore, respire encore, elle est encore chaude. Ce n’est simplement plus elle qui marche.
+Le ver a besoin d’eau, d’obscurité et de calme, alors il emmène son hôte là où il y a les trois : égouts inondés, collecteurs et tunnels sous la ville. Là-bas, la silhouette paraît encore humaine au premier regard, mais sa façon de bouger la trahit un peu plus chaque semaine.
+Le ver se reproduit dans l’eau stagnante. Ses larves sont trop petites pour être vues, et quiconque avale cette eau, respire ses embruns ou y patauge avec une coupure ouverte peut les attraper. La plupart des gens ne remarquent rien. Quelques jours de maux de tête, une nuque raide, une fièvre qui semble passer.
+Puis la larve atteint la nuque et grandit. Elle a la longueur d’un doigt au bout d’une semaine, celle d’un avant-bras au bout d’un mois. À ce stade, les premiers signes sont évidents pour tout le monde sauf pour l’hôte : de longs silences, la tête penchée vers des sons que personne d’autre n’entend, et une attirance pour l’eau à laquelle la personne trouve des excuses.
+La morsure ne le transmet pas. L’eau, si. C’est le seul réconfort qu’offrent les hôtes des égouts, et la raison pour laquelle les survivants font tout bouillir.
+La fiche
+Sous la peau, une crête descend de l’arrière de la tête le long de la colonne vertébrale. C’est le corps du ver, et sous une bonne lumière on voit une lente ondulation le parcourir. En haut, là où il entre dans le crâne, la peau se soulève en une bosse molle.
+Quand un hôte sursaute, le ver sort pour regarder. Le corps se redresse d’un coup, les bras se lèvent, la mâchoire tombe, et quelque chose de pâle et de mouillé se cambre hors de la nuque et se tourne vers le bruit. Puis cela rentre et le corps s’affaisse à nouveau.
+Formes
+Le ver remodèle son hôte pour l’adapter à l’endroit où il chasse. Trois formes sont assez courantes pour porter un nom.
+Une silhouette grise basse et voûtée, aux avant-bras très longs, qui patauge dans l’eau noire
+Suinteur
+Couloirs inondés et eaux peu profondes
+Bas et voûté, la peau grise et mouillée, les avant-bras si longs que les mains traînent dans l’eau. On l’entend avant de le voir : un clapotis irrégulier, puis plus rien. Il se fige au moindre bruit sec et attend. C’est lui que la plupart des gens rencontrent en premier.
+Une grande silhouette grise et mince, les épaules très relevées et la tête enfoncée entre elles
+Voûtier
+Hautes salles, voûtes et passerelles de service
+Long et mince, les épaules relevées, la tête rentrée entre elles. Il reste en haut, sous les voûtes et sur les passerelles de métal, avance par petites saccades, puis observe sans bouger du tout. Son ombre sur la brique est en général le premier avertissement.
+Une grosse silhouette grise et lourde, une bosse de travers sur le dos, debout dans l’eau
+Caillot
+Grandes chambres techniques
+Gros et lourd, le dos de travers, avec d’épais plis de tissu et de peau. Il avance lentement, pousse les détritus de son chemin et envoie une vague devant lui. La passerelle vibre et l’eau frémit bien avant qu’il apparaisse.
+Comment ils chassent
+Le ver chasse à l’oreille. La lumière compte peu pour lui, l’odeur encore moins. Un hôte reste immobile dans l’eau pendant de longues minutes, tournant la tête par petits à-coups, et s’élance dès qu’il entend quelque chose de proche : un pas, une toux, une goutte d’eau qui tombe près de lui.
+Les tunnels l’aident et le gênent à la fois. L’écho porte chaque son très loin, mais il donne aussi l’impression que le son vient de partout. Un hôte qui vous entend une fois peut encore partir du mauvais côté. Un hôte qui vous entend deux fois, non.
+L’eau l’aide à se cacher. Sous les genoux, on ne le voit pas, et dans l’eau noire d’un collecteur il peut se tenir à quelques mètres et ressembler à un tas de chiffons contre le mur.
+<1>La fiche.</1> Coupez ou écrasez le ver là où il entre dans le crâne, et le corps tombe aussitôt. La personne ne se réveille pas.
+<1>Un terrain sec.</1> Loin de l’eau, le ver s’affaiblit en une journée. Les hôtes ne quittent presque jamais les tunnels, et ceux qui le font sont lents.
+<1>Du bruit ailleurs.</1> Une pierre lancée, un robinet qui goutte ou une radio dans un tunnel latéral attirent tous les hôtes.
+Faites bouillir toute l’eau. N’y entrez pas avec des coupures ouvertes, et gardez la bouche fermée quand vous y entrez.
+Avancez quand l’eau est bruyante, par exemple près d’une bouche d’évacuation, et restez immobile quand tout est calme.
+Si vous entendez un clapotis qui s’arrête, arrêtez-vous aussi. Il écoute.
+Levez les yeux dans les hautes salles. Les Voûtiers se tiennent sous les arches et sur les passerelles.
+Vérifiez vos nuques entre vous. Une bosse à la base du crâne signifie qu’il reste à un ami des jours, pas des semaines.
+Ne suivez jamais un hôte pour voir où il va. Il va plus profond, là où sont les autres.
+La morsure d’un hôte des égouts transmet-elle le parasite ?
+Non. Les larves vivent dans l’eau stagnante et entrent par la bouche, le nez ou une plaie ouverte. C’est pour cela que les survivants font bouillir leur eau.
+Peut-on sauver un hôte ?
+Non. Quand le ver est coupé ou écrasé, le corps tombe aussitôt et la personne ne se réveille pas.
+De tels parasites existent-ils ?
+Pas chez l’être humain. Dans la nature, les vers gordiens poussent les grillons à sauter dans l’eau, et une minuscule douve du foie fait grimper les fourmis sur les brins d’herbe. En savoir plus : <1>Les zombies existent-ils ?</1>
+Les <1>infectés du Cordyceps</1> sont vivants eux aussi et pilotés de l’intérieur, mais le champignon prend tout le corps, alors que le ver reste à un seul endroit et peut être retiré. Les <2>morts voraces</2> sont de vrais cadavres, et un morphe qui s’installe dans les égouts change à sa manière. Les <3>marcheurs irradiés</3> sont vivants aussi, mais rien ne les pilote : une dose mortelle brûle le sang, puis l’esprit.
+Cette fiche est notre propre vision des zombies pilotés par un parasite. Les noms, les formes et les détails ont été inventés pour ZombieNotes.
+## zombies/radiation-walkers.html
+Zombies irradiés : le type de L’Avion de l’apocalypse | ZombieNotes
+Les marcheurs irradiés meurent d’une dose mortelle, perdent le contrôle et cherchent du sang. Hommage à L’Avion de l’apocalypse (1980). Stades et comment survivre.
+Marcheurs irradiés : le zombie des radiations
+Une dose mortelle brûle le sang, puis l’esprit. Stades, mode de transmission et comment survivre.
+Un passager en costume taché de sang, le visage couvert d’une croûte noire, une hache de secours à la main sur un aérodrome la nuit, à côté du titre Radiation Walkers
+Ils sont descendus de l’avion tout seuls. Après eux, personne n’est descendu.
+Marcheurs irradiés, cette fiche
+Un homme chauve en costume et cravate tachés de sang, le visage et les mains couverts d’une croûte noire craquelée, traverse la nuit un tarmac mouillé avec une hache de secours rouge. Derrière lui, d’autres passagers descendent d’un avion de transport éclairé ; un vieux téléviseur dans le hangar diffuse une émission de danse
+Radiation Walkers, les brûlés, marcheurs chauds
+Radiation
+Une dose mortelle de radiations après un accident de réacteur, avec de la poussière radioactive dans le corps
+Pas comme un virus. La morsure enfonce du sang et de la poussière contaminés dans la plaie
+Vivant, et mourant
+Rapide les premiers jours. Plus lent chaque semaine
+Plus qu’on ne voudrait. Il court, ouvre les portes et ramasse tout ce qui coupe
+La tête en arrête un aussitôt. Le temps arrête les autres : aucun ne vit plus de quelques semaines
+Cette fiche rend hommage à <1>Nightmare City</1> (1980) d’Umberto Lenzi, sorti en France sous le titre <2>L’Avion de l’apocalypse</2>. Les radiations sont aussi mises en cause dans <3>La Nuit des morts-vivants</3> (1968)
+Un marcheur irradié est une personne qui a reçu une dose à laquelle personne ne survit, et qui n’est pas morte en silence. La dose détruit la capacité du corps à fabriquer du sang neuf. La poussière de l’accident reste dans les os et continue de brûler de l’intérieur. Quelque part dans les dernières semaines, le cerveau abandonne la personne et ne garde que la faim.
+De tous les zombies de cette bibliothèque, c’est celui qui demande le moins d’invention. Presque chaque étape ci-dessous est celle de la vraie maladie des rayons. Nous n’avons changé qu’une chose : ce que le corps mourant fait du temps qui lui reste.
+Comment agit la maladie
+Les radiations frappent d’abord les cellules qui se divisent le plus vite. La première à lâcher est la moelle osseuse, l’usine qui fabrique tout le sang. Après une dose assez forte, l’usine s’arrête. Le sang déjà présent tient un moment, puis il s’épuise : plus de nouveaux globules blancs contre les infections, plus de plaquettes pour arrêter les saignements, de moins en moins de globules rouges pour transporter l’oxygène.
+Un marcheur a reçu plus que cela. L’accident a laissé partout une fine poussière radioactive, et celle qui a été respirée ou avalée s’est fixée dans les os. Elle irradie le corps jour et nuit, si bien que rien ne peut repousser, même par chance.
+Aux doses les plus fortes, le système nerveux est touché lui aussi. Le cerveau gonfle, et les zones qui retiennent la colère et les impulsions lâchent en premier. Il reste un corps affamé, qui saigne, qui sent qu’il lui manque quelque chose et se jette sur la chose la plus proche qui semble l’avoir : du sang chaud.
+Boire du sang ne sert à rien. Le corps ne peut pas l’utiliser, et ce n’est pas un remède. La faim n’est qu’un symptôme de plus.
+La maladie des rayons a un déroulement connu. Un marcheur passe par les trois mêmes étapes, avec simplement une fin plus terrible.
+Premières heures
+De quelques minutes à deux jours après la dose
+Nausées et vomissements, mal de tête, fièvre. La peau exposée rougit comme après un coup de soleil. Plus cela commence tôt, plus la dose était forte. Ceux qui vomissent dans la première heure sont déjà perdus.
+Les jours calmes
+De quelques jours à une semaine
+Les malades semblent se remettre. Ils mangent, parlent et demandent à rentrer chez eux. C’est le moment le plus dangereux pour leur entourage, car personne ne veut enfermer quelqu’un qui a l’air d’aller bien. Les cheveux commencent à tomber par poignées.
+Marcheur
+Les dernières semaines
+Le sang s’épuise. Les gencives saignent, la peau cloque et se détache par plaques, des bleus surgissent de nulle part. La personne se tait, puis ne répond plus à son nom. Ensuite, elle se lève et se met à marcher vers les gens.
+Comment en reconnaître un
+Regardez le visage, puis les poignets de chemise. La poussière n’a brûlé que la peau à l’air libre : le visage et les mains sont couverts d’une épaisse croûte noire qui s’arrête net au col et aux manches. Sous la chemise, la peau est pâle et presque intacte. De loin, on dirait un masque bon marché que quelqu’un a oublié de peindre plus bas. Ce n’est pas un masque.
+Tout le reste chez eux est ordinaire, et c’est le pire. Un costume, une cravate, des chaussures cirées. Ils sont habillés pour le vol qu’ils ont pris.
+Et ils n’ont pas oublié à quoi servent les mains. Un marcheur ne traîne pas les pieds, les bras tendus. Il court, il frappe et il se sert de ce qui était le plus proche quand il s’est levé : un couteau de cuisine, un tuyau, la hache de secours accrochée dans l’avion.
+Comment cela se transmet
+La maladie des rayons ne s’attrape pas. Il n’y a pas de microbe à transmettre. Ce qu’un marcheur transmet, c’est la poussière.
+Son sang, sa salive et sa peau portent les mêmes particules radioactives que celles qui le tuent. Une morsure les enfonce au fond de la plaie, où elles se logent et irradient la victime de l’intérieur. Quelques morsures, ou une seule profonde, et la victime suit le même chemin, seulement plus lentement. Du sang dans les yeux ou la bouche peut avoir le même effet.
+Les marcheurs portent aussi la poussière sur leurs vêtements et la laissent partout où ils passent. Une pièce où un marcheur a dormi n’est pas sûre, et son corps après sa mort non plus.
+L’aérodrome
+Les premiers marcheurs que la plupart des gens ont vus sortaient de vols d’évacuation. On envoyait de nuit les malades de la région du réacteur vers des hôpitaux lointains, et les avions étaient accueillis par des gens sans protection qui ignoraient ce qu’il y avait à bord. Le premier signe classique est un transport militaire sans marquages qui ne répond pas à la tour. Il atterrit quand même, roule jusqu’à l’arrêt et reste là. Les soldats forment un cercle autour. Puis la porte s’ouvre.
+C’est encore sur les aérodromes qu’ils se rassemblent : vastes, dégagés, éclairés la nuit, avec des foules qui vont et viennent. Un marcheur va vers la lumière et le bruit.
+<1>La tête.</1> Le cerveau est la dernière chose qui donne encore des ordres. Tout le reste chez un marcheur est déjà en train de lâcher, et il court quand même.
+<1>Le temps.</1> Tout marcheur est en train de mourir. Quelques semaines au plus, souvent moins. Attendez derrière une porte verrouillée, et le problème se règle tout seul.
+<1>Rien ne guérit.</1> Sans cellules sanguines, une coupure saigne sans fin et chaque égratignure s’infecte. Un marcheur blessé s’affaiblit vite.
+<1>Le dosimètre l’entend.</1> Ils sont radioactifs. Un compteur se met à crépiter avant que vous puissiez en voir un dans le noir.
+Emportez un dosimètre et fiez-vous à lui plus qu’à vos yeux.
+Couvrez chaque coupure. Portez des gants, des lunettes et un masque près des malades et de leurs corps.
+Surveillez tous ceux qui se trouvaient près de l’accident. Les jours calmes trompent tout le monde. Isolez ceux qui vont mieux sans raison.
+Ne mangez, ne buvez et ne fumez jamais là où des marcheurs sont passés. Lavez-vous, changez-vous et laissez les vieux vêtements derrière vous.
+Les comprimés d’iode ne protègent que la thyroïde. Ils ne vous sauveront pas de ceci.
+En cas de morsure, lavez aussitôt la plaie à grande eau propre. Cela n’annulera pas la morsure, mais chaque grain de poussière enlevé compte.
+Si tout cela vous dit quelque chose
+Alors vous l’avez sans doute vu tard le soir, sur une mauvaise cassette. En 1980, bien avant que les zombies coureurs deviennent normaux, Umberto Lenzi en lâchait un avion entier sur une ville dans <1>Nightmare City</1>. Ils couraient, ils portaient des armes et ils en voulaient au sang. Lenzi n’aimait pas le mot zombie pour eux. À ses yeux, c’étaient des gens contaminés, et c’est exactement ainsi que nous les traitons ici.
+Cette fiche est donc un mot de remerciement. Si vous connaissez le film, gardez un œil sur l’avion, sur les poignets de chemise et sur tout téléviseur qui diffuse encore une émission de danse. Et si un jour vous vous réveillez persuadé que ce n’était qu’un cauchemar, vérifiez si quelqu’un ne demande pas l’autorisation d’atterrir.
+Les radiations peuvent-elles transformer les gens en zombies ?
+Non. Les radiations abîment les cellules et une forte dose tue, mais elles ne poussent personne à chercher du sang. Les stades de cette fiche suivent la vraie maladie des rayons. La marche, elle, est une fiction.
+La maladie des rayons est-elle contagieuse ?
+La maladie elle-même, non. La poussière radioactive sur la peau, les vêtements ou dans le sang peut contaminer d’autres personnes, et dans cette fiche c’est ce que fait une morsure.
+Combien de temps vit un marcheur irradié ?
+Quelques semaines au plus. Le corps ne peut plus fabriquer de sang neuf : tout marcheur est en train de mourir dès le jour où il se lève.
+De quel film vient ce zombie ?
+C’est un hommage à <1>Nightmare City</1> (1980) d’Umberto Lenzi, où des gens contaminés courent, se servent d’armes et en veulent au sang.
+Les <1>morts voraces</1> sont de vrais cadavres qui se relèvent après la mort et grandissent en mangeant leurs semblables. Un marcheur ne meurt pas pour se relever : il est vivant tout du long. Les <2>infectés du Cordyceps</2> et les <3>hôtes des égouts</3> sont vivants aussi, mais quelque chose en eux commande. Chez un marcheur, personne ne commande. C’est juste un corps à court de temps.
+Cette fiche est notre propre vision des zombies nés des radiations. Les stades suivent le vrai déroulement du syndrome d’irradiation aiguë ; la faim, les marcheurs et les noms ont été inventés pour ZombieNotes. Ce n’est pas un guide médical.
+<1>Nightmare City</1> appartient à ses ayants droit. Nous n’avons aucun lien avec eux, et rien ici n’est tiré du film : ni images, ni photos, ni musique, ni personnages.
+## guides/are-zombies-real.html
+Les zombies existent-ils ? Fourmis, rage et Haïti | ZombieNotes
+Non, les morts ne marchent pas. Mais de vrais champignons, vers et virus contrôlent leurs hôtes. Ce que dit la science sur les zombies, le Cordyceps, la rage et Haïti.
+Les zombies existent-ils ?
+Les morts ne marchent pas, mais certains vrais parasites pilotent leurs hôtes. Ce que dit la science.
+Non. Rien de ce que la science connaît ne peut faire se lever et marcher un mort. Mais l’idée ne vient pas de nulle part. Certains champignons, vers et guêpes prennent vraiment le contrôle d’animaux vivants, un vrai virus pousse ses victimes à mordre, et en Haïti le zombi fait partie d’une tradition bien vivante.
+Pourquoi les morts ne peuvent pas marcher
+Les muscles ont besoin d’énergie, et l’énergie a besoin de l’oxygène apporté par le sang en mouvement. Quand le cœur s’arrête, tout cela prend fin en quelques minutes. Quelques heures plus tard, les muscles se bloquent avec la rigidité cadavérique, et au bout d’un jour ou deux ils commencent à se décomposer. Un cadavre n’a plus rien pour marcher, quoi qu’il ait dans le cerveau.
+De vrais zombies dans la nature
+Ceux-ci existent, et chacun fait d’un animal vivant un outil.
+Victime
+Ce qu’il lui fait faire
+Le champignon <1>Ophiocordyceps unilateralis</1>
+Fourmis charpentières
+Quitter le nid, grimper sur une plante et serrer ses mandibules sur une feuille, où le champignon sort du corps
+Vers gordiens
+Grillons et sauterelles
+Sauter dans l’eau, où le ver adulte sort
+Petite douve du foie
+Fourmis
+Grimper au bout d’un brin d’herbe et attendre d’être mangée par un mouton
+Guêpe émeraude
+Cafards
+Suivre la guêpe dans son terrier et y rester pendant que la larve le dévore
+Toxoplasma gondii
+Souris et rats
+Perdre la peur de l’odeur du chat, selon plusieurs études
+Le Cordyceps pourrait-il infecter les humains ?
+Rien ne l’indique. Ces champignons ont passé des millions d’années à s’adapter à des insectes précis, et la plupart des champignons ne poussent pas à 37 °C, la température du corps humain. Une espèce apparentée, <1>Cordyceps militaris</1>, est même vendue comme aliment. La version qui a appris à vivre dans l’être humain n’existe que dans les histoires, comme celle de nos <2>infectés du Cordyceps</2>.
+La rage, ce qui ressemble le plus à un virus zombie
+La rage remonte le long des nerfs jusqu’au cerveau. Elle peut provoquer de la confusion, de l’agressivité et une peur de l’eau, et elle se transmet par morsure. Une fois les symptômes apparus, elle est presque toujours mortelle. L’Organisation mondiale de la santé estime à environ 59 000 le nombre de décès par an, presque tous dus à des morsures de chien. La différence avec les films, c’est qu’on peut arrêter la rage : lavez la plaie, consultez un médecin et faites-vous vacciner avant l’apparition des symptômes.
+Les zombis d’Haïti
+Dans le vaudou haïtien, un zombi est une personne à qui un sorcier a volé sa volonté. La croyance est née de l’esclavage, et ce qu’elle redoute, c’est un esclavage sans fin. Dans les années 1980, l’ethnobotaniste Wade Davis a avancé qu’une poudre contenant du poison de poisson-globe pouvait expliquer ces récits. D’autres scientifiques n’ont trouvé que peu ou pas de poison dans les échantillons, et la théorie n’a jamais été confirmée.
+Pourquoi les autorités de santé parlent de zombies
+En 2011, les Centres américains pour le contrôle et la prévention des maladies (CDC) ont publié un guide intitulé « Preparedness 101: Zombie Apocalypse ». C’était une plaisanterie utile. De l’eau, de la nourriture, des médicaments, des papiers et un point de rendez-vous pour la famille servent autant lors d’un ouragan que face à des morts-vivants.
+Une apocalypse zombie est-elle possible ?
+Avec des cadavres ambulants, non. Une nouvelle maladie dangereuse pourrait se répandre vite, mais cela ressemblerait à une épidémie, pas à un film.
+Quelqu’un a-t-il déjà été transformé en zombie ?
+Il n’existe aucun cas prouvé. L’histoire la plus connue est celle de Clairvius Narcisse, en Haïti, réapparu en 1980 et qui disait avoir été enterré vivant en 1962. Elle n’a jamais été confirmée.
+Quelle maladie ressemble le plus à un virus zombie ?
+La rage. Elle touche le cerveau, peut rendre agressif et se transmet par morsure. Un vaccin fait à temps l’empêche.
+À lire ensuite
+<1>Types de zombies</1> : huit types et comment les distinguer.
+Sources : M. A. Fredericksen et al., sur les réseaux du champignon dans les muscles des fourmis, <1>PNAS</1>, 2017. V. A. Robert et A. Casadevall, sur la chaleur du corps comme barrière contre les champignons, <2>The Journal of Infectious Diseases</2>, 2009. M. Berdoy et al., sur les rats et <3>Toxoplasma</3>, <4>Proceedings of the Royal Society B</4>, 2000. Organisation mondiale de la santé, <5>aide-mémoire sur la rage</5>. CDC, « Preparedness 101: Zombie Apocalypse », 2011.
+Ceci n’est pas un avis médical. Si un animal vous mord, consultez un médecin sans attendre.
+## guides/types-of-zombies.html
+Types de zombies : 8 types et comment les distinguer | ZombieNotes
+Huit types de zombies du folklore, du cinéma et des jeux : vaudou, morts-vivants, infectés, champignon, parasite, radiation, magie et mutants. Causes, vitesse, points faibles.
+Types de zombies : 8 types et comment les distinguer
+Zombies vaudou, morts-vivants, infectés, à champignon, à parasite, irradiés, magiques et mutants comparés.
+Types de zombies
+Presque tous les zombies des films, des jeux et des livres appartiennent à l’un de ces huit types : le zombi vaudou, le mort-vivant, l’infecté, le zombie à champignon, l’hôte d’un parasite, le zombie irradié, le mort relevé par la magie et le mutant, qui peut naître de n’importe lequel d’entre eux. Ce qui les sépare n’est pas leur apparence. C’est ce qui fait bouger le corps, si la personne est encore en vie, et ce qu’il faut détruire pour l’arrêter.
+Type
+Ce qui le provoque
+Comment l’arrêter
+Connu grâce à
+Zombi vaudou
+Un sorcier
+Tiré de la tombe
+Lent
+Le libérer de son maître
+Folklore haïtien, <1>White Zombie</1> (1932)
+Souvent inconnue
+Détruire le cerveau
+<1>La Nuit des morts-vivants</1> (1968)
+Infecté
+Un virus
+Rapide
+Tout ce qui tue un humain
+<1>28 jours plus tard</1> (2002)
+Un champignon parasite
+Vivant au début
+Rapide, puis lent
+Le feu
+<1>The Last of Us</1> (2013)
+Hôte d’un parasite
+Un ver ou un autre parasite
+Dépend de l’hôte
+Tuer le parasite
+<1>Resident Evil 4</1> (2005)
+Zombie irradié
+Une dose mortelle
+La tête, ou le temps
+<1>Nightmare City</1> (1980)
+Relevé par la magie
+Un sort ou une malédiction
+Variable
+Rompre le sort, ou le feu
+Les morts de <1>Game of Thrones</1>
+Mutant
+N’importe laquelle, avec du temps
+L’un ou l’autre
+Très rapide ou très fort
+Son propre point faible
+<1>Left 4 Dead</1> (2008)
+Les zombis vaudou
+C’est de là que vient le mot. Dans le folklore haïtien, un zombi est une personne qu’un sorcier, un bokor, a tirée de la tombe et force à travailler. Il ne mord pas et ne contamine personne. On ne craint pas le zombi, on craint d’en devenir un : esclave même après la mort.
+Les morts-vivants
+Le cadavre ambulant classique. George A. Romero a fixé les règles en 1968 : les morts se relèvent, ils sont lents, ils mangent les vivants, et seule la destruction du cerveau les arrête. Le mot zombie n’est jamais prononcé dans le film. Nos <1>morts voraces</1> commencent ici, puis ils se mettent à se manger entre eux.
+Les infectés
+Pas morts du tout. Un virus efface tout sauf la rage, et la personne court, frappe et mord. Ils se fatiguent, ont faim et saignent comme tout le monde. Les fans se demandent encore s’il faut les appeler zombies. S’il respire, c’est un infecté.
+Les zombies à champignon
+Le type le plus récent, et le plus proche de la nature. Un champignon pousse à travers le corps, l’anime comme une marionnette, puis s’en sert pour répandre ses spores. L’idée vient d’un vrai champignon qui fait cela aux fourmis. Voir les <1>infectés du Cordyceps</1>.
+Les hôtes de parasites
+Quelque chose vit dans la personne et la pilote : un ver, une larve, une colonie. Le corps reste chaud et parle même parfois. Le point faible se trouve là où loge le parasite. Voir les <1>hôtes des égouts</1>.
+Les zombies irradiés
+Un produit de la guerre froide, quand l’atome faisait plus peur qu’un virus. Le corps brûle de l’intérieur, l’esprit part en premier, et ce qui reste court vers les gens. Voir les <1>marcheurs irradiés</1>.
+La plus vieille idée après le folklore : un nécromancien, une malédiction ou un roi de glace lève une armée. Ces morts ne mangent pas et n’infectent pas. Ils obéissent. Trouvez celui qui donne les ordres, et l’armée tombe.
+Les mutants
+Les jeux avaient besoin de boss, alors les zombies ont appris à changer : certains crachent, d’autres bondissent, d’autres sont trop gros pour être arrêtés. Dans une bonne histoire, la mutation a une raison. Un <1>morphe</1>, par exemple, n’est fort que de ce qu’il a mangé.
+Rapides ou lents ?
+La vitesse indique en général si le corps est vivant. Un corps mort est lent parce que rien ne nourrit ses muscles. Un corps vivant, infecté ou empoisonné, peut sprinter. Les exceptions sont les plus célèbres, comme les morts coureurs de <1>L’Armée des morts</1> (2004).
+Comment savoir à quel zombie vous avez affaire
+<1>Respire-t-il ?</1> Si oui, c’est un infecté, un zombie à champignon, un hôte de parasite ou un irradié. On peut le blesser comme un humain.
+<1>À quoi réagit-il ?</1> Le bruit indique un champignon ou un parasite. La lumière et la foule, des radiations. Tout ce qui vit, un mort-vivant.
+<1>Que laisse-t-il derrière lui ?</1> Des spores, des traces mouillées, de la poussière radioactive ou rien du tout. Vous saurez ainsi ce qu’il ne faut pas toucher.
+Combien de types de zombies existe-t-il ?
+Il n’y a pas de liste officielle. Classés selon leur cause, presque tous entrent dans huit types : vaudou, morts-vivants, infectés, champignon, parasite, radiation, magie et mutants.
+Quelle est la différence entre un zombie et un infecté ?
+Un zombie, au sens classique, est un cadavre qui bouge. Un infecté est une personne vivante qui a perdu le contrôle à cause d’une maladie.
+Quel a été le premier film de zombies ?
+<1>White Zombie</1> (1932) est généralement considéré comme le premier long métrage de zombies. Le zombie moderne, mangeur de chair, date de <2>La Nuit des morts-vivants</2> (1968).
+<1>Les zombies existent-ils ?</1> Ce que dit la science sur chacune de ces idées.
+Les titres de films et de jeux sont donnés comme exemples de chaque type. Le classement en huit types est le nôtre.

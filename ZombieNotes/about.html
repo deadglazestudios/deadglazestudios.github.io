@@ -11,6 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="About ZombieNotes">
   <meta property="og:description" content="What this library is, who makes it and how to write an entry of your own.">
+  <meta property="og:updated_time" content="2026-12-26">
   <meta property="og:url" content="https://deadglazestudios.github.io/ZombieNotes/about.html">
   <meta property="og:image" content="https://deadglazestudios.github.io/ZombieNotes/images/og-home.jpg">
   <meta property="og:image:width" content="1200">
@@ -19,6 +20,31 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <!-- seo: этот блок пишет _src/build-notes.mjs, руками не менять -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="alternate" hreflang="en" href="https://deadglazestudios.github.io/ZombieNotes/about.html">
+  <link rel="alternate" hreflang="es" href="https://deadglazestudios.github.io/ZombieNotes/es/about.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://deadglazestudios.github.io/ZombieNotes/pt-br/about.html">
+  <link rel="alternate" hreflang="de" href="https://deadglazestudios.github.io/ZombieNotes/de/about.html">
+  <link rel="alternate" hreflang="fr" href="https://deadglazestudios.github.io/ZombieNotes/fr/about.html">
+  <link rel="alternate" hreflang="it" href="https://deadglazestudios.github.io/ZombieNotes/it/about.html">
+  <link rel="alternate" hreflang="pl" href="https://deadglazestudios.github.io/ZombieNotes/pl/about.html">
+  <link rel="alternate" hreflang="tr" href="https://deadglazestudios.github.io/ZombieNotes/tr/about.html">
+  <link rel="alternate" hreflang="uk" href="https://deadglazestudios.github.io/ZombieNotes/uk/about.html">
+  <link rel="alternate" hreflang="ru" href="https://deadglazestudios.github.io/ZombieNotes/ru/about.html">
+  <link rel="alternate" hreflang="x-default" href="https://deadglazestudios.github.io/ZombieNotes/about.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AboutPage","@id":"https://deadglazestudios.github.io/ZombieNotes/about.html#page","url":"https://deadglazestudios.github.io/ZombieNotes/about.html","name":"About, authors and copyright contact | ZombieNotes","description":"What ZombieNotes is, who makes it, how to write your own zombie entry, and how rights holders can contact us.","inLanguage":"en","dateModified":"2026-12-26","publisher":{"@type":"Organization","@id":"https://deadglazestudios.github.io/#organization","name":"Deadglaze Studios","url":"https://deadglazestudios.github.io/","logo":{"@type":"ImageObject","url":"https://deadglazestudios.github.io/assets/brand/icon-512.png","width":512,"height":512}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ZombieNotes","item":"https://deadglazestudios.github.io/ZombieNotes/"},{"@type":"ListItem","position":2,"name":"About ZombieNotes","item":"https://deadglazestudios.github.io/ZombieNotes/about.html"}]}]}</script>
+  <!-- /seo -->
 </head>
 <body>
   <a class="skip" href="#about">Skip to content</a>
@@ -26,7 +52,22 @@
     <a href="/">&larr; Deadglaze Studios</a>
     <nav aria-label="ZombieNotes">
       <a href="./">Library</a>
+      <a href="./#guides">Guides</a>
       <a href="about.html" aria-current="page">About</a>
+      <!-- langs -->
+      <details class="langs"><summary aria-label="Language: English">EN</summary><ul>
+        <li><a href="/ZombieNotes/about.html" hreflang="en" lang="en" aria-current="true">English</a></li>
+        <li><a href="/ZombieNotes/es/about.html" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ZombieNotes/pt-br/about.html" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
+        <li><a href="/ZombieNotes/de/about.html" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/ZombieNotes/fr/about.html" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/ZombieNotes/it/about.html" hreflang="it" lang="it">Italiano</a></li>
+        <li><a href="/ZombieNotes/pl/about.html" hreflang="pl" lang="pl">Polski</a></li>
+        <li><a href="/ZombieNotes/tr/about.html" hreflang="tr" lang="tr">Türkçe</a></li>
+        <li><a href="/ZombieNotes/uk/about.html" hreflang="uk" lang="uk">Українська</a></li>
+        <li><a href="/ZombieNotes/ru/about.html" hreflang="ru" lang="ru">Русский</a></li>
+      </ul></details>
+      <!-- /langs -->
     </nav>
   </header>
 
@@ -42,7 +83,7 @@
       <p>The library is run by <a href="/">Deadglaze Studios</a>, an independent game studio. Every entry names its author. ZombieNotes is not connected to, or approved by, the makers of any game, book or film mentioned here.</p>
 
       <h2 id="write">How to become an author</h2>
-      <p>Choose a kind of zombie that isn&rsquo;t in the library and write about it in English, in your own words. There are two ways to send it:</p>
+      <p>Choose a kind of zombie that isn&rsquo;t in the library and write about it in your own words, in English or in your own language. There are two ways to send it:</p>
       <ul>
         <li><strong>GitHub.</strong> Copy the template, fill it in and open a pull request in <a href="https://github.com/deadglazestudios/deadglazestudios.github.io/tree/main/ZombieNotes">the ZombieNotes folder</a>. The steps are in its README.</li>
         <!-- ВСТАВИТЬ_EMAIL (1 из 2): замените <span>…</span> на ссылку, например

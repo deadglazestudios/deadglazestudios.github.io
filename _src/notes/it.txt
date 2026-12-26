@@ -1,0 +1,491 @@
+## index.html
+ZombieNotes: tipi di zombie spiegati | Deadglaze Studios
+Enciclopedia gratuita dei tipi di zombie: non morti, zombie da fungo, da parassita e da radiazioni. Cosa li causa, come contagiano, stadi, punti deboli e come sopravvivere.
+ZombieNotes: un’enciclopedia dei tipi di zombie
+Zombie diversi. Autori diversi. Un’unica biblioteca.
+Un’insegna abbandonata di ZombieNotes contro l’ultima luce del tramonto
+Vai alla biblioteca
+Biblioteca
+Guide
+Chi siamo
+ZombieNotes, un’enciclopedia dei tipi di zombie
+Scegli uno zombie
+Infetti da Cordyceps
+Morti voraci
+Ospiti delle fogne
+Camminatori radioattivi
+← Allontanati
+Tipi di zombie
+ZombieNotes è un’enciclopedia gratuita dei tipi di zombie. Ogni scheda ne spiega uno: cosa lo causa, come si diffonde, come cambia, dov’è debole e come uscire vivi da un incontro.
+Uomo infettato da un fungo, con il camice strappato, in piedi in un laboratorio abbandonato
+Fungo · Deadglaze Studios
+Un morfo scarno accovacciato nella neve di notte, con muso da cane, zanne insanguinate e lunghe braccia artigliate
+Non morto · Deadglaze Studios
+Un uomo grigio in una chiusa fognaria, dietro una paratoia d’acciaio sollevata; dalla spalla gli escono vermi uncinati
+Parassita · Deadglaze Studios
+Un uomo in abito macchiato di sangue, con il viso coperto da una crosta nera, impugna un’ascia d’emergenza rossa su una pista bagnata di notte; dietro di lui un aereo da trasporto con il portello illuminato
+Radiazioni · Deadglaze Studios
+<1><2>Tipi di zombie</2></1><3>Otto tipi tra folklore, cinema e videogiochi, e come distinguerli.</3>
+<1><2>Gli zombie esistono?</2></1><3>Cosa dice la scienza, dalle formiche zombie alla rabbia.</3>
+Zombie a confronto
+Zombie
+Causa
+Vivo o morto
+Come si diffonde
+Punto debole
+Pericolo
+Fungo
+Vivo
+Morsi e spore
+Fuoco, aria secca
+Sconosciuta, è nell’aria
+Morto
+Qualsiasi morte; un morso la accelera
+La testa
+Verme parassita
+Larve nell’acqua stagnante
+Il verme nel collo
+Dose letale di radiazioni
+Vivo, ma sta morendo
+Polvere radioattiva in un morso
+La testa, il tempo
+Domande e risposte
+Qual è lo zombie più pericoloso?
+In questa biblioteca, i <1>morti voraci</1>. Quasi tutti portano già l’infezione, e un cadavere che mangia abbastanza diventa un morfo più veloce di qualsiasi persona.
+Tutti gli zombie muoiono con un colpo alla testa?
+No. Funziona con i non morti e con i camminatori radioattivi. Un fungo va bruciato, e un parassita va tagliato via dal collo.
+Gli zombie sono vivi o morti?
+Dipende dal tipo. Gli zombie classici sono cadaveri. Gli infetti e gli zombie da fungo, da parassita e da radiazioni sono persone vive che hanno perso il controllo del proprio corpo.
+Scrivi la prossima scheda
+Scegli un tipo di zombie che qui non c’è ancora e descrivilo con parole tue. La scheda porterà il tuo nome. <1>Come diventare autore</1>
+ZombieNotes è un’enciclopedia fatta da fan, a cura di Deadglaze Studios. I titoli di giochi, film e libri appartengono ai rispettivi proprietari e servono solo a indicare dove compaiono zombie simili.
+## about.html
+Chi siamo, autori e diritto d’autore | ZombieNotes
+Cos’è ZombieNotes, chi lo fa, come scrivere la tua scheda su uno zombie e come possono contattarci i titolari dei diritti.
+Informazioni su ZombieNotes
+Cos’è questa biblioteca, chi la fa e come scrivere una scheda tutta tua.
+Vai al contenuto
+ZombieNotes è un’enciclopedia degli zombie gratuita, fatta da fan. Ogni scheda tratta un tipo: da dove viene, come si diffonde, cosa fa e come si potrebbe sopravvivere a un incontro. Le schede le scrivono persone diverse, quindi cambiano anche le voci.
+Chi lo fa
+La biblioteca è curata da <1>Deadglaze Studios</1>, uno studio indipendente di videogiochi. Ogni scheda riporta il suo autore. ZombieNotes non è collegato ai creatori dei giochi, libri o film citati, né approvato da loro.
+Come diventare autore
+Scegli un tipo di zombie che non è nella biblioteca e scrivine con parole tue, in inglese o nella tua lingua. Puoi inviarlo in due modi:
+<1>GitHub.</1> Copia il modello, compilalo e apri una pull request nella <2>cartella di ZombieNotes</2>. I passaggi sono nel README.
+<1>E-mail.</1> Mandaci il testo e la tua immagine, e noi impagineremo la scheda. Indirizzo: <2>presto disponibile</2>.
+Sei responsabile della tua scheda, e la scheda resta tua. Altri possono correggere i refusi. Le modifiche più grandi richiedono il tuo consenso e vengono segnate con «Modificato da».
+Cosa accettiamo
+Solo testi originali. Niente di copiato o tradotto da giochi, libri, wiki o wiki dei fan.
+Immagini tue, oppure immagini con licenza libera indicando l’artista e la licenza.
+Niente screenshot, illustrazioni ufficiali, loghi o fan art altrui.
+Se uno zombie simile esiste in un gioco, libro o film, indica il titolo in «Compare in». Non raccontarne la trama e non prenderne in prestito i termini.
+Per i titolari dei diritti
+Se ritieni che qualcosa qui usi la tua opera senza permesso, dicci in quale pagina si trova, di quale opera si tratta e come contattarti. Controlleremo e rimuoveremo o modificheremo il materiale dove serve.
+E-mail: <1>presto disponibile</1>. Puoi anche <2>aprire una segnalazione su GitHub</2>, che è pubblica.
+← Torna alla biblioteca
+## zombies/cordyceps-infected.html
+Zombie da Cordyceps: infezione, stadi e punti deboli | ZombieNotes
+Gli infetti da Cordyceps sono persone vive guidate da un fungo parassita, ispirato al vero fungo delle formiche zombie. Infezione, tre stadi e come sopravvivere.
+Infetti da Cordyceps: lo zombie da fungo
+Persone guidate da un fungo parassita. Infezione, tre stadi, punti deboli e come sopravvivere.
+Figura in controluce con steli di fungo che crescono dalla testa, accanto al titolo Cordyceps Infected
+Vai alla scheda
+Il chiosco di ZombieNotes di notte. Dalla porta aperta si vede un porto nella nebbia, con container e figure sotto un solo lampione
+Nebbia sulla banchina. Seguono il rumore.
+Infetti da Cordyceps, questa scheda
+<1>Scritto da Deadglaze Studios</1> · <2/>
+In breve
+Uomo infettato da un fungo, con il camice strappato, in piedi in un laboratorio abbandonato, con steli di fungo che gli crescono dalla testa
+Altri nomi
+Cordyceps Infected, sporanti, i Radicati
+Autore
+Famiglia
+Fungo
+Origine
+Un fungo parassita passato dagli insetti alle persone
+Vivo, ma senza più controllo
+Velocità
+Veloce all’inizio, più lento a ogni stadio
+Intelligenza
+Solo istinto
+Punti deboli
+Fuoco, aria secca, maschere a tenuta
+Compare in
+Zombie da fungo simili compaiono in <1>The Last of Us</1> e <2>The Girl with All the Gifts</2>
+Cosa sono
+Gli infetti da Cordyceps non sono morti. Respirano, sudano, e il cuore continua a battere per mesi. Quello che hanno perso è l’uso del proprio corpo. Un fungo è cresciuto attraverso i muscoli e ora decide dove vanno le gambe.
+Vuole una cosa sola: arrivare in un posto dove le sue spore troveranno la prossima persona. Tutto ciò che fa un corpo infetto, dal primo morso all’ultimo passo, serve a questo.
+Il fungo dietro questa idea è reale. <1>Ophiocordyceps unilateralis</1> vive nelle foreste tropicali e infetta le formiche carpentiere. La formica malata lascia il nido, sale a circa 25 centimetri da terra, stringe le mandibole sulla venatura di una foglia e lì muore. Qualche giorno dopo uno stelo le spunta dalla schiena e lascia cadere spore sulle formiche che passano sotto.
+I ricercatori che hanno guardato dentro formiche infette hanno trovato il fungo avvolto intorno alle fibre muscolari, mentre il cervello era stato lasciato stare. Forse la formica è meno una mente sotto controllo che una passeggera.
+Il fungo vero non infetta le persone. Questa scheda immagina un ceppo che ha imparato a farlo.
+Infezione
+Le vie d’ingresso sono due. Un morso spinge i filamenti del fungo dritti nella ferita. Le spore ci mettono di più: si depositano nei polmoni di chiunque respiri senza maschera vicino a un vecchio corpo.
+Il primo giorno sembra influenza: febbre, mani rigide e una sete che l’acqua non toglie. Il secondo giorno le dita cominciano a muoversi da sole. A quel punto quasi tutti sono ancora sé stessi, e sanno che cosa significa.
+Stadi
+Figura a cui iniziano a crescere due steli sottili dalla testa
+Portatore
+Prime due settimane
+Di spalle è facile scambiarlo per una persona. Corre, si arrampica e morde. È lo stadio più attivo.
+Figura con diversi steli e chiazze di fungo a mensola
+Errante
+Da settimane a mesi
+Il fungo si indurisce su viso e spalle. Lento, mezzo cieco e molto difficile da buttare a terra.
+Figura coperta di steli alti e file di funghi a mensola
+Radicato
+La fine
+Il corpo si arrampica in un punto umido, blocca la presa e si ferma. Gli steli si aprono e l’aria si riempie di spore.
+Aspetto
+I primi segni sono piccoli: fili grigi sotto le unghie, un anello opaco intorno all’iride, pelle che sa di foglie bagnate. Poi steli sottili e scuri bucano il cuoio capelluto, ognuno con la punta rigonfia. Più tardi crescono mensole di fungo su un lato del corpo, di solito quello che prende meno luce.
+I vestiti restano addosso finché non marciscono. È facile passare accanto a un Radicato con un vecchio impermeabile senza notarlo, ed è questo il pericolo.
+Comportamento
+I Portatori seguono i rumori e si radunano in gruppi sparsi. Non fanno piani e non tendono agguati. Se perdono il suono, restano fermi finché non ne arriva un altro.
+Gli Erranti smettono di cacciare e cercano un posto dove fermarsi. Evitano il sole diretto e seguono l’acqua, perciò si accumulano in cantine, gallerie e piani terra allagati.
+I Radicati non fanno proprio nulla. Una stanza che ne contiene uno può restare mortale molto dopo che il corpo si è seccato.
+<1>Il fuoco</1> distrugge il fungo e le sue spore. Brucia un Radicato da fuori della stanza, mai da dentro.
+<1>L’aria secca</1> rallenta ogni stadio. Nei deserti e nel gelo forte gli Erranti diventano fragili e di rado vivono abbastanza da mettere radici.
+<1>Le maschere a tenuta</1> fermano del tutto le spore. Una sciarpa o una mascherina antipolvere no.
+Come sopravvivere
+Resta in alto e all’asciutto. Meglio una soffitta di una cantina.
+Guarda il soffitto e la parte alta delle pareti prima di entrare in una stanza. È lì che stanno i Radicati.
+Se la polvere resta sospesa nella luce e non cade, vattene. Potrebbe non essere polvere.
+Metti la maschera prima di aprire la porta.
+Fai silenzio vicino ai Portatori. Lancia qualcosa lontano da te e vai dall’altra parte.
+Dopo un morso, chiedi alla persona di tendere le mani. Guarda le dita.
+Il Cordyceps può infettare gli esseri umani?
+No. Il fungo vero è adattato agli insetti, e la maggior parte dei funghi non riesce a crescere alla temperatura del corpo umano. Gli infetti di questa scheda sono finzione costruita su un’idea reale.
+Gli zombie da Cordyceps sono vivi o morti?
+Vivi. Il cuore batte e i polmoni lavorano per tutto il tempo. Il fungo muove i muscoli di una persona viva, non di un cadavere.
+Come si ferma uno zombie da Cordyceps?
+Con il fuoco, perché distrugge insieme il fungo e le spore. L’aria secca rallenta l’infezione, e una maschera a tenuta tiene le spore fuori dai polmoni.
+È la stessa cosa di <1>The Last of Us</1>?
+No. Il gioco ha reso famosa l’idea, ma gli stadi, i nomi e le regole di qui sono nostri. Entrambi partono dallo stesso fungo reale che infetta le formiche.
+Zombie collegati
+I <1>morti voraci</1> sono cadaveri veri che crescono mangiando i propri simili. A un fungo questo non serve. Anche gli <2>ospiti delle fogne</2> sono vivi, guidati da un verme inserito alla base del cranio, e cacciano a orecchio nelle fogne allagate. Anche i <3>camminatori radioattivi</3> sono vivi, ma nulla li guida: una dose letale brucia il sangue e poi la mente.
+Leggi anche: <1>tipi di zombie</1> e <2>gli zombie esistono?</2>
+Per saperne di più sul fungo vero: S. B. Andersen e altri, «The Life of a Dead Ant», <1>The American Naturalist</1>, 2009. M. A. Fredericksen e altri, sulle reti del fungo nei muscoli delle formiche, <2>PNAS</2>, 2017.
+Testo e immagini: Deadglaze Studios.
+## zombies/feeding-dead.html
+Morti voraci: gli zombie che si evolvono mangiandosi | ZombieNotes
+I morti voraci sono cadaveri ambulanti che crescono mangiando i propri simili: prima veterani, poi morfi che balzano. Infezione, stadi, regole e come sopravvivere.
+Morti voraci: lo zombie non morto
+Morti che crescono mangiando i propri simili. Tre stadi, regole del pasto, il morfo e come sopravvivere.
+Un morfo scarno accovacciato nella neve di notte, lunghe braccia artigliate che pendono fino a terra, una sola finestra accesa alle spalle, accanto al titolo Feeding Dead
+Il chiosco di ZombieNotes di notte. Dalla porta aperta si vede un cortile innevato tra palazzi bui di nove piani, con una finestra accesa
+Una finestra accesa. C’è qualcosa sulla pensilina.
+Morti voraci, questa scheda
+Un morfo scarno accovacciato nella neve di notte: muso da cane con lunghe zanne insanguinate, orecchie sporgenti di lato, braccia fino a terra con artigli enormi, canottiera a righe strappata e pantaloncini, un orologio al polso, gambe piegate all’indietro su zampe artigliate
+Feeding Dead, i morti affamati; veterani e morfi negli stadi successivi
+Non morto
+Sconosciuta. Il primo giorno era già nell’aria
+Quasi tutti la portano già. La morte o un morso la attiva
+Lento all’inizio. Un morfo è più veloce di qualsiasi persona
+Nessuna all’inizio. I veterani imparano, i morfi cacciano
+La testa, e nient’altro
+Zombie simili compaiono nella serie di romanzi di Andrey Kruz <1>Epokha Myortvykh</1> (<2>The Age of the Dead</2>)
+All’inizio i morti voraci sono normali cadaveri ambulanti. Sono lenti, non pensano, e uno da solo si affronta facilmente. A renderli pericolosi è quanti sono, e il fatto che quasi chiunque sia ancora vivo porta già in sé la stessa cosa.
+La differenza si vede più avanti. Alcuni morti cominciano a mangiare i propri simili, e ogni pasto li cambia. Un cadavere che ha mangiato abbastanza diventa un veterano: più forte, più rapido e prudente. Un veterano che continua a mangiare si trasforma in un morfo, che non è più un cadavere lento ma un predatore che si muove a balzi.
+Nessuno l’ha visto arrivare. Il primo giorno era semplicemente nell’aria, e chiunque respirasse vicino al focolaio l’ha inalato senza accorgersene. Nel corpo resta addormentato e non fa nulla finché la persona è viva.
+Si sveglia con la morte. Chi lo porta e muore con la testa intatta si rialza, qualunque sia la causa: un morso, un infarto, una caduta dal balcone. Il morso accelera soltanto le cose. La febbre arriva in poche ore, e la persona muore e si rialza poco dopo.
+Quindi ogni morte è un nuovo cadavere in piedi, a meno che qualcuno non distrugga prima la testa. I sopravvissuti lo chiamano colpo di controllo e lo danno a ogni corpo, anche a quelli dei loro cari.
+Un morto grigio con il cappotto invernale, in piedi con le braccia penzoloni
+Dal giorno in cui si rialza
+Lento, goffo e cieco a tutto tranne che alle persone. È pericoloso il morso, non la forza.
+Un morto proteso in avanti con un braccio teso
+Veterano
+Dopo aver mangiato i suoi simili
+Ogni pasto lo rende più forte e più rapido. Smette di vagare, comincia ad aspettare e impara a spaccare la testa prima di mangiare.
+Un morfo di profilo, curvo in avanti su gambe che si piegano all’indietro come quelle di un cane, testa piatta con il muso lungo, una gobba sulla nuca
+Morfo
+Dopo abbastanza pasti
+Cambia in pochi giorni. Nelle gambe gli cresce una terza articolazione, e si muove a quattro zampe con lunghi balzi. Lo ferma solo un colpo alla testa.
+Cosa li fa crescere
+Non tutti i pasti contano. I morti crescono solo con la propria specie, e solo con un corpo che non si è mai rialzato: qualcuno ucciso da vivo, o un morto recente con la testa distrutta, che non ha potuto rialzarsi. Un cadavere che ha già camminato ed è stato abbattuto dopo è solo carne. Mangiarlo non cambia nulla.
+Vale anche per gli animali. Un maiale morto che mangia persone resta un normale maiale morto. Un cane morto che mangia cani, no.
+All’inizio la testa si rompe per caso: un’auto, una caduta, il proiettile di un sopravvissuto. A un veterano il caso non serve più. Punta alla testa di proposito, ed è allora che diventa davvero pericoloso.
+Il problema del colpo di controllo
+Il colpo di controllo impedisce a un corpo di rialzarsi. Lo trasforma però proprio nel cibo che un veterano sta cercando. Una strada dopo uno scontro, con ogni corpo colpito a dovere alla testa, è una tavola apparecchiata.
+Per questo i sopravvissuti prudenti bruciano i loro morti o li portano via, e per questo un corpo sparito al mattino è una notizia peggiore di un morto che cammina.
+Il morfo
+Un morfo somiglia ancora alla persona che era, ed è la cosa peggiore di lui. Il viso è quasi umano finché la bocca non si apre, e poi continua ad aprirsi, quasi fino alle orecchie. Cammina sulle nocche con le spalle alte, come un babbuino. Le gambe si piegano in tre punti, come quelle di un gatto o di una rana, e ogni balzo copre diversi metri. Sta sulle pensiline, sui tetti dei garage e sulle altalene, e osserva prima di muoversi.
+Indossa ancora ciò che indossava la persona: brandelli di camicia, una cintura, a volte un orologio da polso o una catenina al collo. Un orologio che ticchetta ancora al polso di qualcosa che corre sulle nocche non si dimentica.
+I proiettili nel corpo lo rallentano ma non lo fermano. Solo la testa lo ferma.
+Il morfo e il suo posto
+Un morfo è plasmato dal luogo in cui trova per la prima volta cibo sicuro, e succede una volta sola. Un morfo cresciuto tra i palazzi è fatto per cortili e tetti: gambe forti, salto lungo, occhi buoni al buio.
+Se poi si sposta e comincia a nutrirsi altrove, per esempio nelle fogne, riprende a cambiare, lentamente. La pelle impallidisce, le orecchie crescono, e impara a urlare nel buio e ad ascoltare l’eco, come un pipistrello. Ma non perde mai del tutto la prima forma, e chi sa cosa guardare può ancora capire da dove viene.
+Gli animali, e i gatti
+Anche gli animali portano l’infezione. Cani, ratti e maiali si rialzano dopo la morte, e quelli che mangiano la propria specie crescono proprio come le persone. Un cane diventato morfo è così veloce che la maggior parte dei sopravvissuti lo sente una volta sola.
+I gatti non si rialzano mai. Nessuno ha visto camminare un gatto morto, e nessuno sa perché.
+<1>La testa</1> è l’unico modo per fermarli, a ogni stadio. Tutto il resto li rallenta soltanto.
+<1>La fame</1> è la loro forza e anche il loro punto debole. Un veterano senza niente da mangiare resta un veterano. Porta via i corpi, e i morti smettono di crescere.
+<1>Il morfo si ferma tra un balzo e l’altro.</1> La pausa è breve, ma è l’unico momento per mirare.
+Distruggi la testa di ogni corpo. Poi brucialo o portalo via.
+Non lasciare mai i tuoi morti dove i morti possono raggiungerli.
+Conta i corpi la sera e ricontali la mattina.
+Guarda in alto prima di attraversare un cortile. I morfi aspettano su pensiline, garage e balconi.
+Di notte una sola finestra accesa si vede da ogni angolo del cortile. Tieni la luce bassa e qualcuno sveglio lì accanto.
+Quando un morfo salta, non sparare durante il salto. Aspetta che atterri.
+Questi zombie si mangiano tra loro?
+Mangiano corpi della propria specie, ma solo un corpo che non si è mai rialzato li rende più forti. Un cadavere che ha già camminato è solo carne.
+Che cos’è un morfo?
+L’ultimo stadio dei morti voraci. Dopo abbastanza pasti un veterano cambia in pochi giorni: nelle gambe cresce una terza articolazione, si muove a quattro zampe e attacca con lunghi balzi.
+Tutti diventano zombie dopo la morte?
+Quasi tutti quelli che erano vicino al focolaio. Portano l’infezione dal primo giorno, quindi chi muore con la testa intatta si rialza, morso o no.
+Come si uccide definitivamente un morto vorace?
+Distruggi la testa, poi brucia il corpo o portalo via. Un corpo lasciato in strada diventa cibo per un veterano.
+Gli <1>infetti da Cordyceps</1> sono vivi e guidati da un fungo, quindi il colpo di controllo per loro non significa nulla. Gli <2>ospiti delle fogne</2> sono vivi, guidati da un verme inserito alla base del cranio, e un proiettile che non colpisca il collo fa poco anche a loro. Anche i <3>camminatori radioattivi</3> sono vivi, ma nulla li guida: una dose letale brucia il sangue e poi la mente.
+Questa scheda è la nostra versione degli zombie che crescono mangiando i propri simili. Non è un riassunto né una traduzione dei libri di Andrey Kruz.
+## zombies/drain-hosts.html
+Ospiti delle fogne: zombie con un parassita | ZombieNotes
+Gli ospiti delle fogne sono persone guidate da un verme inserito alla base del cranio. Vivono in fogne allagate e cacciano a orecchio. Infezione, forme e come sopravvivere.
+Ospiti delle fogne: lo zombie da parassita
+Un verme si inserisce alla base del cranio e porta in giro il corpo per le fogne. Tre forme, come caccia e come sopravvivere.
+Una figura grigia e curva in una fogna di mattoni allagata, con un verme pallido che si inarca dalla nuca, accanto al titolo Drain Hosts
+Il chiosco di ZombieNotes in una fogna di mattoni allagata. Dalla porta aperta si vedono acqua nera, una lampada da cantiere sulla parete in fondo e una figura grigia che cammina nell’acqua
+Là fuori qualcosa cammina nell’acqua. Non fare rumore.
+Ospiti delle fogne, questa scheda
+Un uomo grigio in abiti da lavoro strappati, con l’acqua alle ginocchia in una chiusa fognaria, visto attraverso una paratoia d’acciaio sollevata; dalla spalla gli esce un grappolo di vermi uncinati
+Drain Hosts, gli innestati, guadatori; il verme stesso è chiamato spina
+Parassita
+Un verme che si riproduce nell’acqua stagnante delle fogne
+Le larve nell’acqua entrano dalla bocca, dal naso o da una ferita aperta
+Vivo, ma non comanda più
+Lento in acqua. Veloce a brevi scatti
+Della persona, nessuna. Il verme ascolta
+La spina alla base del cranio. Terreno asciutto e aperto
+I parassiti che prendono il controllo di un ospite compaiono in molte storie, per esempio <1>Resident Evil 4</1>
+Un ospite delle fogne è una persona con un verme nel collo. Il verme sta alla base del cranio e si infila nel midollo spinale come una spina nella presa. Da quel momento il corpo è suo. La persona è ancora viva, respira ancora, è ancora calda. Solo che non è più lei a camminare.
+Il verme ha bisogno di acqua, buio e silenzio, quindi porta l’ospite dove ci sono tutti e tre: fogne allagate, collettori e gallerie sotto la città. Lì la sagoma a prima vista sembra ancora umana, ma il modo in cui si muove la tradisce ogni settimana di più.
+Il verme si riproduce nell’acqua stagnante. Le larve sono troppo piccole per vederle, e può prenderle chiunque ingoi quell’acqua, ne respiri gli schizzi o la attraversi con un taglio aperto. Quasi nessuno se ne accorge. Qualche giorno di mal di testa, il collo rigido, una febbre che sembra passare.
+Poi la larva raggiunge il collo e cresce. Dopo una settimana è lunga come un dito, dopo un mese come un avambraccio. A quel punto i primi segni sono evidenti a tutti tranne che all’ospite: lunghi silenzi, la testa inclinata verso suoni che nessun altro sente e un’attrazione per l’acqua che la persona giustifica in qualche modo.
+Il morso non lo trasmette. L’acqua sì. È l’unica consolazione che danno gli ospiti delle fogne, e il motivo per cui i sopravvissuti fanno bollire tutto.
+La spina
+Sotto la pelle una cresta scende dalla nuca lungo la schiena. È il corpo del verme, e con una buona luce si vede un’onda lenta che lo percorre. In alto, dove entra nel cranio, la pelle si solleva in un bozzo morbido.
+Quando un ospite si spaventa, il verme esce a guardare. Il corpo si raddrizza di scatto, le braccia si alzano, la mascella cade, e qualcosa di pallido e bagnato si inarca dalla nuca e si gira verso il rumore. Poi rientra e il corpo si affloscia di nuovo.
+Forme
+Il verme rimodella l’ospite per adattarlo al posto in cui caccia. Tre forme sono abbastanza comuni da avere un nome.
+Una figura grigia bassa e curva, con avambracci lunghissimi, che cammina nell’acqua nera
+Trasudo
+Corridoi allagati e acque basse
+Basso e curvo, con la pelle grigia e bagnata e avambracci così lunghi che le mani strisciano nell’acqua. Lo senti prima di vederlo: uno sciabordio irregolare, poi niente. A ogni suono secco si blocca e aspetta. È il primo che quasi tutti incontrano.
+Una figura grigia alta e sottile, con le spalle molto sollevate e la testa affondata in mezzo
+Voltaiolo
+Sale alte, volte e passerelle di servizio
+Lungo e sottile, spalle alzate, la testa infossata tra di esse. Resta in alto sotto le volte e sulle passerelle di metallo, si muove a brevi scatti e poi osserva senza muoversi affatto. Di solito il primo avvertimento è la sua ombra sui mattoni.
+Una figura grigia grande e pesante, con una gobba storta sulla schiena, in piedi nell’acqua
+Grumo
+Ampie camere tecniche
+Grande e pesante, con la schiena storta e spesse pieghe di stoffa e pelle. Si muove piano, spinge via i rifiuti e manda un’onda davanti a sé. La passerella ronza e l’acqua trema molto prima che compaia.
+Come cacciano
+Il verme caccia a orecchio. La luce per lui conta poco, l’odore ancora meno. Un ospite resta fermo nell’acqua per minuti interi, girando la testa a piccoli scatti, e parte appena sente qualcosa di vicino: un passo, un colpo di tosse, una goccia che cade lì accanto.
+Le gallerie lo aiutano e lo ostacolano insieme. L’eco porta ogni suono lontano, ma fa anche sembrare che venga da ogni parte. Un ospite che ti sente una volta può ancora sbagliare strada. Uno che ti sente due volte, no.
+L’acqua lo aiuta a nascondersi. Sotto le ginocchia non si vede, e nell’acqua nera di un collettore può stare a pochi metri e sembrare un mucchio di stracci contro il muro.
+<1>La spina.</1> Taglia o schiaccia il verme dove entra nel cranio e il corpo cade subito. La persona non si sveglia.
+<1>Terreno asciutto.</1> Lontano dall’acqua il verme si indebolisce in un giorno. Gli ospiti non lasciano quasi mai le gallerie, e quelli che lo fanno sono lenti.
+<1>Rumore altrove.</1> Un sasso lanciato, un rubinetto che gocciola o una radio in una galleria laterale attirano ogni ospite.
+Fai bollire tutta l’acqua. Non entrarci con tagli aperti, e tieni la bocca chiusa quando ci entri.
+Muoviti quando l’acqua fa rumore, per esempio vicino a uno scarico, e stai fermo quando c’è silenzio.
+Se senti uno sciabordio che si ferma, fermati anche tu. Sta ascoltando.
+Guarda in alto nelle sale alte. I Voltaioli stanno sotto gli archi e sulle passerelle.
+Controllatevi il collo a vicenda. Un bozzo alla base del cranio vuol dire che a un amico restano giorni, non settimane.
+Non seguire mai un ospite per vedere dove va. Va più in profondità, dove ci sono gli altri.
+Il morso di un ospite delle fogne trasmette il parassita?
+No. Le larve vivono nell’acqua stagnante ed entrano dalla bocca, dal naso o da una ferita aperta. Per questo i sopravvissuti fanno bollire l’acqua.
+Si può salvare un ospite?
+No. Quando il verme viene tagliato via o schiacciato, il corpo cade subito e la persona non si sveglia.
+Esistono parassiti così?
+Nelle persone no. In natura i vermi gordiacei spingono i grilli a buttarsi in acqua, e un minuscolo verme del fegato fa arrampicare le formiche sui fili d’erba. Di più in <1>Gli zombie esistono?</1>
+Anche gli <1>infetti da Cordyceps</1> sono vivi e guidati da qualcosa che hanno dentro, ma il fungo prende tutto il corpo, mentre il verme sta in un punto solo e si può tagliare via. I <2>morti voraci</2> sono cadaveri veri, e un morfo che si trasferisce nelle fogne cambia a modo suo. Anche i <3>camminatori radioattivi</3> sono vivi, ma nulla li guida: una dose letale brucia il sangue e poi la mente.
+Questa scheda è la nostra versione degli zombie guidati da un parassita. Nomi, forme e dettagli sono stati inventati per ZombieNotes.
+## zombies/radiation-walkers.html
+Zombie radioattivi: da Incubo sulla città contaminata | ZombieNotes
+I camminatori radioattivi muoiono per una dose letale, perdono il controllo e cercano sangue. Omaggio a Incubo sulla città contaminata (1980). Stadi e come sopravvivere.
+Camminatori radioattivi: lo zombie da radiazioni
+Una dose letale brucia il sangue e poi la mente. Stadi, come si trasmette e come sopravvivere.
+Un passeggero in abito macchiato di sangue, con il viso coperto da una crosta nera e un’ascia d’emergenza, in un aeroporto di notte, accanto al titolo Radiation Walkers
+Sono scesi dall’aereo da soli. Dopo di loro non è sceso nessuno.
+Camminatori radioattivi, questa scheda
+Un uomo calvo in giacca e cravatta macchiate di sangue, viso e mani coperti da una crosta nera screpolata, attraversa di notte una pista bagnata con un’ascia d’emergenza rossa. Dietro di lui altri passeggeri scendono da un aereo da trasporto illuminato; un vecchio televisore nell’hangar trasmette un programma di ballo
+Radiation Walkers, i bruciati, camminatori caldi
+Radiazioni
+Una dose letale di radiazioni dopo un incidente a un reattore, con polvere radioattiva dentro il corpo
+Non come un virus. Il morso spinge sangue e polvere contaminati nella ferita
+Vivo, e sta morendo
+Veloce i primi giorni. Più lento ogni settimana
+Più di quanta vorresti. Corre, apre le porte e afferra qualsiasi cosa abbia una lama
+La testa ne ferma uno subito. Il tempo ferma gli altri: nessuno vive più di qualche settimana
+Questa scheda è un omaggio a <1>Incubo sulla città contaminata</1> (1980) di Umberto Lenzi, noto all’estero come <2>Nightmare City</2>. La colpa va alle radiazioni anche in <3>La notte dei morti viventi</3> (1968)
+Un camminatore radioattivo è una persona che ha preso una dose di radiazioni a cui nessuno sopravvive, e che non è morta in silenzio. La dose distrugge la capacità del corpo di produrre sangue nuovo. La polvere dell’incidente resta nelle ossa e continua a bruciare da dentro. A un certo punto delle ultime settimane il cervello abbandona la persona e tiene solo la fame.
+Di tutti gli zombie di questa biblioteca, è quello che ha richiesto meno invenzione. Quasi ogni passo qui sotto è quello della vera malattia da radiazioni. Abbiamo cambiato una cosa sola: ciò che il corpo morente fa con il tempo che gli resta.
+Come funziona la malattia
+Le radiazioni colpiscono prima le cellule che si dividono più in fretta. Il primo a cedere è il midollo osseo, la fabbrica di tutto il sangue. Con una dose abbastanza grande la fabbrica si ferma. Il sangue già presente dura per un po’, poi finisce: niente nuovi globuli bianchi contro le infezioni, niente piastrine per fermare le emorragie, sempre meno globuli rossi per portare ossigeno.
+Un camminatore ha preso più di questo. L’incidente ha lasciato ovunque una fine polvere radioattiva, e quella respirata o ingoiata si è depositata nelle ossa. Continua a irradiare il corpo giorno e notte, così niente può ricrescere nemmeno per caso.
+Alle dosi più alte viene colpito anche il sistema nervoso. Il cervello si gonfia, e le parti che frenano rabbia e impulsi cedono per prime. Resta un corpo affamato e sanguinante che sente che gli manca qualcosa e insegue la cosa più vicina che sembra averla: sangue caldo.
+Bere sangue non serve. Il corpo non può usarlo, e non è una cura. La fame è solo un sintomo in più.
+La malattia da radiazioni ha un decorso noto. Un camminatore passa per gli stessi tre passi, solo con una fine peggiore.
+Prime ore
+Da pochi minuti a due giorni dopo la dose
+Nausea e vomito, mal di testa, febbre. La pelle esposta si arrossa come per una scottatura. Prima comincia, più alta era la dose. Chi vomita entro la prima ora non si può più salvare.
+I giorni tranquilli
+Da qualche giorno a una settimana
+I malati sembrano riprendersi. Mangiano, parlano e chiedono di tornare a casa. È il momento più pericoloso per chi sta intorno, perché nessuno vuole rinchiudere qualcuno che sembra star bene. I capelli cominciano a cadere a ciocche.
+Camminatore
+Le ultime settimane
+Il sangue finisce. Le gengive sanguinano, la pelle si riempie di vesciche e viene via a lembi, i lividi spuntano dal nulla. La persona ammutolisce, poi smette di rispondere al proprio nome. Poi si alza e comincia a camminare verso la gente.
+Come riconoscerne uno
+Guarda il viso, poi i polsini. La polvere ha bruciato solo la pelle scoperta, quindi il viso e le mani hanno una spessa crosta nera che finisce con una linea netta al colletto e alle maniche. Sotto la camicia la pelle è pallida e quasi intatta. Da lontano sembra una maschera da poco che qualcuno ha dimenticato di dipingere più in basso. Non è una maschera.
+Tutto il resto in loro è normale, e questa è la parte peggiore. Un completo, una cravatta, scarpe lucide. Sono vestiti per il volo su cui viaggiavano.
+E non hanno dimenticato a cosa servono le mani. Un camminatore non si trascina con le braccia tese. Corre, colpisce e usa quello che aveva più vicino quando si è alzato: un coltello da cucina, un tubo, l’ascia d’emergenza dalla parete dell’aereo.
+Come si trasmette
+La malattia da radiazioni non è contagiosa. Non c’è nessun germe da passare. Quello che un camminatore trasmette è la polvere.
+Sangue, saliva e pelle portano le stesse particelle radioattive che lo stanno uccidendo. Un morso le spinge in fondo alla ferita, dove si fermano e cominciano a irradiare la vittima da dentro. Qualche morso, o uno profondo, e la vittima è sulla stessa strada, solo più lenta. Il sangue negli occhi o in bocca può fare lo stesso.
+I camminatori portano la polvere anche sui vestiti e la lasciano ovunque passino. Una stanza dove ha dormito un camminatore non è sicura, e nemmeno il suo corpo dopo la morte.
+L’aeroporto
+I primi camminatori che quasi tutti hanno visto uscivano dai voli di evacuazione. I malati della zona del reattore venivano portati di notte in ospedali lontani, e ad accogliere gli aerei c’era gente senza protezioni e senza idea di cosa ci fosse a bordo. Il primo segno classico è un trasporto militare senza contrassegni che non risponde alla torre. Atterra lo stesso, rulla fino a fermarsi e resta lì. I soldati gli fanno un cerchio intorno. Poi si apre il portello.
+Gli aeroporti sono ancora il posto dove si radunano: ampi, aperti, illuminati di notte, con folle che vanno e vengono. Un camminatore va verso la luce e il rumore.
+<1>La testa.</1> Il cervello è l’ultima cosa che dà ancora ordini. Tutto il resto in un camminatore sta già cedendo, e lui corre lo stesso.
+<1>Il tempo.</1> Ogni camminatore sta morendo. Qualche settimana al massimo, spesso meno. Aspetta dietro una porta chiusa a chiave, e il problema finisce da solo.
+<1>Niente guarisce.</1> Senza cellule del sangue un taglio continua a sanguinare e ogni graffio si infetta. Un camminatore ferito si indebolisce in fretta.
+<1>Il dosimetro lo sente.</1> Sono radioattivi. Un contatore comincia a ticchettare prima che tu riesca a vederne uno al buio.
+Porta con te un dosimetro e fidati più di lui che dei tuoi occhi.
+Copri ogni taglio. Metti guanti, occhiali e maschera vicino ai malati e ai loro corpi.
+Tieni d’occhio chiunque fosse vicino all’incidente. I giorni tranquilli ingannano tutti. Separa chi migliora senza motivo.
+Non mangiare, bere o fumare mai dove sono passati i camminatori. Lavati, cambiati e lascia lì i vestiti vecchi.
+Le compresse di iodio proteggono solo la tiroide. Da questo non ti salveranno.
+Se vieni morso, lava subito la ferita con molta acqua pulita. Non annullerà il morso, ma ogni granello di polvere che togli conta.
+Se tutto questo ti suona familiare
+Allora probabilmente l’hai visto a notte fonda, su una brutta cassetta. Nel 1980, molto prima che gli zombie che corrono diventassero normali, Umberto Lenzi ne liberò un aereo pieno su una città in <1>Incubo sulla città contaminata</1>. Correvano, portavano armi e volevano il sangue. A Lenzi non piaceva chiamarli zombie. Per lui erano persone contaminate, ed è proprio così che li trattiamo qui.
+Questa scheda è quindi un biglietto di ringraziamento. Se conosci il film, tieni d’occhio l’aereo, i polsini e ogni televisore che trasmette ancora un programma di ballo. E se un giorno ti svegli convinto che fosse solo un incubo, controlla se qualcuno sta chiedendo il permesso di atterrare.
+Le radiazioni possono trasformare le persone in zombie?
+No. Le radiazioni danneggiano le cellule e una dose alta uccide, ma non spingono nessuno a cercare sangue. Gli stadi di questa scheda seguono la vera malattia da radiazioni. Il camminare è finzione.
+La malattia da radiazioni è contagiosa?
+La malattia no. La polvere radioattiva sulla pelle, sui vestiti o nel sangue può però contaminare altre persone, e in questa scheda è ciò che fa un morso.
+Quanto vive un camminatore radioattivo?
+Qualche settimana al massimo. Il corpo non può produrre sangue nuovo, quindi ogni camminatore sta morendo dal giorno in cui si alza.
+Da quale film viene questo zombie?
+È un omaggio a <1>Incubo sulla città contaminata</1> (1980) di Umberto Lenzi, dove persone contaminate corrono, usano armi e vogliono il sangue.
+I <1>morti voraci</1> sono cadaveri veri che si rialzano dopo la morte e crescono mangiando i propri simili. Un camminatore non muore per poi rialzarsi: è vivo per tutto il tempo. Anche gli <2>infetti da Cordyceps</2> e gli <3>ospiti delle fogne</3> sono vivi, ma qualcosa dentro di loro comanda. In un camminatore non comanda nessuno. È solo un corpo che sta finendo il tempo.
+Questa scheda è la nostra versione degli zombie creati dalle radiazioni. Gli stadi seguono il vero decorso della sindrome acuta da radiazioni; la fame, i camminatori e i nomi sono stati inventati per ZombieNotes. Non è una guida medica.
+<1>Incubo sulla città contaminata</1> appartiene ai titolari dei diritti. Non abbiamo legami con loro, e qui nulla è preso dal film: né riprese, né fotogrammi, né musica, né personaggi.
+## guides/are-zombies-real.html
+Gli zombie esistono? Formiche zombie, rabbia e Haiti | ZombieNotes
+No, i morti non camminano. Ma funghi, vermi e virus reali controllano i loro ospiti. Cosa dice la scienza su zombie, Cordyceps, rabbia e sugli zombi di Haiti.
+Gli zombie esistono?
+I morti non camminano, ma alcuni parassiti reali guidano i loro ospiti. Cosa dice la scienza.
+No. Niente di ciò che la scienza conosce può far alzare e camminare un morto. Ma l’idea non nasce dal nulla. Alcuni funghi, vermi e vespe prendono davvero il controllo di animali vivi, un virus reale spinge le sue vittime a mordere, e ad Haiti lo zombi fa parte di una tradizione viva.
+Perché i morti non possono camminare
+I muscoli hanno bisogno di energia, e l’energia ha bisogno dell’ossigeno portato dal sangue in movimento. Quando il cuore si ferma, tutto questo finisce in pochi minuti. Qualche ora dopo i muscoli si bloccano nel rigor mortis, e dopo un giorno o due cominciano a decomporsi. A un cadavere non resta nulla con cui camminare, qualunque cosa abbia nel cervello.
+Zombie reali in natura
+Questi esistono davvero, e ognuno trasforma un animale vivo in uno strumento.
+Vittima
+Cosa le fa fare
+Il fungo <1>Ophiocordyceps unilateralis</1>
+Formiche carpentiere
+Lasciare il nido, salire su una pianta e serrare le mandibole su una foglia, dove il fungo cresce fuori dal corpo
+Vermi gordiacei
+Grilli e cavallette
+Saltare in acqua, dove il verme adulto esce
+Piccola fasciola del fegato
+Formiche
+Salire in cima a un filo d’erba e aspettare di essere mangiata da una pecora
+Vespa gioiello
+Scarafaggi
+Seguire la vespa nella sua tana e restarci mentre la larva lo mangia
+Toxoplasma gondii
+Topi e ratti
+Perdere la paura dell’odore di gatto, secondo diversi studi
+Il Cordyceps potrebbe infettare le persone?
+Non c’è alcun segno che possa succedere. Questi funghi si sono adattati per milioni di anni a insetti precisi, e la maggior parte dei funghi non cresce a 37 °C, la temperatura del corpo umano. Una specie affine, <1>Cordyceps militaris</1>, viene persino venduta come alimento. La versione che ha imparato a vivere nelle persone esiste solo nelle storie, come i nostri <2>infetti da Cordyceps</2>.
+La rabbia, la cosa più vicina a un virus zombie
+La rabbia viaggia lungo i nervi fino al cervello. Può causare confusione, aggressività e paura dell’acqua, e si trasmette con i morsi. Quando compaiono i sintomi è quasi sempre mortale. L’Organizzazione mondiale della sanità stima circa 59.000 morti l’anno, quasi tutte per morsi di cane. La differenza rispetto ai film è che la rabbia si può fermare: lava la ferita, vai da un medico e fatti vaccinare prima che comincino i sintomi.
+Gli zombi di Haiti
+Nel vudù haitiano uno zombi è una persona a cui uno stregone ha rubato la volontà. La credenza è nata dalla schiavitù, e ciò che teme è una schiavitù senza fine. Negli anni Ottanta l’etnobotanico Wade Davis ipotizzò che una polvere con veleno di pesce palla potesse spiegare i racconti. Altri scienziati trovarono poco o nessun veleno nei campioni, e la teoria non fu mai confermata.
+Perché le autorità sanitarie parlano di zombie
+Nel 2011 i Centri statunitensi per la prevenzione e il controllo delle malattie (CDC) pubblicarono una guida intitolata «Preparedness 101: Zombie Apocalypse». Era uno scherzo con uno scopo. Acqua, cibo, medicine, documenti e un punto d’incontro per la famiglia servono in un uragano tanto quanto in un’invasione di morti viventi.
+Potrebbe esserci un’apocalisse zombie?
+Con cadaveri ambulanti, no. Una nuova malattia pericolosa potrebbe diffondersi in fretta, ma somiglierebbe a un’epidemia, non a un film.
+Qualcuno è mai stato trasformato in zombie?
+Non esistono casi provati. La storia più nota è quella di Clairvius Narcisse, ad Haiti, ricomparso nel 1980 dicendo di essere stato sepolto vivo nel 1962. Non è mai stata confermata.
+Quale malattia somiglia di più a un virus zombie?
+La rabbia. Colpisce il cervello, può causare aggressività e si trasmette con i morsi. Un vaccino fatto in tempo la previene.
+Leggi anche
+<1>Tipi di zombie</1>: otto tipi e come distinguerli.
+Fonti: M. A. Fredericksen e altri, sulle reti del fungo nei muscoli delle formiche, <1>PNAS</1>, 2017. V. A. Robert e A. Casadevall, sul calore corporeo come barriera contro i funghi, <2>The Journal of Infectious Diseases</2>, 2009. M. Berdoy e altri, sui ratti e <3>Toxoplasma</3>, <4>Proceedings of the Royal Society B</4>, 2000. Organizzazione mondiale della sanità, <5>scheda informativa sulla rabbia</5>. CDC, «Preparedness 101: Zombie Apocalypse», 2011.
+Questo non è un parere medico. Se un animale ti morde, vai subito da un medico.
+## guides/types-of-zombies.html
+Tipi di zombie: 8 tipi e come distinguerli | ZombieNotes
+Otto tipi di zombie tra folklore, cinema e giochi: vudù, non morti, infetti, da fungo, parassita, radiazioni, magia e mutanti. Cause, velocità e punti deboli a confronto.
+Tipi di zombie: 8 tipi e come distinguerli
+Zombie vudù, non morti, infetti, da fungo, da parassita, da radiazioni, magici e mutanti a confronto.
+Tipi di zombie
+Quasi ogni zombie di film, giochi e libri appartiene a uno di questi otto tipi: lo zombi del vudù, il non morto, l’infetto, lo zombie da fungo, l’ospite di un parassita, lo zombie da radiazioni, il morto risvegliato dalla magia e il mutante, che può nascere da uno qualsiasi di loro. A distinguerli non è l’aspetto. È che cosa muove il corpo, se la persona è ancora viva e che cosa bisogna distruggere per fermarlo.
+Tipo
+Cosa lo causa
+Come fermarlo
+Noto da
+Zombi del vudù
+Uno stregone
+Preso dalla tomba
+Lento
+Liberarlo dal suo padrone
+Folklore haitiano, <1>White Zombie</1> (1932)
+Spesso sconosciuta
+Distruggere il cervello
+<1>La notte dei morti viventi</1> (1968)
+Infetto
+Un virus
+Veloce
+Tutto ciò che uccide una persona
+<1>28 giorni dopo</1> (2002)
+Un fungo parassita
+Vivo all’inizio
+Veloce, poi lento
+Fuoco
+<1>The Last of Us</1> (2013)
+Ospite di un parassita
+Un verme o un altro parassita
+Dipende dall’ospite
+Uccidere il parassita
+<1>Resident Evil 4</1> (2005)
+Zombie da radiazioni
+Una dose letale
+La testa, o il tempo
+<1>Incubo sulla città contaminata</1> (1980)
+Risvegliato dalla magia
+Un incantesimo o una maledizione
+Qualsiasi
+Spezzare l’incantesimo, o fuoco
+I non morti de <1>Il Trono di Spade</1>
+Mutante
+Una qualsiasi di queste, col tempo
+Entrambi i casi
+Molto veloce o molto forte
+Il suo punto debole
+<1>Left 4 Dead</1> (2008)
+Gli zombi del vudù
+La parola viene da qui. Nel folklore haitiano uno zombi è una persona che uno stregone, un bokor, ha preso dalla tomba e costringe a lavorare. Non morde e non contagia. Non si ha paura dello zombi, ma di diventarlo: schiavi anche dopo la morte.
+I non morti
+Il classico cadavere che cammina. George A. Romero ha fissato le regole nel 1968: i morti si rialzano, sono lenti, mangiano i vivi, e li ferma solo la distruzione del cervello. Nel film la parola zombie non viene mai pronunciata. I nostri <1>morti voraci</1> partono da qui, e poi cominciano a mangiarsi tra loro.
+Gli infetti
+Non sono affatto morti. Un virus cancella tutto tranne la furia, e la persona corre, colpisce e morde. Si stancano, hanno fame e sanguinano come chiunque. I fan discutono ancora se chiamarli zombie. Se respira, è un infetto.
+Zombie da fungo
+Il tipo più giovane, e il più vicino alla natura. Un fungo cresce attraverso il corpo e lo muove come una marionetta, poi lo usa per spargere spore. L’idea viene da un fungo vero che fa questo alle formiche. Vedi gli <1>infetti da Cordyceps</1>.
+Ospiti di parassiti
+Qualcosa vive dentro la persona e la guida: un verme, una larva, una colonia. Il corpo resta caldo e a volte parla persino. Il punto debole è dove sta il parassita. Vedi gli <1>ospiti delle fogne</1>.
+Zombie da radiazioni
+Un prodotto della guerra fredda, quando l’atomo faceva più paura di un virus. Il corpo brucia da dentro, la mente se ne va per prima, e quello che resta corre verso la gente. Vedi i <1>camminatori radioattivi</1>.
+L’idea più antica dopo il folklore: un negromante, una maledizione o un re del gelo risveglia un esercito. Questi morti non mangiano e non infettano. Obbediscono. Trova chi dà gli ordini, e l’esercito cade.
+Mutanti
+Ai giochi servivano i boss, così gli zombie hanno imparato a cambiare: alcuni sputano, altri balzano, altri sono troppo grossi per essere fermati. In una buona storia la mutazione ha una ragione. Un <1>morfo</1>, per esempio, è forte solo quanto ciò che ha mangiato.
+Veloci o lenti?
+Di solito la velocità ti dice se il corpo è vivo. Un corpo morto è lento perché nulla nutre i suoi muscoli. Uno vivo, infetto o avvelenato, può scattare. Le eccezioni sono quelle famose, come i morti che corrono in <1>L’alba dei morti viventi</1> del 2004.
+Come capire quale zombie hai davanti
+<1>Respira?</1> Allora è un infetto, uno zombie da fungo, un ospite di parassita o un irradiato. Lo si può ferire come una persona.
+<1>A cosa reagisce?</1> Il suono indica un fungo o un parassita. La luce e la folla, le radiazioni. Qualsiasi cosa viva, un non morto.
+<1>Cosa si lascia dietro?</1> Spore, impronte bagnate, polvere radioattiva o niente. Così sai che cosa non toccare.
+Quanti tipi di zombie esistono?
+Non c’è una lista ufficiale. Divisi in base alla causa, quasi tutti rientrano in otto tipi: vudù, non morti, infetti, da fungo, da parassita, da radiazioni, magici e mutanti.
+Che differenza c’è tra uno zombie e un infetto?
+Uno zombie in senso classico è un cadavere che si muove. Un infetto è una persona viva che ha perso il controllo a causa di una malattia.
+Qual è stato il primo film di zombie?
+<1>White Zombie</1> (1932) è di solito considerato il primo lungometraggio sugli zombie. Lo zombie moderno che mangia carne nasce con <2>La notte dei morti viventi</2> (1968).
+<1>Gli zombie esistono?</1> Cosa dice la scienza su ognuna di queste idee.
+I titoli di film e giochi sono esempi di ogni tipo. La divisione in otto tipi è nostra.

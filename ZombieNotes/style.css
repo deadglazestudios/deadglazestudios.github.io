@@ -44,7 +44,17 @@ h1, h2, h3 { font-weight: 400; line-height: 1.15; margin: 0; text-wrap: balance;
 }
 .topbar a { display: inline-block; padding: 9px 0; color: var(--muted); text-decoration: none; }
 .topbar a:hover, .topbar a[aria-current] { color: var(--gold); }
-.topbar nav { display: flex; gap: 22px; }
+.topbar nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+
+/* Language menu. The block itself is written by _src/build-notes.mjs. */
+.langs { position: relative; z-index: 4; }
+.langs summary { padding: 9px 0; color: var(--muted); cursor: pointer; list-style: none; }
+.langs summary::-webkit-details-marker { display: none; }
+.langs summary::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 2px 3px 8px; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.langs summary:hover, .langs[open] summary { color: var(--gold); }
+.langs ul { position: absolute; right: 0; top: 100%; min-width: 190px; margin: 0; padding: 6px 0; border: 1px solid var(--rust); background: var(--bar); list-style: none; }
+.topbar .langs li a { display: block; padding: 7px 16px; }
+.topbar .langs li a:hover { background: var(--panel); }
 
 /* ---------- Home: the sign at dusk ---------- */
 .hero { position: relative; overflow: hidden; }
@@ -100,6 +110,25 @@ a.card:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; te
   font-size: 1.1rem; font-weight: 700; line-height: 1.3; white-space: nowrap;
 }
 
+.lead { max-width: 70ch; margin: 0 0 32px; }
+.guides, .compare, .faq { margin-top: 72px; }
+.guides h2, .compare h2, .library .faq h2 { margin: 0 0 18px; color: var(--gold); font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+.guides ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 clamp(18px, 2vw, 32px); margin: 0; padding: 0; list-style: none; }
+.guides li { padding: 16px 0 18px; border-top: 1px solid var(--rust); }
+.guides strong { font-weight: 400; font-size: 1.35rem; line-height: 1.3; }
+.guides span { display: block; margin-top: 4px; color: var(--muted); }
+.library .faq { max-width: 70ch; }
+.library .faq h3 { margin: 24px 0 4px; color: var(--gold); font-size: 1.3rem; }
+.library .faq p { margin: 0; }
+
+/* Tables scroll sideways inside their own box on narrow screens. */
+.table-wrap { overflow-x: auto; margin: 20px 0 0; border: 1px solid var(--line); scrollbar-width: thin; scrollbar-color: var(--rust) transparent; }
+.table-wrap table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 1rem; line-height: 1.45; }
+.table-wrap th, .table-wrap td { padding: 10px 14px; text-align: left; vertical-align: top; font-weight: 400; }
+.table-wrap thead th { background: var(--panel); color: var(--muted); }
+.table-wrap tbody th { color: var(--gold); }
+.table-wrap tbody tr { border-top: 1px solid var(--line); }
+
 .call { max-width: 620px; margin: 72px 0 0; }
 .call h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); color: var(--gold); }
 .call p { margin: 12px 0 0; }
@@ -124,6 +153,7 @@ a.card:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; te
 .infobox dl > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 9px 0; }
 .infobox dl > div + div { border-top: 1px solid var(--line); }
 .infobox dt { color: var(--gold); }
+.infobox dt, .infobox dd { hyphens: auto; overflow-wrap: break-word; }
 .infobox dd { margin: 0; }
 .threat { display: inline-flex; gap: 4px; margin-left: 8px; vertical-align: -1px; }
 .threat i { width: 7px; height: 15px; border: 1px solid var(--rust); }
@@ -135,6 +165,12 @@ a.card:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; te
 .prose h2 { margin: 48px 0 12px; color: var(--gold); font-size: 1.85rem; }
 .prose h3 { margin: 0 0 2px; color: var(--gold); font-size: 1.3rem; }
 .prose p { margin: 0 0 1em; text-wrap: pretty; }
+.prose .faq { margin-top: 0; }
+.prose .faq h3 { margin-top: 24px; margin-bottom: 4px; }
+.prose .table-wrap { margin-bottom: 1.6em; }
+.guide { max-width: none; }
+.guide > :not(.table-wrap) { max-width: 66ch; }
+.guide-pic { width: 100%; aspect-ratio: 16 / 10; margin: 28px 0; object-fit: cover; object-position: 50% 18%; border: 1px solid var(--rust); }
 .prose ul { margin: 0 0 1em; padding-left: 1.15em; }
 .prose li { margin-bottom: .5em; }
 .prose li::marker { color: var(--ember); }
@@ -163,6 +199,7 @@ a.card:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; te
   .lab.lab-low > img { object-position: 50% 34%; }
 }
 @media (max-width: 560px) {
+  .topbar nav { gap: 0 18px; }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .card-head { min-height: 0; }
   .card-pic img { aspect-ratio: 1; object-position: 50% 25%; }
@@ -179,6 +216,7 @@ a.card:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; te
 @media print {
   body { background: #fff; color: #000; }
   .topbar, .back, .site-foot { display: none; }
+  .table-wrap table { min-width: 0; }
   .page-head h1, .prose h2, .prose h3, .infobox dt { color: #000; }
   .infobox { background: none; }
 }

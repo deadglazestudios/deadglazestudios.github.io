@@ -1,0 +1,491 @@
+## index.html
+ZombieNotes: Zombie-Arten einfach erklärt | Deadglaze Studios
+Kostenlose Enzyklopädie der Zombie-Arten: Untote, Pilz-, Parasiten- und Strahlenzombies. Was sie auslöst, wie sie sich ausbreiten, Stadien, Schwachstellen und wie man überlebt.
+ZombieNotes: eine Enzyklopädie der Zombie-Arten
+Verschiedene Zombies. Verschiedene Autoren. Eine Bibliothek.
+Ein verfallenes ZombieNotes-Schild vor dem letzten Licht des Sonnenuntergangs
+Zur Bibliothek springen
+Bibliothek
+Ratgeber
+Über uns
+ZombieNotes, eine Enzyklopädie der Zombie-Arten
+Zombie auswählen
+Cordyceps-Infizierte
+Fressende Tote
+Kanalwirte
+Strahlenwanderer
+← Zurücktreten
+Zombie-Arten
+ZombieNotes ist eine kostenlose Enzyklopädie der Zombie-Arten. Jeder Eintrag erklärt eine davon: was sie auslöst, wie sie sich ausbreitet, wie sie sich verändert, wo sie schwach ist und wie man eine Begegnung überlebt.
+Vom Pilz befallener Mann in zerrissenem Laborkittel in einem verlassenen Labor
+Pilz · Deadglaze Studios
+Ein hagerer Morph hockt nachts im Schnee, mit Hundeschnauze, blutigen Fängen und langen Krallenarmen
+Untot · Deadglaze Studios
+Ein grauer Mann in einer Kanalschleuse hinter einem hochgezogenen Stahltor, aus seiner Schulter kriechen Würmer mit Haken
+Parasit · Deadglaze Studios
+Ein Mann im blutbefleckten Anzug mit schwarz verkrustetem Gesicht hält nachts auf einem nassen Flugfeld eine rote Notaxt, hinter ihm ein Transportflugzeug mit erleuchteter Tür
+Strahlung · Deadglaze Studios
+<1><2>Zombie-Arten</2></1><3>Acht Arten aus Folklore, Film und Spielen und wie man sie unterscheidet.</3>
+<1><2>Gibt es Zombies wirklich?</2></1><3>Was die Wissenschaft sagt, von Zombie-Ameisen bis Tollwut.</3>
+Zombies im Vergleich
+Zombie
+Ursache
+Lebendig oder tot
+Wie es sich ausbreitet
+Schwachstelle
+Gefahr
+Pilz
+Lebendig
+Bisse und Sporen
+Feuer, trockene Luft
+Unbekannt, liegt in der Luft
+Tot
+Jeder Tod, ein Biss beschleunigt es
+Der Kopf
+Parasitischer Wurm
+Larven in stehendem Wasser
+Der Wurm im Nacken
+Tödliche Strahlendosis
+Lebendig, aber sterbend
+Radioaktiver Staub beim Biss
+Der Kopf, die Zeit
+Fragen und Antworten
+Welcher Zombie ist der gefährlichste?
+In dieser Bibliothek sind es die <1>Fressenden Toten</1>. Fast jeder trägt die Infektion schon in sich, und eine Leiche, die genug frisst, wird zu einem Morph, der schneller ist als jeder Mensch.
+Sterben alle Zombies durch einen Kopfschuss?
+Nein. Er wirkt bei Untoten und bei Strahlenwanderern. Einen Pilz muss man verbrennen, einen Parasiten aus dem Nacken schneiden.
+Sind Zombies tot oder lebendig?
+Das hängt von der Art ab. Klassische Zombies sind Leichen. Infizierte, Pilz-, Parasiten- und Strahlenzombies sind lebende Menschen, die die Kontrolle über ihren Körper verloren haben.
+Schreib den nächsten Eintrag
+Such dir eine Zombie-Art aus, die hier noch fehlt, und beschreibe sie in deinen eigenen Worten. Der Eintrag trägt deinen Namen. <1>So wirst du Autor</1>
+ZombieNotes ist eine von Fans gemachte Enzyklopädie der Deadglaze Studios. Titel von Spielen, Filmen und Büchern gehören ihren Inhabern und zeigen hier nur, wo ähnliche Zombies vorkommen.
+## about.html
+Über uns, Autoren und Urheberrecht | ZombieNotes
+Was ZombieNotes ist, wer es macht, wie du deinen eigenen Zombie-Eintrag schreibst und wie Rechteinhaber uns erreichen.
+Über ZombieNotes
+Was diese Bibliothek ist, wer sie macht und wie du einen eigenen Eintrag schreibst.
+Zum Inhalt springen
+ZombieNotes ist eine kostenlose, von Fans gemachte Enzyklopädie der Zombies. Jeder Eintrag behandelt eine Art: woher sie kommt, wie sie sich ausbreitet, was sie tut und wie man eine Begegnung überleben könnte. Verschiedene Menschen schreiben verschiedene Einträge, also klingen sie auch verschieden.
+Wer dahintersteckt
+Die Bibliothek wird von <1>Deadglaze Studios</1> betrieben, einem unabhängigen Spielestudio. Jeder Eintrag nennt seinen Autor. ZombieNotes steht in keiner Verbindung zu den Machern der genannten Spiele, Bücher oder Filme und wird von ihnen nicht unterstützt.
+So wirst du Autor
+Such dir eine Zombie-Art, die in der Bibliothek fehlt, und schreib in deinen eigenen Worten darüber, auf Englisch oder in deiner Sprache. Einreichen kannst du auf zwei Wegen:
+<1>GitHub.</1> Kopiere die Vorlage, fülle sie aus und öffne einen Pull Request im <2>ZombieNotes-Ordner</2>. Die Schritte stehen in der README.
+<1>E-Mail.</1> Schick uns den Text und dein Bild, wir gestalten die Seite. Adresse: <2>folgt bald</2>.
+Du bist für deinen Eintrag verantwortlich, und er bleibt deiner. Andere dürfen Tippfehler korrigieren. Größere Änderungen brauchen deine Zustimmung und werden mit „Bearbeitet von“ gekennzeichnet.
+Was wir annehmen
+Nur eigene Texte. Nichts, was aus Spielen, Büchern, Wikis oder Fan-Wikis kopiert oder übersetzt ist.
+Deine eigenen Bilder oder Bilder unter freier Lizenz, mit Angabe von Künstler und Lizenz.
+Keine Screenshots, offiziellen Artworks, Logos oder Fan-Art anderer Leute.
+Wenn es einen ähnlichen Zombie in einem Spiel, Buch oder Film gibt, nenne den Titel unter „Kommt vor in“. Erzähl die Handlung nicht nach und übernimm keine Begriffe daraus.
+Für Rechteinhaber
+Wenn du glaubst, dass hier dein Werk ohne Erlaubnis verwendet wird, sag uns, auf welcher Seite, um welches Werk es geht und wie wir dich erreichen. Wir prüfen das und entfernen oder ändern das Material, wo es nötig ist.
+E-Mail: <1>folgt bald</1>. Du kannst auch <2>ein Issue auf GitHub öffnen</2>, das ist öffentlich.
+← Zurück zur Bibliothek
+## zombies/cordyceps-infected.html
+Cordyceps-Zombie: Infektion, Stadien und Schwächen | ZombieNotes
+Cordyceps-Infizierte sind lebende Menschen, die ein parasitischer Pilz steuert, nach dem Vorbild des echten Zombie-Ameisen-Pilzes. Infektion, drei Stadien und wie man überlebt.
+Cordyceps-Infizierte: der Pilzzombie
+Menschen, die ein parasitischer Pilz steuert. Infektion, drei Stadien, Schwächen und wie man überlebt.
+Gestalt im Gegenlicht, aus deren Kopf Pilzstiele wachsen, neben dem Titel Cordyceps Infected
+Zum Eintrag springen
+Der ZombieNotes-Kiosk bei Nacht. Durch die offene Tür sieht man einen nebligen Hafen mit Containern und Gestalten unter einer einzigen Lampe
+Nebel über dem Kai. Sie folgen dem Geräusch.
+Cordyceps-Infizierte, dieser Eintrag
+<1>Geschrieben von Deadglaze Studios</1> · <2/>
+Kurz und knapp
+Vom Pilz befallener Mann in zerrissenem Laborkittel in einem verlassenen Labor, aus seinem Kopf wachsen Pilzstiele
+Andere Namen
+Cordyceps Infected, Sporengänger, die Verwurzelten
+Autor
+Familie
+Pilz
+Herkunft
+Ein parasitischer Pilz, der von Insekten auf Menschen übergegangen ist
+Lebendig, aber ohne Kontrolle
+Tempo
+Anfangs schnell, mit jedem Stadium langsamer
+Intelligenz
+Nur Instinkt
+Schwächen
+Feuer, trockene Luft, dicht schließende Masken
+Kommt vor in
+Ähnliche Pilzzombies gibt es in <1>The Last of Us</1> und <2>The Girl with All the Gifts</2>
+Überblick
+Die Cordyceps-Infizierten sind nicht tot. Sie atmen, sie schwitzen, und ihr Herz schlägt noch monatelang. Verloren haben sie die Gewalt über den eigenen Körper. Ein Pilz ist durch die Muskeln gewachsen und entscheidet jetzt, wohin die Beine gehen.
+Er will nur eins: einen Ort erreichen, an dem seine Sporen den nächsten Menschen finden. Alles, was ein infizierter Körper tut, vom ersten Biss bis zum letzten Schritt, dient diesem Ziel.
+Den Pilz hinter dieser Idee gibt es wirklich. <1>Ophiocordyceps unilateralis</1> lebt in tropischen Wäldern und befällt Rossameisen. Eine kranke Ameise verlässt ihr Nest, klettert etwa 25 Zentimeter über den Boden, beißt sich in der Ader eines Blattes fest und stirbt dort. Ein paar Tage später wächst ein Stiel aus ihrem Rücken und lässt Sporen auf die Ameisen darunter fallen.
+Forscher, die in befallene Ameisen hineinsahen, fanden den Pilz um die Muskelfasern gewickelt, während das Gehirn verschont geblieben war. Vielleicht ist die Ameise weniger ein gesteuerter Geist als ein Passagier.
+Den Menschen befällt der echte Pilz nicht. Dieser Eintrag stellt sich einen Stamm vor, der es gelernt hat.
+Infektion
+Es gibt zwei Wege hinein. Ein Biss drückt die Pilzfäden direkt in die Wunde. Sporen brauchen länger: Sie setzen sich in der Lunge fest, wenn jemand ohne Maske neben einem alten Körper atmet.
+Der erste Tag fühlt sich an wie Grippe, mit Fieber, steifen Händen und einem Durst, gegen den Wasser nicht hilft. Am zweiten Tag fangen die Finger an, sich von selbst zu bewegen. Die meisten sind da noch sie selbst, und sie wissen, was es bedeutet.
+Stadien
+Gestalt, aus deren Kopf zwei dünne Stiele zu wachsen beginnen
+Träger
+Die ersten zwei Wochen
+Von hinten leicht mit einem Menschen zu verwechseln. Rennt, klettert und beißt. Das aktivste Stadium.
+Gestalt mit mehreren Stielen und Flecken von Baumpilz
+Streuner
+Wochen bis Monate
+Der Pilz verhärtet über Gesicht und Schultern. Langsam, halb blind und kaum umzuwerfen.
+Gestalt, bedeckt mit hohen Stielen und Reihen von Baumpilz
+Verwurzelter
+Das Ende
+Der Körper klettert an eine feuchte Stelle, krallt sich fest und hält still. Die Stiele öffnen sich, und die Luft füllt sich mit Sporen.
+Aussehen
+Die ersten Zeichen sind klein: graue Fäden unter den Fingernägeln, ein trüber Ring um die Iris, Haut, die nach nassem Laub riecht. Dann brechen dünne dunkle Stiele durch die Kopfhaut, jeder mit einer verdickten Spitze. Später wachsen Pilzkonsolen an einer Seite des Körpers, meist an der, die weniger Licht bekommt.
+Die Kleidung bleibt am Körper, bis sie verrottet. An einem Verwurzelten im alten Regenmantel geht man leicht vorbei, und genau das macht ihn gefährlich.
+Verhalten
+Träger folgen Geräuschen und sammeln sich in losen Gruppen. Sie planen nicht und lauern nicht. Verlieren sie das Geräusch, bleiben sie stehen, bis das nächste kommt.
+Streuner hören auf zu jagen und suchen einen Platz zum Bleiben. Sie meiden direkte Sonne und folgen dem Wasser, deshalb sammeln sie sich in Kellern, Tunneln und überfluteten Erdgeschossen.
+Verwurzelte tun überhaupt nichts. Ein Raum mit einem von ihnen kann noch lange tödlich sein, nachdem der Körper ausgetrocknet ist.
+<1>Feuer</1> zerstört den Pilz und seine Sporen. Verbrenne einen Verwurzelten von außerhalb des Raums, nie von innen.
+<1>Trockene Luft</1> bremst jedes Stadium. In Wüsten und bei starkem Frost werden Streuner spröde und leben selten lange genug, um Wurzeln zu schlagen.
+<1>Dicht schließende Masken</1> halten die Sporen vollständig auf. Ein Schal oder eine Staubmaske nicht.
+So überlebst du
+Bleib oben und im Trockenen. Ein Dachboden ist besser als ein Keller.
+Sieh dir die Decke und den oberen Teil der Wände an, bevor du einen Raum betrittst. Dort sind die Verwurzelten.
+Wenn Staub im Licht schwebt und nicht fällt, geh. Es ist vielleicht kein Staub.
+Setz die Maske auf, bevor du die Tür öffnest.
+Sei leise in der Nähe von Trägern. Wirf etwas von dir weg und geh in die andere Richtung.
+Lass dir nach einem Biss die Hände zeigen. Achte auf die Finger.
+Kann Cordyceps Menschen infizieren?
+Nein. Der echte Pilz ist an Insekten angepasst, und die meisten Pilze können bei der Körpertemperatur des Menschen nicht wachsen. Die Infizierten in diesem Eintrag sind Fiktion auf Grundlage einer echten Idee.
+Sind Cordyceps-Zombies tot oder lebendig?
+Lebendig. Herz und Lunge arbeiten die ganze Zeit. Der Pilz bewegt die Muskeln eines lebenden Menschen, nicht die einer Leiche.
+Wie hält man einen Cordyceps-Zombie auf?
+Mit Feuer, weil es den Pilz und seine Sporen zugleich zerstört. Trockene Luft bremst die Infektion, und eine dichte Maske hält die Sporen aus der Lunge.
+Ist das dasselbe wie <1>The Last of Us</1>?
+Nein. Das Spiel hat die Idee berühmt gemacht, aber Stadien, Namen und Regeln hier sind unsere eigenen. Beide gehen vom selben echten Pilz aus, der Ameisen befällt.
+Verwandte Zombies
+<1>Fressende Tote</1> sind echte Leichen, die wachsen, indem sie ihresgleichen fressen. Damit kann ein Pilz nichts anfangen. Auch <2>Kanalwirte</2> leben noch, gesteuert von einem Wurm, der an der Schädelbasis eingesteckt ist, und sie jagen in überfluteten Kanälen nach Gehör. <3>Strahlenwanderer</3> leben ebenfalls, aber nichts steuert sie: Eine tödliche Dosis verbrennt erst das Blut und dann den Verstand.
+Weiterlesen: <1>Zombie-Arten</1> und <2>Gibt es Zombies wirklich?</2>
+Mehr über den echten Pilz: S. B. Andersen u. a., „The Life of a Dead Ant“, <1>The American Naturalist</1>, 2009. M. A. Fredericksen u. a., über Pilznetze in Ameisenmuskeln, <2>PNAS</2>, 2017.
+Text und Bilder: Deadglaze Studios.
+## zombies/feeding-dead.html
+Fressende Tote: Zombies, die sich weiterentwickeln | ZombieNotes
+Fressende Tote sind wandelnde Leichen, die wachsen, indem sie ihresgleichen fressen: erst Veteranen, dann springende Morphs. Infektion, Stadien, Regeln und wie man überlebt.
+Fressende Tote: der untote Zombie
+Tote, die wachsen, indem sie ihresgleichen fressen. Drei Stadien, Fressregeln, der Morph und wie man überlebt.
+Ein hagerer Morph hockt nachts im Schnee, lange Krallenarme hängen bis zum Boden, dahinter ein einziges erleuchtetes Fenster, neben dem Titel Feeding Dead
+Der ZombieNotes-Kiosk bei Nacht. Durch die offene Tür sieht man einen verschneiten Hof zwischen dunklen neunstöckigen Blöcken, ein Fenster ist erleuchtet
+Ein erleuchtetes Fenster. Auf dem Vordach ist etwas.
+Fressende Tote, dieser Eintrag
+Ein hagerer Morph hockt nachts im Schnee: Hundeschnauze mit langen blutigen Fängen, seitlich abstehende Ohren, bis zum Boden hängende Arme mit riesigen Krallen, zerrissenes Streifenhemd und Shorts, eine Uhr am Handgelenk, nach hinten gebogene Beine auf Krallenpfoten
+Feeding Dead, die hungrigen Toten; in späteren Stadien Veteranen und Morphs
+Untot
+Unbekannt. Am ersten Tag lag es schon in der Luft
+Fast jeder trägt es schon in sich. Der Tod oder ein Biss löst es aus
+Anfangs langsam. Ein Morph ist schneller als jeder Mensch
+Anfangs keine. Veteranen lernen, Morphs jagen
+Der Kopf, sonst nichts
+Ähnliche Zombies gibt es in Andrey Kruz’ Romanreihe <1>Epokha Myortvykh</1> (<2>The Age of the Dead</2>)
+Am Anfang sind Fressende Tote gewöhnliche wandelnde Leichen. Sie sind langsam, sie denken nicht, und mit einem allein wird man leicht fertig. Gefährlich sind ihre Zahl und die Tatsache, dass fast jeder, der noch lebt, dasselbe schon in sich trägt.
+Der Unterschied zeigt sich später. Manche Toten fangen an, ihresgleichen zu fressen, und jede Mahlzeit verändert sie. Eine Leiche, die genug gefressen hat, wird zum Veteranen: stärker, schneller und vorsichtig. Ein Veteran, der weiterfrisst, wird zum Morph, und der ist keine langsame Leiche mehr, sondern ein Raubtier, das sich in Sprüngen bewegt.
+Niemand hat es kommen sehen. Am ersten Tag lag es einfach in der Luft, und jeder, der in der Nähe des Ausbruchs atmete, nahm es auf, ohne es zu merken. Es schläft im Körper und tut nichts, solange der Mensch lebt.
+Es erwacht mit dem Tod. Wer es in sich trägt und mit unversehrtem Kopf stirbt, steht wieder auf, egal woran er gestorben ist: Biss, Herzinfarkt, Sturz vom Balkon. Ein Biss beschleunigt die Sache nur. Das Fieber kommt nach Stunden, der Mensch stirbt und erhebt sich kurz darauf.
+Jeder Tod ist also eine neue Leiche auf den Beinen, es sei denn, jemand zerstört vorher den Kopf. Überlebende nennen das den Kontrollschuss und geben ihn jedem Körper, auch den eigenen Leuten.
+Ein grauer Toter im Wintermantel steht mit hängenden Armen da
+Ab dem Tag, an dem er sich erhebt
+Langsam, ungeschickt und blind für alles außer Menschen. Gefährlich ist sein Biss, nicht seine Kraft.
+Ein Toter beugt sich vor und streckt einen Arm aus
+Veteran
+Nachdem er seinesgleichen gefressen hat
+Jede Mahlzeit macht ihn stärker und schneller. Er hört auf umherzuirren, fängt an zu warten und lernt, einen Kopf zu zerschlagen, bevor er frisst.
+Ein Morph im Profil, vorgebeugt auf Beinen, die sich wie bei einem Hund nach hinten biegen, flacher Kopf mit langer Schnauze, ein Buckel im Nacken
+Morph
+Nach genug Mahlzeiten
+Verändert sich in wenigen Tagen. In den Beinen wächst ein drittes Gelenk, und er bewegt sich auf allen vieren in weiten Sprüngen. Nur ein Kopfschuss hält ihn auf.
+Wovon sie wachsen
+Nicht jede Mahlzeit zählt. Die Toten wachsen nur durch die eigene Art, und nur durch einen Körper, der nie aufgestanden ist: jemand, der lebend getötet wurde, oder ein frischer Toter mit zerstörtem Kopf, der nicht mehr aufstehen konnte. Eine Leiche, die schon gelaufen ist und später erledigt wurde, ist nur Fleisch. Sie zu fressen ändert nichts.
+Bei Tieren ist es genauso. Ein totes Schwein, das Menschen frisst, bleibt ein gewöhnliches totes Schwein. Ein toter Hund, der Hunde frisst, nicht.
+Am Anfang wird der Kopf durch Zufall zerstört: ein Auto, ein Sturz, die Kugel eines Überlebenden. Ein Veteran braucht keinen Zufall mehr. Er geht gezielt auf den Kopf, und von da an ist er wirklich gefährlich.
+Das Problem mit dem Kontrollschuss
+Der Kontrollschuss verhindert, dass ein Körper aufsteht. Er macht ihn aber auch zu genau dem Futter, das ein Veteran sucht. Eine Straße nach einem Kampf, in der jeder Körper sauber durch den Kopf geschossen ist, ist ein gedeckter Tisch.
+Deshalb verbrennen vorsichtige Überlebende ihre Toten oder schaffen sie fort, und deshalb ist eine Leiche, die am Morgen fehlt, eine schlimmere Nachricht als eine, die herumläuft.
+Der Morph
+Ein Morph sieht immer noch aus wie der Mensch, der er einmal war, und das ist das Schlimmste an ihm. Das Gesicht ist fast menschlich, bis sich der Mund öffnet, und dann öffnet er sich immer weiter, fast bis zu den Ohren. Er läuft auf den Knöcheln, die Schultern hochgezogen, wie ein Pavian. Seine Beine knicken an drei Stellen ein, wie bei einer Katze oder einem Frosch, und jeder Sprung geht über mehrere Meter. Er sitzt auf Vordächern, Garagendächern und Schaukelgestellen und schaut zu, bevor er sich bewegt.
+Er trägt noch, was der Mensch trug: Fetzen eines Hemds, einen Gürtel, manchmal eine Armbanduhr oder eine Halskette. Eine Uhr, die am Handgelenk von etwas weitertickt, das auf den Knöcheln rennt, vergisst niemand.
+Kugeln in den Körper bremsen ihn, halten ihn aber nicht auf. Das tut nur der Kopf.
+Der Morph und sein Ort
+Einen Morph formt der Ort, an dem er zum ersten Mal zuverlässig Futter findet, und das geschieht nur einmal. Ein Morph, der zwischen Häusern groß geworden ist, ist für Höfe und Dächer gebaut: kräftige Beine, weiter Sprung, gute Augen im Dunkeln.
+Zieht er später weiter und frisst woanders, zum Beispiel in der Kanalisation, verändert er sich wieder, aber langsam. Die Haut wird bleich, die Ohren wachsen, und er lernt, ins Dunkel zu schreien und auf das Echo zu hören, wie eine Fledermaus. Seine erste Gestalt verliert er aber nie ganz, und wer weiß, worauf er achten muss, erkennt noch, woher er kam.
+Tiere und die Katzen
+Auch Tiere tragen die Infektion. Hunde, Ratten und Schweine stehen nach dem Tod auf, und wer davon die eigene Art frisst, wächst genau wie die Menschen. Ein Hund, der zum Morph geworden ist, ist so schnell, dass die meisten Überlebenden ihn nur einmal hören.
+Katzen stehen nie auf. Niemand hat je eine tote Katze laufen sehen, und niemand weiß, warum.
+<1>Der Kopf</1> ist in jedem Stadium der einzige Weg, sie aufzuhalten. Alles andere bremst sie nur.
+<1>Hunger</1> ist ihre Stärke und zugleich ihre Schwäche. Ein Veteran, der nichts zu fressen hat, bleibt ein Veteran. Schaff die Körper weg, und die Toten wachsen nicht mehr.
+<1>Morphs halten zwischen den Sprüngen an.</1> Die Pause ist kurz, aber nur dann kannst du zielen.
+Zerstöre bei jedem Körper den Kopf. Dann verbrenne ihn oder schaff ihn weg.
+Lass deine eigenen Toten nie dort, wo die Toten an sie herankommen.
+Zähle abends die Leichen und zähle sie am Morgen noch einmal.
+Schau nach oben, bevor du einen Hof überquerst. Morphs warten auf Vordächern, Garagen und Balkonen.
+Nachts sieht man ein einziges erleuchtetes Fenster aus jeder Ecke des Hofs. Halte das Licht schwach und lass jemanden daneben Wache halten.
+Wenn ein Morph springt, schieß nicht auf den Sprung. Warte auf die Landung.
+Fressen sich diese Zombies gegenseitig?
+Sie fressen Körper der eigenen Art, aber stärker macht sie nur ein Körper, der nie aufgestanden ist. Eine Leiche, die schon gelaufen ist, ist nur Fleisch.
+Was ist ein Morph?
+Das letzte Stadium der Fressenden Toten. Nach genug Mahlzeiten verändert sich ein Veteran innerhalb von Tagen: In den Beinen wächst ein drittes Gelenk, er läuft auf allen vieren und greift in weiten Sprüngen an.
+Wird jeder nach dem Tod zum Zombie?
+Fast jeder, der in der Nähe des Ausbruchs war. Die Infektion steckt vom ersten Tag an in ihnen, also steht jeder wieder auf, der mit unversehrtem Kopf stirbt, gebissen oder nicht.
+Wie tötet man einen Fressenden Toten endgültig?
+Zerstöre den Kopf, dann verbrenne den Körper oder schaff ihn weg. Eine Leiche, die auf der Straße liegen bleibt, wird Futter für einen Veteranen.
+<1>Cordyceps-Infizierte</1> leben und werden von einem Pilz gesteuert, der Kontrollschuss bedeutet ihnen also nichts. <2>Kanalwirte</2> leben ebenfalls, gesteuert von einem Wurm an der Schädelbasis, und eine Kugel irgendwo außer in den Nacken richtet auch bei ihnen wenig aus. <3>Strahlenwanderer</3> leben auch, aber nichts steuert sie: Eine tödliche Dosis verbrennt erst das Blut und dann den Verstand.
+Dieser Eintrag ist unsere eigene Version von Zombies, die wachsen, indem sie ihresgleichen fressen. Er ist weder Nacherzählung noch Übersetzung der Bücher von Andrey Kruz.
+## zombies/drain-hosts.html
+Kanalwirte: Parasiten-Zombies aus der Kanalisation | ZombieNotes
+Kanalwirte sind Menschen, die ein Wurm an der Schädelbasis steuert. Sie leben in überfluteten Kanälen und jagen nach Gehör. Infektion, Formen, Verhalten und wie man überlebt.
+Kanalwirte: der Parasiten-Zombie
+Ein Wurm steckt sich an der Schädelbasis ein und lenkt den Körper durch die Kanalisation. Drei Formen, wie er jagt und wie man überlebt.
+Eine gebückte graue Gestalt in einem überfluteten Backsteinkanal, aus dem Nacken wölbt sich ein bleicher Wurm, neben dem Titel Drain Hosts
+Der ZombieNotes-Kiosk in einem überfluteten Backsteinkanal. Durch die offene Tür sieht man schwarzes Wasser, eine Arbeitslampe an der hinteren Wand und eine watende graue Gestalt
+Da draußen watet etwas. Keinen Laut.
+Kanalwirte, dieser Eintrag
+Ein grauer Mann in zerrissener Arbeitskleidung steht knietief im Wasser einer Kanalschleuse, gesehen durch ein hochgezogenes Stahltor, aus seiner Schulter kriecht ein Büschel Würmer mit Haken
+Drain Hosts, Eingesteckte, Water; der Wurm selbst heißt Stecker
+Parasit
+Ein Wurm, der sich in stehendem Kanalwasser vermehrt
+Larven im Wasser gelangen durch Mund, Nase oder eine offene Wunde hinein
+Lebendig, hat aber nichts mehr zu sagen
+Im Wasser langsam. In kurzen Vorstößen schnell
+Vom Menschen keine mehr. Der Wurm lauscht
+Der Stecker an der Schädelbasis. Trockener, offener Boden
+Parasiten, die einen Wirt übernehmen, kommen in vielen Geschichten vor, zum Beispiel in <1>Resident Evil 4</1>
+Ein Kanalwirt ist ein Mensch mit einem Wurm im Nacken. Der Wurm sitzt an der Schädelbasis und schiebt sich ins Rückenmark wie ein Stecker in die Dose. Von da an gehört der Körper ihm. Der Mensch lebt noch, atmet noch, ist noch warm. Nur ist nicht mehr er es, der geht.
+Der Wurm braucht Wasser, Dunkelheit und Ruhe, also bringt er seinen Wirt dorthin, wo es alles drei gibt: in überflutete Kanäle, Sammler und Tunnel unter der Stadt. Dort sieht die Gestalt auf den ersten Blick noch menschlich aus, aber die Art, wie sie sich bewegt, verrät sie jede Woche mehr.
+Der Wurm vermehrt sich in stehendem Wasser. Seine Larven sind zu klein, um sie zu sehen, und jeder kann sie aufnehmen, der dieses Wasser schluckt, seinen Sprühnebel einatmet oder mit einer offenen Wunde hindurchwatet. Die meisten merken nichts. Ein paar Tage Kopfschmerzen, ein steifer Nacken, ein Fieber, das scheinbar vergeht.
+Dann erreicht die Larve den Nacken und wächst. Nach einer Woche ist sie so lang wie ein Finger, nach einem Monat wie ein Unterarm. Dann sind die ersten Zeichen für alle offensichtlich, nur nicht für den Wirt: langes Schweigen, ein Kopf, der sich zu Geräuschen neigt, die sonst niemand hört, und ein Zug zum Wasser, für den der Mensch immer eine Erklärung hat.
+Ein Biss überträgt es nicht. Wasser schon. Das ist der einzige Trost bei Kanalwirten und der Grund, warum Überlebende alles abkochen.
+Der Stecker
+Unter der Haut läuft ein Grat vom Hinterkopf die Wirbelsäule hinunter. Das ist der Körper des Wurms, und bei gutem Licht sieht man eine langsame Welle darüberlaufen. Oben, wo er in den Schädel eintritt, wölbt sich die Haut zu einer weichen Beule.
+Erschrickt der Wirt, kommt der Wurm heraus, um nachzusehen. Der Körper reißt sich hoch, die Arme heben sich, der Kiefer klappt herunter, und etwas Bleiches, Nasses wölbt sich aus dem Nacken und dreht sich zum Geräusch. Dann gleitet es zurück, und der Körper sackt wieder zusammen.
+Formen
+Der Wurm formt seinen Wirt für den Ort um, an dem er jagt. Drei Gestalten sind so häufig, dass sie Namen haben.
+Eine niedrige, gebückte graue Gestalt mit sehr langen Unterarmen watet durch schwarzes Wasser
+Sickerer
+Überflutete Gänge und flaches Wasser
+Niedrig und gebückt, mit grauer nasser Haut und so langen Unterarmen, dass die Hände durchs Wasser schleifen. Man hört ihn, bevor man ihn sieht: ungleichmäßiges Platschen, dann nichts. Bei jedem scharfen Geräusch erstarrt er und wartet. Ihm begegnen die meisten zuerst.
+Eine große, dünne graue Gestalt mit hochgezogenen Schultern, zwischen denen der Kopf versinkt
+Gewölbegänger
+Hohe Hallen, Gewölbe und Wartungsstege
+Lang und dünn, die Schultern hochgezogen, der Kopf dazwischen versenkt. Er bleibt oben unter den Gewölben und auf den Metallstegen, bewegt sich in kurzen Rucken und beobachtet dann völlig reglos. Meist warnt zuerst sein Schatten auf dem Mauerwerk.
+Eine große, schwere graue Gestalt mit schiefem Buckel steht im Wasser
+Klumpen
+Weite Technikräume
+Groß und schwer, mit schiefem Rücken und dicken Falten aus Stoff und Haut. Er bewegt sich langsam, schiebt Gerümpel beiseite und treibt eine Welle vor sich her. Der Steg brummt und das Wasser zittert, lange bevor er zu sehen ist.
+Wie sie jagen
+Der Wurm jagt nach Gehör. Licht sagt ihm wenig, Geruch noch weniger. Ein Wirt steht minutenlang still im Wasser, dreht den Kopf in kleinen scharfen Rucken und stürzt los, sobald er etwas in der Nähe hört: einen Schritt, ein Husten, einen Tropfen, der neben ihm landet.
+Tunnel helfen ihm dabei und stören ihn zugleich. Das Echo trägt jedes Geräusch weit, lässt es aber auch von überall kommen. Ein Wirt, der dich einmal hört, läuft vielleicht noch in die falsche Richtung. Einer, der dich zweimal hört, nicht mehr.
+Das Wasser hilft ihm beim Verstecken. Unterhalb der Knie ist er unsichtbar, und im schwarzen Wasser eines Sammlers kann er wenige Meter entfernt stehen und aussehen wie ein Haufen Lumpen an der Wand.
+<1>Der Stecker.</1> Durchtrenne oder zerquetsche den Wurm dort, wo er in den Schädel eintritt, und der Körper fällt sofort. Der Mensch wacht nicht auf.
+<1>Trockener Boden.</1> Fern vom Wasser wird der Wurm innerhalb eines Tages schwach. Wirte verlassen die Tunnel fast nie, und die es tun, sind langsam.
+<1>Lärm an anderer Stelle.</1> Ein geworfener Stein, ein tropfender Hahn oder ein Radio in einem Seitentunnel zieht jeden Wirt an.
+Koch alles Wasser ab. Wate nicht mit offenen Wunden, und halte beim Waten den Mund geschlossen.
+Beweg dich, wenn das Wasser laut ist, zum Beispiel an einem Auslaufrohr, und bleib stehen, wenn es still ist.
+Wenn du Platschen hörst und es aufhört, bleib auch stehen. Er lauscht.
+Schau in hohen Hallen nach oben. Gewölbegänger sitzen unter den Bögen und auf den Stegen.
+Untersucht euch gegenseitig den Nacken. Eine Beule an der Schädelbasis heißt: Eurem Freund bleiben Tage, keine Wochen.
+Folge einem Wirt nie, um zu sehen, wohin er geht. Er geht tiefer hinein, dorthin, wo die anderen sind.
+Überträgt der Biss eines Kanalwirts den Parasiten?
+Nein. Die Larven leben in stehendem Wasser und gelangen durch Mund, Nase oder eine offene Wunde hinein. Darum kochen Überlebende ihr Wasser ab.
+Kann man einen Wirt retten?
+Nein. Wird der Wurm herausgeschnitten oder zerquetscht, fällt der Körper sofort, und der Mensch wacht nicht auf.
+Gibt es solche Parasiten wirklich?
+Beim Menschen nicht. In der Natur treiben Saitenwürmer Grillen ins Wasser, und ein winziger Leberegel lässt Ameisen auf Grashalme klettern. Mehr dazu: <1>Gibt es Zombies wirklich?</1>
+<1>Cordyceps-Infizierte</1> leben auch und werden von innen gesteuert, aber der Pilz übernimmt den ganzen Körper, während der Wurm an einer Stelle sitzt und herausgeschnitten werden kann. <2>Fressende Tote</2> sind echte Leichen, und ein Morph, der in die Kanalisation zieht, verändert sich auf seine eigene Weise. <3>Strahlenwanderer</3> leben ebenfalls, aber nichts steuert sie: Eine tödliche Dosis verbrennt erst das Blut und dann den Verstand.
+Dieser Eintrag ist unsere eigene Version von Zombies, die ein Parasit steuert. Namen, Formen und Details wurden für ZombieNotes erfunden.
+## zombies/radiation-walkers.html
+Strahlenzombies: die Art aus Großangriff der Zombies | ZombieNotes
+Strahlenwanderer sterben an einer tödlichen Dosis, verlieren die Kontrolle und jagen nach Blut. Eine Hommage an Großangriff der Zombies (1980). Stadien und wie man überlebt.
+Strahlenwanderer: der Strahlenzombie
+Eine tödliche Dosis verbrennt erst das Blut, dann den Verstand. Stadien, wie es weitergegeben wird und wie man überlebt.
+Ein Passagier im blutbefleckten Anzug mit schwarz verkrustetem Gesicht und Notaxt nachts auf einem Flugfeld, neben dem Titel Radiation Walkers
+Sie sind selbst aus dem Flugzeug gestiegen. Nach ihnen stieg niemand mehr aus.
+Strahlenwanderer, dieser Eintrag
+Ein kahler Mann in blutbeflecktem Anzug mit Krawatte, Gesicht und Hände voller rissiger schwarzer Kruste, geht nachts mit einer roten Notaxt über ein nasses Flugfeld. Hinter ihm steigen weitere Passagiere aus einem erleuchteten Transportflugzeug; ein alter Fernseher im Hangar zeigt eine Tanzsendung
+Radiation Walkers, die Verbrannten, heiße Wanderer
+Strahlung
+Eine tödliche Strahlendosis nach einem Reaktorunfall, mit radioaktivem Staub im Körper
+Nicht wie ein Virus. Ein Biss drückt verseuchtes Blut und Staub in die Wunde
+Lebendig und sterbend
+In den ersten Tagen schnell. Jede Woche langsamer
+Mehr, als dir lieb ist. Rennt, öffnet Türen und greift nach allem, was eine Klinge hat
+Der Kopf stoppt einen sofort. Den Rest erledigt die Zeit: Keiner lebt länger als ein paar Wochen
+Dieser Eintrag ist eine Hommage an Umberto Lenzis <1>Nightmare City</1> (1980), in Deutschland bekannt als <2>Großangriff der Zombies</2>. Auch in <3>Die Nacht der lebenden Toten</3> (1968) gilt Strahlung als Ursache
+Ein Strahlenwanderer ist ein Mensch, der eine Strahlendosis abbekommen hat, die niemand überlebt, und nicht still gestorben ist. Die Dosis zerstört die Fähigkeit des Körpers, neues Blut zu bilden. Staub vom Unfall sitzt in den Knochen und brennt von innen weiter. Irgendwann in den letzten Wochen gibt das Gehirn den Menschen auf und behält nur den Hunger.
+Von allen Zombies dieser Bibliothek braucht dieser am wenigsten Erfindung. Fast jeder Schritt unten verläuft wie bei der echten Strahlenkrankheit. Eines haben wir geändert: was der sterbende Körper mit der Zeit anfängt, die ihm bleibt.
+Wie die Krankheit funktioniert
+Strahlung trifft zuerst die Zellen, die sich am schnellsten teilen. Als Erstes geht das Knochenmark, die Fabrik, die das gesamte Blut herstellt. Nach einer hohen Dosis steht die Fabrik still. Das vorhandene Blut reicht noch eine Weile, dann geht es aus: keine neuen weißen Blutkörperchen gegen Infektionen, keine Blutplättchen gegen Blutungen, immer weniger rote Blutkörperchen für den Sauerstoff.
+Ein Wanderer hat mehr als das abbekommen. Der Unfall hat überall feinen radioaktiven Staub hinterlassen, und was eingeatmet oder verschluckt wurde, hat sich in den Knochen abgesetzt. Es bestrahlt den Körper Tag und Nacht weiter, sodass sich nichts erholen kann, nicht einmal zufällig.
+Bei den höchsten Dosen trifft es auch das Nervensystem. Das Gehirn schwillt an, und zuerst versagen die Teile, die Wut und Impulse zügeln. Übrig bleibt ein hungernder, blutender Körper, der spürt, dass ihm etwas fehlt, und sich auf das Nächste stürzt, das es zu haben scheint: warmes Blut.
+Blut zu trinken hilft nicht. Der Körper kann es nicht nutzen, und es heilt nichts. Der Hunger ist nur ein weiteres Symptom.
+Die Strahlenkrankheit hat einen bekannten Verlauf. Ein Wanderer geht durch dieselben drei Schritte, nur mit schlimmerem Ende.
+Erste Stunden
+Von Minuten bis zwei Tage nach der Dosis
+Übelkeit und Erbrechen, Kopfschmerzen, Fieber. Freie Haut rötet sich wie bei Sonnenbrand. Je früher es beginnt, desto höher war die Dosis. Wer in der ersten Stunde erbricht, ist nicht mehr zu retten.
+Die stillen Tage
+Von ein paar Tagen bis zu einer Woche
+Die Kranken scheinen sich zu erholen. Sie essen, reden und wollen nach Hause. Für alle um sie herum ist das die gefährlichste Zeit, denn niemand will jemanden einsperren, der gesund aussieht. Die Haare fallen büschelweise aus.
+Wanderer
+Die letzten Wochen
+Das Blut geht aus. Das Zahnfleisch blutet, die Haut wirft Blasen und löst sich in Lappen, blaue Flecken kommen aus dem Nichts. Der Mensch wird still, dann reagiert er nicht mehr auf seinen Namen. Dann steht er auf und geht auf Menschen zu.
+Wie man einen erkennt
+Schau ins Gesicht, dann auf die Manschetten. Der Staub hat nur die Haut verbrannt, die frei lag, darum sind Gesicht und Hände von einer dicken schwarzen Kruste bedeckt, die an Kragen und Ärmeln in einer sauberen Linie endet. Unter dem Hemd ist die Haut blass und fast heil. Von Weitem sieht es aus wie eine billige Maske, die jemand weiter unten zu bemalen vergessen hat. Es ist keine Maske.
+Alles andere an ihnen ist gewöhnlich, und das ist das Schlimmste. Ein Anzug, eine Krawatte, geputzte Schuhe. Sie sind angezogen für den Flug, in dem sie saßen.
+Und sie haben nicht vergessen, wozu Hände da sind. Ein Wanderer schlurft nicht mit ausgestreckten Armen. Er rennt, er schlägt zu, und er benutzt, was am nächsten lag, als er aufstand: ein Küchenmesser, ein Rohr, die Notaxt von der Flugzeugwand.
+Wie es weitergegeben wird
+Strahlenkrankheit ist nicht ansteckend. Es gibt keinen Keim, den man weitergeben könnte. Was ein Wanderer weitergibt, ist der Staub.
+Sein Blut, sein Speichel und seine Haut tragen dieselben radioaktiven Teilchen, die ihn umbringen. Ein Biss drückt sie tief in die Wunde, wo sie stecken bleiben und das Opfer von innen bestrahlen. Ein paar Bisse oder ein tiefer, und das Opfer ist auf demselben Weg, nur langsamer. Blut in den Augen oder im Mund kann dasselbe bewirken.
+Wanderer tragen den Staub auch an der Kleidung und lassen ihn überall zurück, wo sie waren. Ein Raum, in dem ein Wanderer geschlafen hat, ist nicht sicher, und sein Körper nach dem Tod auch nicht.
+Das Flugfeld
+Die ersten Wanderer, die die meisten sahen, kamen aus Evakuierungsflügen. Kranke aus der Gegend des Reaktors wurden nachts in weit entfernte Krankenhäuser geflogen, und an den Flugzeugen warteten Leute ohne Schutz, die nicht ahnten, was an Bord war. Das klassische erste Zeichen ist ein Militärtransporter ohne Kennzeichen, der dem Tower nicht antwortet. Er landet trotzdem, rollt aus und steht da. Die Soldaten bilden einen Ring darum. Dann geht die Tür auf.
+Auf Flugfeldern sammeln sie sich bis heute: weit, offen, nachts beleuchtet, mit Menschenmengen, die kommen und gehen. Ein Wanderer geht auf Licht und Lärm zu.
+<1>Der Kopf.</1> Das Gehirn ist das Letzte, was noch Befehle gibt. Alles andere in einem Wanderer versagt schon, und er rennt trotzdem.
+<1>Die Zeit.</1> Jeder Wanderer stirbt. Höchstens ein paar Wochen, oft weniger. Warte hinter einer verschlossenen Tür, und das Problem erledigt sich von selbst.
+<1>Nichts heilt.</1> Ohne Blutzellen blutet ein Schnitt immer weiter, und jeder Kratzer entzündet sich. Ein verwundeter Wanderer wird schnell schwach.
+<1>Das Dosimeter hört ihn.</1> Sie sind radioaktiv. Der Zähler fängt an zu klicken, bevor du im Dunkeln einen siehst.
+Trag ein Dosimeter bei dir und trau ihm mehr als deinen Augen.
+Deck jeden Schnitt ab. Trag Handschuhe, Schutzbrille und Maske in der Nähe der Kranken und ihrer Leichen.
+Behalte jeden im Auge, der in der Nähe des Unfalls war. Die stillen Tage täuschen alle. Trenne Leute ab, denen es ohne Grund besser geht.
+Iss, trink und rauch nie dort, wo Wanderer waren. Wasch dich, zieh dich um und lass die alte Kleidung zurück.
+Jodtabletten schützen nur die Schilddrüse. Davor retten sie dich nicht.
+Wirst du gebissen, wasch die Wunde sofort mit viel sauberem Wasser aus. Das macht den Biss nicht ungeschehen, aber jedes Staubkorn, das rauskommt, zählt.
+Wenn dir das alles bekannt vorkommt
+Dann hast du es wahrscheinlich spätnachts auf einer schlechten Kassette gesehen. 1980, lange bevor rennende Zombies normal wurden, ließ Umberto Lenzi in <1>Nightmare City</1> ein ganzes Flugzeug voll davon auf eine Stadt los. Sie rannten, sie trugen Waffen, und sie wollten Blut. Lenzi mochte das Wort Zombie für sie nicht. Für ihn waren es verseuchte Menschen, und genau so behandeln wir sie hier.
+Dieser Eintrag ist also ein Dankeschön. Wenn du den Film kennst, achte auf das Flugzeug, auf die Manschetten und auf jeden Fernseher, auf dem noch eine Tanzsendung läuft. Und wenn du eines Tages aufwachst und sicher bist, dass alles nur ein Albtraum war, sieh nach, ob gerade jemand um Landeerlaubnis bittet.
+Kann Strahlung Menschen in Zombies verwandeln?
+Nein. Strahlung schädigt Zellen, und eine hohe Dosis tötet, aber niemand jagt davon nach Blut. Die Stadien in diesem Eintrag folgen der echten Strahlenkrankheit. Das Umherlaufen ist Fiktion.
+Ist Strahlenkrankheit ansteckend?
+Die Krankheit selbst nicht. Radioaktiver Staub auf der Haut, an der Kleidung oder im Blut kann andere verseuchen, und in diesem Eintrag tut ein Biss genau das.
+Wie lange lebt ein Strahlenwanderer?
+Höchstens ein paar Wochen. Der Körper kann kein neues Blut bilden, also stirbt jeder Wanderer von dem Tag an, an dem er aufsteht.
+Aus welchem Film stammt dieser Zombie?
+Er ist eine Hommage an Umberto Lenzis <1>Nightmare City</1> (1980), in dem verseuchte Menschen rennen, Waffen benutzen und auf Blut aus sind.
+<1>Fressende Tote</1> sind echte Leichen, die nach dem Tod aufstehen und wachsen, indem sie ihresgleichen fressen. Ein Wanderer stirbt nicht und steht dann auf: Er lebt die ganze Zeit. Auch <2>Cordyceps-Infizierte</2> und <3>Kanalwirte</3> leben, aber etwas in ihnen hat das Sagen. In einem Wanderer hat niemand das Sagen. Er ist nur ein Körper, dem die Zeit ausgeht.
+Dieser Eintrag ist unsere eigene Version von Strahlenzombies. Die Stadien folgen dem echten Verlauf der akuten Strahlenkrankheit; der Hunger, die Wanderer und die Namen wurden für ZombieNotes erfunden. Er ist kein medizinischer Ratgeber.
+<1>Nightmare City</1> gehört seinen Rechteinhabern. Wir stehen in keiner Verbindung zu ihnen, und nichts hier stammt aus dem Film: keine Aufnahmen, Standbilder, Musik oder Figuren.
+## guides/are-zombies-real.html
+Gibt es Zombies wirklich? Ameisen, Tollwut und Haiti | ZombieNotes
+Nein, Tote laufen nicht. Aber echte Pilze, Würmer und Viren übernehmen ihre Wirte. Was die Wissenschaft über Zombies, Cordyceps, Tollwut und die Zombies von Haiti sagt.
+Gibt es Zombies wirklich?
+Tote laufen nicht, aber manche echten Parasiten steuern ihre Wirte. Was die Wissenschaft sagt.
+Nein. Nichts, was die Wissenschaft kennt, lässt einen Toten aufstehen und gehen. Aber die Idee kommt nicht aus dem Nichts. Manche Pilze, Würmer und Wespen übernehmen wirklich die Kontrolle über lebende Tiere, ein echtes Virus bringt seine Opfer zum Beißen, und in Haiti gehört der Zombie zu einer lebendigen Tradition.
+Warum Tote nicht laufen können
+Muskeln brauchen Energie, und dafür brauchen sie Sauerstoff, den fließendes Blut bringt. Bleibt das Herz stehen, ist es damit in Minuten vorbei. Ein paar Stunden später erstarren die Muskeln in der Leichenstarre, und nach ein, zwei Tagen beginnen sie zu zerfallen. Einer Leiche bleibt nichts, womit sie laufen könnte, ganz gleich, was in ihrem Gehirn steckt.
+Echte Zombies in der Natur
+Diese hier gibt es wirklich, und jeder von ihnen macht ein lebendes Tier zum Werkzeug.
+Opfer
+Wozu er das Opfer bringt
+Der Pilz <1>Ophiocordyceps unilateralis</1>
+Rossameisen
+Das Nest verlassen, auf eine Pflanze klettern und sich an einem Blatt festbeißen, wo der Pilz aus dem Körper wächst
+Saitenwürmer
+Grillen und Heuschrecken
+Ins Wasser springen, wo der erwachsene Wurm herauskriecht
+Kleiner Leberegel
+Ameisen
+Auf die Spitze eines Grashalms klettern und warten, bis ein Schaf sie frisst
+Juwelwespe
+Kakerlaken
+Der Wespe in ihren Bau folgen und dort bleiben, während die Larve sie auffrisst
+Toxoplasma gondii
+Mäuse und Ratten
+Die Angst vor Katzengeruch verlieren, wie mehrere Studien zeigen
+Könnte Cordyceps Menschen befallen?
+Dafür gibt es keine Anzeichen. Diese Pilze haben sich über Millionen Jahre an bestimmte Insekten angepasst, und die meisten Pilze können bei 37 °C, der Körpertemperatur des Menschen, nicht wachsen. Eine verwandte Art, <1>Cordyceps militaris</1>, wird sogar als Lebensmittel verkauft. Die Version, die gelernt hat, im Menschen zu leben, gibt es nur in Geschichten wie bei unseren <2>Cordyceps-Infizierten</2>.
+Tollwut kommt einem Zombie-Virus am nächsten
+Tollwut wandert an den Nerven entlang ins Gehirn. Sie kann Verwirrung, Aggression und Angst vor Wasser auslösen und wird durch Bisse übertragen. Sobald Symptome auftreten, endet sie fast immer tödlich. Die Weltgesundheitsorganisation schätzt rund 59.000 Todesfälle im Jahr, fast alle nach Hundebissen. Der Unterschied zum Film: Tollwut lässt sich stoppen. Wunde auswaschen, zum Arzt gehen und sich impfen lassen, bevor die Symptome beginnen.
+Die Zombies von Haiti
+Im haitianischen Vodou ist ein Zombi ein Mensch, dem ein Zauberer den Willen geraubt hat. Der Glaube entstand aus der Sklaverei, und was er fürchtet, ist Sklaverei ohne Ende. In den 1980er-Jahren vermutete der Ethnobotaniker Wade Davis, ein Pulver mit Kugelfischgift könne die Geschichten erklären. Andere Forscher fanden in den Proben wenig oder gar kein Gift, und die Theorie wurde nie bestätigt.
+Warum Gesundheitsbehörden über Zombies reden
+2011 veröffentlichte die US-Gesundheitsbehörde CDC einen Ratgeber mit dem Titel „Preparedness 101: Zombie Apocalypse“. Es war ein Scherz mit Zweck. Wasser, Essen, Medikamente, Dokumente und ein Treffpunkt für die Familie helfen bei einem Hurrikan genauso wie bei einem Ausbruch wandelnder Toter.
+Könnte es eine Zombie-Apokalypse geben?
+Mit wandelnden Leichen nicht. Eine gefährliche neue Krankheit könnte sich schnell ausbreiten, aber das sähe aus wie eine Epidemie, nicht wie ein Film.
+Wurde je ein Mensch zum Zombie?
+Es gibt keinen bewiesenen Fall. Am bekanntesten ist die Geschichte von Clairvius Narcisse aus Haiti, der 1980 wieder auftauchte und sagte, man habe ihn 1962 lebendig begraben. Bestätigt wurde sie nie.
+Welche Krankheit ähnelt einem Zombie-Virus am meisten?
+Tollwut. Sie befällt das Gehirn, kann aggressiv machen und wird durch Bisse übertragen. Eine rechtzeitige Impfung verhindert sie.
+Weiterlesen
+<1>Zombie-Arten</1>: acht Arten und wie man sie unterscheidet.
+Quellen: M. A. Fredericksen u. a., über Pilznetze in Ameisenmuskeln, <1>PNAS</1>, 2017. V. A. Robert und A. Casadevall, über Körperwärme als Schutz vor Pilzen, <2>The Journal of Infectious Diseases</2>, 2009. M. Berdoy u. a., über Ratten und <3>Toxoplasma</3>, <4>Proceedings of the Royal Society B</4>, 2000. Weltgesundheitsorganisation, <5>Faktenblatt zur Tollwut</5>. CDC, „Preparedness 101: Zombie Apocalypse“, 2011.
+Das ist kein medizinischer Rat. Wenn dich ein Tier beißt, geh sofort zum Arzt.
+## guides/types-of-zombies.html
+Zombie-Arten: 8 Arten und wie man sie unterscheidet | ZombieNotes
+Acht Zombie-Arten aus Folklore, Film und Spielen: Vodou, Untote, Infizierte, Pilz, Parasit, Strahlung, Magie und Mutanten. Ursachen, Tempo und Schwachstellen im Vergleich.
+Zombie-Arten: 8 Arten und wie man sie unterscheidet
+Vodou-, untote, infizierte, Pilz-, Parasiten-, Strahlen-, magische und mutierte Zombies im Vergleich.
+Zombie-Arten
+Fast jeder Zombie in Filmen, Spielen und Büchern gehört zu einer von acht Arten: dem Vodou-Zombie, dem Untoten, dem Infizierten, dem Pilzzombie, dem Parasitenwirt, dem Strahlenzombie, dem durch Magie erweckten Toten und dem Mutanten, der aus jedem von ihnen werden kann. Was sie trennt, ist nicht das Aussehen. Es geht darum, was den Körper bewegt, ob der Mensch noch lebt und was man zerstören muss, um ihn aufzuhalten.
+Art
+Was sie auslöst
+Wie man sie stoppt
+Bekannt aus
+Vodou-Zombie
+Ein Zauberer
+Aus dem Grab geholt
+Langsam
+Von seinem Herrn befreien
+Haitianische Folklore, <1>White Zombie</1> (1932)
+Oft unbekannt
+Das Gehirn zerstören
+<1>Die Nacht der lebenden Toten</1> (1968)
+Infizierter
+Ein Virus
+Schnell
+Alles, was einen Menschen tötet
+<1>28 Days Later</1> (2002)
+Ein parasitischer Pilz
+Anfangs lebendig
+Schnell, dann langsam
+Feuer
+<1>The Last of Us</1> (2013)
+Parasitenwirt
+Ein Wurm oder ein anderer Parasit
+Hängt vom Wirt ab
+Den Parasiten töten
+<1>Resident Evil 4</1> (2005)
+Strahlenzombie
+Eine tödliche Dosis
+Der Kopf oder die Zeit
+<1>Nightmare City</1> (1980)
+Durch Magie erweckt
+Ein Zauber oder ein Fluch
+Beliebig
+Den Zauber brechen oder Feuer
+Die Wiedergänger aus <1>Game of Thrones</1>
+Mutant
+Alles davon, mit genug Zeit
+Beides möglich
+Sehr schnell oder sehr stark
+Seine eigene Schwachstelle
+<1>Left 4 Dead</1> (2008)
+Vodou-Zombies
+Von hier stammt das Wort. In der haitianischen Folklore ist ein Zombi ein Mensch, den ein Zauberer, ein Bokor, aus dem Grab geholt hat und zur Arbeit zwingt. Er beißt nicht und steckt niemanden an. Die Angst gilt nicht dem Zombi, sondern davor, selbst einer zu werden: Sklave noch nach dem Tod.
+Die Untoten
+Die klassische wandelnde Leiche. George A. Romero legte 1968 die Regeln fest: Die Toten stehen auf, sie sind langsam, sie fressen die Lebenden, und nur ein zerstörtes Gehirn hält sie auf. Das Wort Zombie fällt im Film kein einziges Mal. Unsere <1>Fressenden Toten</1> beginnen hier, und dann fangen sie an, sich gegenseitig zu fressen.
+Die Infizierten
+Überhaupt nicht tot. Ein Virus löscht alles außer der Wut, und der Mensch rennt, schlägt und beißt. Sie ermüden, hungern und bluten wie jeder andere. Fans streiten bis heute, ob man sie Zombies nennen darf. Wenn es atmet, ist es ein Infizierter.
+Pilzzombies
+Die jüngste Art und die, die der Natur am nächsten ist. Ein Pilz wächst durch den Körper, bewegt ihn wie eine Marionette und verteilt mit ihm dann seine Sporen. Die Idee stammt von einem echten Pilz, der das mit Ameisen macht. Siehe <1>Cordyceps-Infizierte</1>.
+Parasitenwirte
+Etwas lebt im Menschen und steuert ihn: ein Wurm, eine Larve, eine Kolonie. Der Körper bleibt warm und spricht manchmal sogar. Die Schwachstelle ist dort, wo der Parasit sitzt. Siehe <1>Kanalwirte</1>.
+Strahlenzombies
+Ein Kind des Kalten Krieges, als man das Atom mehr fürchtete als ein Virus. Der Körper verbrennt von innen, der Verstand geht zuerst, und was übrig bleibt, rennt auf Menschen zu. Siehe <1>Strahlenwanderer</1>.
+Die älteste Idee nach der Folklore: Ein Nekromant, ein Fluch oder ein eisiger König ruft eine Armee ins Leben. Diese Toten fressen nicht und stecken niemanden an. Sie gehorchen. Finde den, der die Befehle gibt, und die Armee fällt.
+Mutanten
+Spiele brauchten Bosse, also lernten Zombies, sich zu verändern: Manche spucken, manche springen, manche sind zu groß, um sie aufzuhalten. In einer guten Geschichte hat die Mutation einen Grund. Ein <1>Morph</1> zum Beispiel ist nur so stark wie das, was er gefressen hat.
+Schnell oder langsam?
+Am Tempo erkennt man meist, ob der Körper lebt. Ein toter Körper ist langsam, weil nichts seine Muskeln versorgt. Ein lebender, infiziert oder vergiftet, kann sprinten. Die Ausnahmen sind die berühmten, etwa die rennenden Toten in <1>Dawn of the Dead</1> von 2004.
+Woran du erkennst, welcher Zombie vor dir steht
+<1>Atmet er?</1> Dann ist er infiziert, vom Pilz befallen, Wirt eines Parasiten oder verstrahlt. Man kann ihn verletzen wie einen Menschen.
+<1>Worauf reagiert er?</1> Geräusche sprechen für Pilz oder Parasit. Licht und Menschenmengen für Strahlung. Alles Lebendige für einen Untoten.
+<1>Was lässt er zurück?</1> Sporen, nasse Spuren, radioaktiven Staub oder gar nichts. Daran siehst du, was du nicht anfassen solltest.
+Wie viele Zombie-Arten gibt es?
+Eine offizielle Liste gibt es nicht. Nach der Ursache sortiert passen fast alle in acht Arten: Vodou, Untote, Infizierte, Pilz, Parasit, Strahlung, Magie und Mutanten.
+Was ist der Unterschied zwischen einem Zombie und einem Infizierten?
+Ein Zombie im klassischen Sinn ist eine Leiche, die sich bewegt. Ein Infizierter ist ein lebender Mensch, der durch eine Krankheit die Kontrolle verloren hat.
+Was war der erste Zombiefilm?
+<1>White Zombie</1> (1932) gilt meist als der erste abendfüllende Zombiefilm. Der moderne, fleischfressende Zombie geht auf <2>Die Nacht der lebenden Toten</2> (1968) zurück.
+<1>Gibt es Zombies wirklich?</1> Was die Wissenschaft zu jeder dieser Ideen sagt.
+Film- und Spieletitel dienen als Beispiele für jede Art. Die Einteilung in acht Arten stammt von uns.
