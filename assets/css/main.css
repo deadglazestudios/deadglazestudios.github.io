@@ -24,7 +24,6 @@
   --primary-fg: #14120f;
   --header-bg: rgba(12, 11, 9, 0.86);
   --hero-tint: radial-gradient(70% 60% at 72% 42%, rgba(208, 160, 110, 0.07), transparent 70%);
-  --emblem-filter: saturate(0.25) sepia(0.12) brightness(0.96);
   --art-filter: grayscale(0.72) sepia(0.14) contrast(1.06) brightness(0.88);
   --art-filter-hover: grayscale(0.55) sepia(0.12) contrast(1.06) brightness(0.92);
   --grain: 0.05;
@@ -66,7 +65,6 @@
   --primary-fg: #f6f2ea;
   --header-bg: rgba(243, 239, 231, 0.88);
   --hero-tint: radial-gradient(70% 60% at 72% 42%, rgba(176, 120, 70, 0.07), transparent 70%);
-  --emblem-filter: saturate(0.3) brightness(0.36) contrast(1.25);
   --art-filter: grayscale(0.65) sepia(0.12) contrast(1.04);
   --art-filter-hover: grayscale(0.5) sepia(0.1) contrast(1.04);
   --grain: 0.045;
@@ -193,13 +191,13 @@ body::after {
 }
 .header-inner { height: 100%; display: flex; align-items: center; gap: 28px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--text); flex-shrink: 0; }
-.brand-emblem { width: 30px; height: 30px; filter: var(--emblem-filter); }
+.brand-emblem { width: auto; height: 40px; }
 .brand-word { width: auto; height: 17px; }
 .brand-sub {
   font-family: var(--font-display); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.42em; text-transform: uppercase;
   color: var(--text-3); padding-left: 2px; transform: translateY(1px);
 }
-.brand-lg .brand-emblem { width: 44px; height: 44px; }
+.brand-lg .brand-emblem { height: 58px; }
 .brand-lg .brand-word { height: 22px; }
 
 .main-nav { margin-left: auto; }
@@ -352,8 +350,7 @@ body::after {
 }
 .hero-rink-dot { fill: var(--accent); stroke: none; }
 .hero-emblem {
-  position: relative; width: 74%; height: auto; margin: 13%;
-  filter: var(--emblem-filter);
+  position: relative; width: 106%; max-width: none; height: auto; margin: -3%;
   animation: hover-float 9s ease-in-out infinite;
 }
 @keyframes hover-float { 50% { transform: translateY(-8px); } }
@@ -404,7 +401,11 @@ body::after {
 
 @media (max-width: 900px) {
   .hero { justify-content: flex-end; padding-bottom: 130px; }
-  .hero-mark { width: min(78vw, 420px); right: -12vw; top: 28%; opacity: 0.32; }
+  .hero-mark { width: min(74vw, 380px); right: -10vw; top: 32%; }
+  /* solid rink disc: keeps the ice cracks from showing through the faded skull */
+  .hero-mark::before { content: ""; position: absolute; inset: -9%; border-radius: 50%; background: var(--bg); }
+  .hero-rink { opacity: 0.25; }
+  .hero-emblem { opacity: 0.42; }
   .hero-line { display: none; }
   .hero-title { max-width: none; }
   .hero .lead { max-width: 54ch; }
@@ -454,7 +455,7 @@ body::after {
   border: 1px solid var(--line);
   border-left: 2px solid var(--accent);
 }
-.founder img { width: 56px; height: 56px; filter: var(--emblem-filter); }
+.founder img { width: auto; height: 76px; }
 .founder-role { font-family: var(--font-display); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); }
 .founder-name { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; letter-spacing: 0.04em; line-height: 1.2; }
 .founder-text { color: var(--text-2); font-size: 0.95rem; }
@@ -679,7 +680,7 @@ body::after {
 /* ---------- 404 ---------- */
 .not-found { position: relative; isolation: isolate; min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 120px 0; overflow: hidden; }
 .not-found-inner { display: flex; flex-direction: column; align-items: center; }
-.not-found-inner img { margin-bottom: 30px; filter: var(--emblem-filter); }
+.not-found-inner img { width: auto; height: 180px; margin-bottom: 30px; }
 .not-found .actions { justify-content: center; }
 
 /* ---------- Language suggestion ---------- */

@@ -1,6 +1,7 @@
 // Renders raster assets (icons, favicon.ico, Open Graph images, WebP key art)
 // with headless Chrome over the DevTools protocol. Run after brand changes:
-//   node _src/render-assets.mjs
+//   node _src/render-assets.mjs          everything
+//   node _src/render-assets.mjs brand    emblem, icons and previews only (key art untouched)
 // Requires Google Chrome or Microsoft Edge (set CHROME=path to override).
 import { spawn } from 'node:child_process';
 import fs from 'node:fs/promises';
@@ -8,7 +9,7 @@ import fss from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { EMBLEM_INNER, wordmarkPath } from './brand.mjs';
+import { EMBLEM_RATIO, wordmarkPath } from './brand.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const fileUrl = (rel) => pathToFileURL(path.join(ROOT, rel)).href;
@@ -76,7 +77,9 @@ async function shot(out, w, h, format = 'png', quality) {
   return Buffer.from(data, 'base64');
 }
 
-const emblem = (size) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}">${EMBLEM_INNER}</svg>`;
+// Square render of the 3D skull (_src/skull.py), transparent, tight to the outline.
+const SKULL = fileUrl('_src/source/skull.png');
+const emblem = (size) => `<img src="${SKULL}" width="${size}" height="${size}" style="display:block">`;
 const wm = (h, fill = '#e8f0f4') => {
   const { d, width, height } = wordmarkPath();
   return `<svg viewBox="0 0 ${width} ${height}" height="${h}" width="${(width / height) * h}"><path fill="${fill}" fill-rule="evenodd" d="${d}"/></svg>`;
@@ -112,20 +115,21 @@ body{width:1200px;height:630px;overflow:hidden;background:#05070a;color:#e8f0f4;
 
 function ogStudioHtml() {
   return `<!doctype html><html><head><meta charset="utf-8"><style>${BASE_CSS}
-.bg{position:absolute;inset:0;background:radial-gradient(55% 75% at 26% 50%,rgba(70,150,200,.22),transparent 70%),linear-gradient(180deg,#04060a,#070b10)}
+.bg{position:absolute;inset:0;background:#0f0d0a}
 canvas{position:absolute;inset:0}
-.em{position:absolute;left:96px;top:115px;filter:drop-shadow(0 0 50px rgba(120,210,255,.35)) drop-shadow(0 24px 50px rgba(0,0,0,.8))}
+.ring{position:absolute;left:31px;top:50px;width:530px;height:530px;border:2px solid #d0643f;border-radius:50%;opacity:.55}
+.em{position:absolute;left:-4px;top:15px}
 .txt{position:absolute;left:520px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:0}
-.studios{color:#8fdcff;margin-top:22px;font-size:20px;letter-spacing:.62em}
-.tag{margin-top:46px;font-size:46px;font-weight:700;font-stretch:87.5%;text-transform:uppercase;line-height:1;letter-spacing:-.005em;background:linear-gradient(180deg,#fff,#a8d8ef);-webkit-background-clip:text;color:transparent}
-.sub{margin-top:18px;font-family:"Segoe UI",sans-serif;font-size:21px;color:#a3b1bb}
-.rule{position:absolute;left:520px;right:80px;bottom:70px;height:1px;background:linear-gradient(90deg,rgba(170,214,236,.35),transparent)}
+.studios{color:#d0643f;margin-top:22px;font-size:20px;letter-spacing:.62em}
+.tag{margin-top:46px;font-size:46px;font-weight:700;font-stretch:87.5%;text-transform:uppercase;line-height:1;letter-spacing:-.005em;color:#ece6da}
+.sub{margin-top:18px;font-family:"Segoe UI",sans-serif;font-size:21px;color:#b2a998}
+.rule{position:absolute;left:520px;right:80px;bottom:70px;height:1px;background:linear-gradient(90deg,rgba(208,100,63,.6),transparent)}
 </style></head><body>
-<div class="bg"></div><canvas id="c"></canvas>
-<div class="em">${emblem(400)}</div>
-<div class="txt">${wm(64)}<div class="k studios">Studios</div><div class="tag">Games forged in black ice</div><div class="sub">Independent studio · brutal, physics-driven multiplayer action</div></div>
+<div class="bg"></div><canvas id="c"></canvas><div class="ring"></div>
+<div class="em">${emblem(600)}</div>
+<div class="txt">${wm(64, '#ece6da')}<div class="k studios">Studios</div><div class="tag">Games forged in black ice</div><div class="sub">Independent studio · brutal, physics-driven multiplayer action</div></div>
 <div class="rule"></div><div class="noise"></div>
-<script>${CRACKS}; cracks(document.getElementById('c'),296,305,1200,630,90210,'rgba(150,210,240,.5)','rgba(140,220,255,.6)');</script>
+<script>${CRACKS}; cracks(document.getElementById('c'),296,305,1200,630,90210,'rgba(222,210,188,.32)');</script>
 </body></html>`;
 }
 
@@ -141,22 +145,26 @@ h1{margin-top:28px;font-size:96px;font-weight:700;font-stretch:87.5%;line-height
 .chips{display:flex;gap:10px;margin-top:30px}
 .chip{border:1px solid rgba(170,214,236,.3);padding:8px 14px;font-size:15px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#cbd6dd}
 .chip.live{border-color:rgba(255,77,94,.6);background:rgba(255,77,94,.12);color:#fff;display:flex;align-items:center;gap:10px}.chip.live:before{content:"";width:8px;height:8px;border-radius:50%;background:#ff4d5e}
-.by{position:absolute;left:72px;bottom:56px;display:flex;align-items:center;gap:14px}
+.by{position:absolute;left:72px;bottom:46px;display:flex;align-items:center;gap:14px}
+.by .e{width:40px;height:66px;display:grid;place-items:center}
 .by .s{color:#8fdcff;font-size:13px;letter-spacing:.5em;font-weight:600}
 </style></head><body>
 <div class="art"></div><div class="glow"></div><div class="fade"></div>
 <div class="txt"><div class="k kick">A Deadglaze Studios game</div><h1>Hockey<br>Zombie<br>Multiplayer</h1><div class="tl">Hockey. Zombies. No rules.</div>
 <div class="chips"><span class="chip live">In development</span><span class="chip">PC</span><span class="chip">1v1 Online</span></div></div>
-<div class="by">${emblem(44)}${wm(20)}<span class="s">STUDIOS</span></div>
+<div class="by"><div class="e">${emblem(66)}</div>${wm(20)}<span class="s">STUDIOS</span></div>
 <div class="noise"></div>
 </body></html>`;
 }
 
-function iconHtml(size, { pad, radius, bg = '#070b10' }) {
-  const inner = Math.round(size * (1 - pad * 2));
+// zoom: skull height relative to the tile; y: which point of the skull (0 top, 1 bottom) sits in the middle.
+// Tiny icons zoom into the face, otherwise the eyes and teeth turn to mush.
+function iconHtml(size, { zoom, y = 0.5, radius, filter = 'none' }) {
+  const n = size * zoom;
   return `<!doctype html><html><head><style>*{margin:0}html,body{width:${size}px;height:${size}px;background:transparent;overflow:hidden}
-.t{width:${size}px;height:${size}px;border-radius:${radius * size}px;background:${bg === 'none' ? 'transparent' : `radial-gradient(70% 70% at 50% 35%,#13202b,${bg})`};display:grid;place-items:center}</style></head>
-<body><div class="t">${emblem(inner)}</div></body></html>`;
+.t{width:${size}px;height:${size}px;border-radius:${radius * size}px;background:#14110d;position:relative;overflow:hidden}
+img{position:absolute;left:${(size - n) / 2}px;top:${size / 2 - n * y}px;filter:${filter}}</style></head>
+<body><div class="t">${emblem(n)}</div></body></html>`;
 }
 
 function icoFromPngs(pngs) {
@@ -180,6 +188,8 @@ try {
   await send('Page.enable');
   await send('Runtime.enable');
 
+  const save = async (rel, dataUrl) => { await fs.writeFile(path.join(ROOT, rel), Buffer.from(dataUrl.split(',')[1], 'base64')); console.log('  ' + rel); };
+  if (process.argv[2] !== 'brand') {
   console.log('Key art:');
   await open(`<!doctype html><body style="margin:0"><img id="i" src="${fileUrl('_src/source/hockey-zombie-keyart-source.jpg')}"></body>`, 400, 400);
   const outs = await evaluate(`(async () => {
@@ -188,26 +198,38 @@ try {
       const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, c.width, c.height); return c.toDataURL(type, q); };
     return { jpg1024: enc(1024, 'image/jpeg', 0.86), webp1024: enc(1024, 'image/webp', 0.82), webp640: enc(640, 'image/webp', 0.8) };
   })()`);
-  const save = async (rel, dataUrl) => { await fs.writeFile(path.join(ROOT, rel), Buffer.from(dataUrl.split(',')[1], 'base64')); console.log('  ' + rel); };
   await save('assets/img/hockey-zombie-keyart-1024.jpg', outs.jpg1024);
   await save('assets/img/hockey-zombie-keyart-1024.webp', outs.webp1024);
   await save('assets/img/hockey-zombie-keyart-640.webp', outs.webp640);
+  }
+
+  console.log('Emblem:');
+  await open(`<!doctype html><body style="margin:0"><img id="i" src="${SKULL}"></body>`, 400, 400);
+  const em = await evaluate(`(async () => {
+    const img = document.getElementById('i'); await img.decode(); const N = img.naturalWidth;
+    const enc = (w, h, sx, sw, q) => { const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, sx, 0, sw, N, 0, 0, w, h); return c.toDataURL('image/webp', q); };
+    return { l: enc(1120, 1120, 0, N, 0.86), m: enc(640, 640, 0, N, 0.86), s: enc(${Math.round(360 * EMBLEM_RATIO)}, 360, N * ${(1 - EMBLEM_RATIO) / 2}, N * ${EMBLEM_RATIO}, 0.9) };
+  })()`);
+  await save('assets/brand/skull-1120.webp', em.l);
+  await save('assets/brand/skull-640.webp', em.m);
+  await save('assets/brand/skull-small.webp', em.s);
 
   console.log('Icons:');
   const ico = [];
   for (const size of [16, 32, 48]) {
-    await open(iconHtml(size, { pad: 0.04, radius: 0.2 }), size, size, true);
+    await open(iconHtml(size, { zoom: 1.4, y: 0.5, radius: 0.2, filter: 'brightness(1.3) contrast(1.1) saturate(1.3)' }), size, size, true);
     ico.push({ size, data: await shot(`_src/.tmp/icon-${size}.png`, size, size) });
   }
   await fs.writeFile(path.join(ROOT, 'favicon.ico'), icoFromPngs(ico));
   console.log('  favicon.ico');
-  await open(iconHtml(180, { pad: 0.13, radius: 0 }), 180, 180);
+  await open(iconHtml(180, { zoom: 0.96, radius: 0 }), 180, 180);
   await shot('assets/brand/apple-touch-icon.png', 180, 180);
   for (const size of [192, 512]) {
-    await open(iconHtml(size, { pad: 0.1, radius: 0.22 }), size, size, true);
+    await open(iconHtml(size, { zoom: 0.94, radius: 0.22 }), size, size, true);
     await shot(`assets/brand/icon-${size}.png`, size, size);
   }
-  await open(iconHtml(512, { pad: 0.2, radius: 0 }), 512, 512);
+  await open(iconHtml(512, { zoom: 0.76, radius: 0 }), 512, 512);
   await shot('assets/brand/icon-maskable-512.png', 512, 512);
 
   console.log('Open Graph:');

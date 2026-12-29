@@ -7,7 +7,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { LANGS as LANG_LIST, BASE } from './langs.mjs';
-import { wordmarkSvg, emblemFile, faviconFile, lockupFile } from './brand.mjs';
+import { wordmarkSvg, EMBLEM, emblemImg } from './brand.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -74,7 +74,7 @@ async function notesPages(lang) {
 }
 
 const OG_ALT = {
-  '/assets/og/og-studio.jpg': 'Deadglaze Studios — fractured ice skull emblem and logo on black ice',
+  '/assets/og/og-studio.jpg': 'Deadglaze Studios — skull emblem with its tongue out, and the studio logo',
   '/assets/og/og-hockey-zombie.jpg': 'Hockey Zombie Multiplayer by Deadglaze Studios — undead hockey player on a zombie-filled rink',
 };
 
@@ -239,7 +239,7 @@ function head(lang, page, { title, description, ogImage, ogType = 'website', gra
   <meta name="apple-mobile-web-app-title" content="${SITE.shortName}">
   <meta name="format-detection" content="telephone=no">${verification}
   <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/brand/icon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="author" href="/humans.txt">
@@ -311,7 +311,7 @@ function header(lang, page) {
   <header class="site-header" data-header>
     <div class="container header-inner">
       <a class="brand" href="${home}" aria-label="${SITE.name} — ${t.ui.home}">
-        <img class="brand-emblem" src="/assets/brand/deadglaze-emblem.svg" width="30" height="30" alt="">
+        ${emblemImg(40, { className: 'brand-emblem' })}
         ${wordmarkSvg({ className: 'brand-word', title: 'Deadglaze' })}
         <span class="brand-sub">Studios</span>
       </a>
@@ -340,7 +340,7 @@ function footer(lang, page) {
     <div class="container footer-grid">
       <div class="footer-brand">
         <a class="brand brand-lg" href="${home}" aria-label="${SITE.name} — ${t.ui.home}">
-          <img class="brand-emblem" src="/assets/brand/deadglaze-emblem.svg" width="44" height="44" alt="" loading="lazy">
+          ${emblemImg(58, { className: 'brand-emblem', attrs: ' loading="lazy"' })}
           ${wordmarkSvg({ className: 'brand-word', title: 'Deadglaze' })}
           <span class="brand-sub">Studios</span>
         </a>
@@ -431,7 +431,7 @@ function homePage(lang) {
           <path d="M120 22v-14M280 22v-14M120 378v14M280 378v14M10 170h-10M10 230h-10M390 170h10M390 230h10" />
           <circle class="hero-rink-dot" cx="200" cy="200" r="7" />
         </svg>
-        <img class="hero-emblem" src="/assets/brand/deadglaze-emblem.svg" width="560" height="560" alt="" fetchpriority="high">
+        <img class="hero-emblem" src="${EMBLEM.hero}" srcset="${EMBLEM.heroSet}" sizes="min(45vw, 600px)" width="560" height="560" alt="" fetchpriority="high">
       </div>
       <div class="hero-line" aria-hidden="true"></div>
       <div class="container hero-inner">
@@ -479,7 +479,7 @@ function homePage(lang) {
             .join('\n          ')}
         </ol>
         <div class="founder reveal">
-          <img src="/assets/brand/deadglaze-emblem.svg" width="56" height="56" alt="" loading="lazy">
+          ${emblemImg(76, { attrs: ' loading="lazy"' })}
           <div>
             <p class="founder-role">${t.studio.founderRole}</p>
             <p class="founder-name">${SITE.founder.name}</p>
@@ -580,7 +580,7 @@ function homePage(lang) {
   return layout(
     lang,
     'home',
-    { title: t.meta.home.title, description: t.meta.home.description, ogImage: PAGES.home.og, graph, preload: '<link rel="preload" href="/assets/brand/deadglaze-emblem.svg" as="image" type="image/svg+xml">' },
+    { title: t.meta.home.title, description: t.meta.home.description, ogImage: PAGES.home.og, graph, preload: `<link rel="preload" as="image" href="${EMBLEM.hero}" imagesrcset="${EMBLEM.heroSet}" imagesizes="min(45vw, 600px)" type="image/webp">` },
     body,
     'page-home'
   );
@@ -803,7 +803,7 @@ function notFoundPage() {
     <section class="not-found">
       <canvas class="hero-ice" aria-hidden="true"></canvas>
       <div class="container not-found-inner">
-        <img src="/assets/brand/deadglaze-emblem.svg" width="120" height="120" alt="">
+        ${emblemImg(180)}
         ${kicker(t.notFound.kicker)}
         <h1 class="h-display h-md">${t.notFound.title}</h1>
         <p class="section-intro">${t.notFound.text}</p>
@@ -920,7 +920,6 @@ function manifest() {
         { src: '/assets/brand/icon-192.png', sizes: '192x192', type: 'image/png' },
         { src: '/assets/brand/icon-512.png', sizes: '512x512', type: 'image/png' },
         { src: '/assets/brand/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-        { src: '/assets/brand/favicon.svg', sizes: 'any', type: 'image/svg+xml' },
       ],
     },
     null,
@@ -980,9 +979,6 @@ async function main() {
   written.push(await write('robots.txt', robots()));
   written.push(await write('site.webmanifest', manifest()));
   written.push(await write('humans.txt', humans()));
-  written.push(await write('assets/brand/deadglaze-emblem.svg', emblemFile()));
-  written.push(await write('assets/brand/favicon.svg', faviconFile()));
-  written.push(await write('assets/brand/deadglaze-logo.svg', lockupFile()));
   console.log('Built ' + written.length + ' files:\n  ' + written.join('\n  '));
 }
 

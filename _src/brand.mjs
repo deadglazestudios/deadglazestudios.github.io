@@ -1,6 +1,6 @@
 // Deadglaze Studios — brand geometry shared by the site templates and asset renderers.
-// The emblem and the wordmark are pure vector geometry, so they render identically
-// everywhere (no web font needed).
+// The wordmark is pure vector geometry, so it renders identically everywhere
+// (no web font needed).
 
 // Wordmark "DEADGLAZE": cap height 40, stroke 7.5, chamfered "cut ice" corners.
 const GLYPHS = {
@@ -43,60 +43,16 @@ export function wordmarkSvg({ className = '', title = 'Deadglaze', fill = 'curre
   return `<svg${cls} viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${title}" focusable="false"><path fill="${fill}" fill-rule="evenodd" d="${d}"/></svg>`;
 }
 
-// Emblem: a fractured ice skull-shard. 64x64 viewBox.
-export const EMBLEM_INNER = `
-  <defs>
-    <linearGradient id="dgIce" x1="0.15" y1="0" x2="0.85" y2="1">
-      <stop offset="0" stop-color="#f4fcff"/><stop offset="0.55" stop-color="#bfe9fb"/><stop offset="1" stop-color="#6fb9da"/>
-    </linearGradient>
-    <mask id="dgCut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
-      <polygon fill="#fff" points="32,2 56,14 54,38 42,61 22,61 10,38 8,14"/>
-      <polygon points="13,26 28.5,31 27.5,40.5 15.5,36.5"/>
-      <polygon points="51,26 35.5,31 36.5,40.5 48.5,36.5"/>
-      <polygon points="32,42 29,49.5 35,49.5"/>
-      <polygon points="12,51 52,51 52,53 12,53"/>
-      <rect x="23.4" y="52" width="1.7" height="5.6"/><rect x="28.4" y="52" width="1.7" height="6.4"/>
-      <rect x="33.9" y="52" width="1.7" height="6.4"/><rect x="38.9" y="52" width="1.7" height="5.6"/>
-      <polyline fill="none" stroke="#000" stroke-width="1.6" points="32,1 30.2,8.5 33.6,14.5 30.8,21.5"/>
-    </mask>
-  </defs>
-  <g mask="url(#dgCut)">
-    <polygon fill="url(#dgIce)" points="32,2 56,14 54,38 42,61 22,61 10,38 8,14"/>
-    <polygon fill="#fff" fill-opacity="0.38" points="32,2 8,14 32,22"/>
-    <polygon fill="#0b2a3a" fill-opacity="0.16" points="32,2 56,14 32,22"/>
-    <polygon fill="#0b2a3a" fill-opacity="0.22" points="32,22 56,14 54,38 42,61 32,61"/>
-    <polygon fill="#fff" fill-opacity="0.10" points="32,22 8,14 10,38 22,61 32,61"/>
-  </g>`;
-
-// Mask children default to black fill, which is what we want for the cut-outs.
-export function emblemSvg({ className = '', size = 64, label = '' } = {}) {
+// Emblem: the open-mouthed skull. It is a 3D model (_src/skull.py, Blender) rendered to
+// _src/source/skull.png; render-assets.mjs cuts every size of it from that file.
+export const EMBLEM = {
+  hero: '/assets/brand/skull-1120.webp',
+  heroSet: '/assets/brand/skull-640.webp 640w, /assets/brand/skull-1120.webp 1120w',
+  small: '/assets/brand/skull-small.webp', // trimmed to the outline, for the header and other small spots
+};
+// The small emblem at a given height; width follows the trimmed outline.
+export function emblemImg(height, { className = '', attrs = '' } = {}) {
   const cls = className ? ` class="${className}"` : '';
-  const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
-  return `<svg${cls} viewBox="0 0 64 64" width="${size}" height="${size}" ${a11y} focusable="false">${EMBLEM_INNER}</svg>`;
+  return `<img${cls} src="${EMBLEM.small}" width="${Math.round(height * EMBLEM_RATIO)}" height="${height}" alt=""${attrs}>`;
 }
-
-// Standalone files -----------------------------------------------------------
-export function emblemFile() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Deadglaze Studios emblem"><title>Deadglaze Studios</title>${EMBLEM_INNER}\n</svg>\n`;
-}
-
-// Favicon: emblem on a dark tile so it reads on light and dark browser chrome.
-export function faviconFile() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Deadglaze Studios</title><rect width="64" height="64" rx="14" fill="#070b10"/><g transform="translate(6.4 6.4) scale(0.8)">${EMBLEM_INNER}</g>\n</svg>\n`;
-}
-
-export function lockupFile() {
-  const { d, width } = wordmarkPath();
-  // Emblem 64 tall on the left, wordmark + STUDIOS label to the right.
-  const wx = 84;
-  const total = wx + width;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} 64" role="img" aria-label="Deadglaze Studios"><title>Deadglaze Studios</title>${EMBLEM_INNER}
-  <path fill="#e8f0f4" fill-rule="evenodd" transform="translate(${wx} 4)" d="${d}"/>
-  <g fill="#8fdcff" transform="translate(${wx} 52)">${studiosBars(width)}</g>
-</svg>\n`;
-}
-
-// A thin rule under the wordmark used in the lockup (keeps the file font-free).
-function studiosBars(width) {
-  return `<rect x="0" y="0" width="${width}" height="2.2"/>`;
-}
+export const EMBLEM_RATIO = 0.57;
